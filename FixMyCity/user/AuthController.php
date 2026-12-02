@@ -44,7 +44,7 @@ class AuthController
         $_SESSION['user_id'] = (int) $user['id'];
         $_SESSION['username'] = $user['username'];
         $_SESSION['role'] = $user['role'];
-        header('Location: index.php?action=report_form');
+        header('Location: ../services.php');
         exit;
     }
 

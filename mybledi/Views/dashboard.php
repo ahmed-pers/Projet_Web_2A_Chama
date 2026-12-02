@@ -24,6 +24,7 @@ if (!$me) { Auth::logout(); header('Location: login.php'); exit; }
   <div class="topbar-in">
     <span class="wordmark small"><span class="my">my</span><span class="bledi">bledi</span></span>
     <div class="topbar-right">
+      <a class="btn btn-ghost" href="../../services.php">All services</a>
       <span class="who"><?= e($me['nom']) ?> <span class="badge badge-user">User</span></span>
       <?php include __DIR__ . '/partials/theme_inline.php'; ?>
       <a class="btn btn-ghost" href="logout.php">Sign out</a>

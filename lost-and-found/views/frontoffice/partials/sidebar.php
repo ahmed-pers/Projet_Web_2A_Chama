@@ -8,9 +8,9 @@
   <h2>Services</h2>
   <nav aria-label="Project pages">
     <ul class="service-links">
-      <li><a href="../frontoffice/indexFIXMYCITY.html">Fix My City</a></li>
-      <li><a href="../frontoffice/lost-and-found.php" aria-current="page">Lost and Found</a></li>
-      <li><a href="../frontoffice/smart-queue.html">Smart Queue</a></li>
+      <li><a href="../services.php">All services</a></li>
+      <li><a href="../FixMyCity/index.php?action=report_form">FixMyCity</a></li>
+      <li><a href="../smart-queue/index.php">Smart Queue</a></li>
       <li><a href="../frontoffice/smart-sport.html">Smart Sport</a></li>
       <li><a href="../frontoffice/Smart_Vet.html">Smart Vet</a></li>
       <li><a href="../frontoffice/transport.php">Transport</a></li>
