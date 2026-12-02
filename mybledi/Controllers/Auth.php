@@ -43,7 +43,7 @@ class Auth
     /** Page d'accueil selon le rôle. */
     public static function homeFor($role)
     {
-        return $role === 'admin' ? 'admin.php' : 'dashboard.php';
+        return '../../services.php';
     }
 
     /** Bloque l'accès si non connecté ou si le rôle ne correspond pas. */

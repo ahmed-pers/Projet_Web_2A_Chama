@@ -36,6 +36,7 @@ if ($current === 'back.service.create' || $current === 'back.service.edit' || $c
     </div>
 
     <nav class="nav" aria-label="Main navigation">
+      <a class="nav-link" href="../services.php">All services</a>
       <?php foreach ($links as $page => $label): ?>
         <a class="nav-link <?= $page === $active ? 'is-active' : '' ?>" href="index.php?page=<?= $page ?>"><?= $label ?></a>
       <?php endforeach; ?>
