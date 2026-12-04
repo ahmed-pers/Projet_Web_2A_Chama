@@ -1,0 +1,83 @@
+<?php
+require_once __DIR__ . '/../config/Database.php';
+require_once __DIR__ . '/../models/SettingsModel.php';
+$settings = (new SettingsModel(Database::getConnection()))->get();
+?>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Smart Vet &mdash; Veterinarian space</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=<?= urlencode($settings['font_heading']) ?>:wght@600;700&family=<?= urlencode($settings['font_body']) ?>:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/css/theme.css">
+  <style>
+    :root {
+      --mb-navy: <?= htmlspecialchars($settings['color_primary']) ?>;
+      --mb-teal: <?= htmlspecialchars($settings['color_accent']) ?>;
+      --mb-gold: <?= htmlspecialchars($settings['color_gold']) ?>;
+      --font-heading: '<?= htmlspecialchars($settings['font_heading']) ?>', sans-serif;
+      --font-body: '<?= htmlspecialchars($settings['font_body']) ?>', sans-serif;
+    }
+  </style>
+</head>
+<body>
+
+<header class="topnav">
+  <span class="nav-badge">🐾</span>
+  <span class="nav-brand">MyBledi<small>Smart Vet</small></span>
+  <nav aria-label="Project pages">
+    <ul>
+      <li><a href="Smart_Vet.html">Smart Vet home</a></li>
+      <li><a href="owner.html">Pet owner space</a></li>
+      <li><a href="vet.html" aria-current="page">Veterinarian space</a></li>
+    </ul>
+  </nav>
+</header>
+
+<main>
+
+  <div class="page-head">
+    <span class="eyebrow">VETERINARIAN</span>
+    <h1>Your veterinarian space</h1>
+    <p class="lead">See your patients and organize your appointments.</p>
+  </div>
+  <p><a class="backlink" href="Smart_Vet.html">&larr; Back: change role</a></p>
+
+  <!-- patients: own animals and the animals of my clients -->
+  <section id="patients">
+    <h3>1. My patients</h3>
+    <!-- filters: i choose something and click on Filter -->
+    <form method="get" action="">
+      Search pet or owner: <input type="search" name="q">
+      Type:
+      <select name="type">
+        <option value="">All types</option>
+        <option>Dog</option>
+        <option>Cat</option>
+        <option>Bird</option>
+        <option>Rabbit</option>
+        <option>Reptile</option>
+        <option>Other</option>
+      </select>
+      <button type="submit">Filter</button>
+    </form>
+
+    <!-- the data is empty, the backend will put it here -->
+    <p class="data-empty">Nothing here yet.</p>
+  </section>
+
+  <hr>
+
+  <!-- my appointments: this part now really works, it's a PHP page with a database -->
+  <section id="vet-appointments">
+    <h3>2. My appointments</h3>
+    <p>See and organize every appointment booked with the clinic.</p>
+    <p><a class="btn btn-light" href="appointments.php">Open "Appointments" &rarr;</a></p>
+  </section>
+
+  <p class="pagefoot">&copy; 2026 MyBledi &mdash; Smart Vet</p>
+</main>
+</body>
+</html>

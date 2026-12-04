@@ -1,0 +1,501 @@
+/* ===================================================================
+   MyBledi - shared theme (colors from the project logo)
+   Used by: frontoffice/Smart_Vet.html and backoffice/Smart_Vet.html
+   If a teammate already has a shared theme.css with the same colors,
+   ask them before keeping two different files - we should only have one.
+   =================================================================== */
+
+:root {
+  /* colors taken from the MyBledi logo */
+  --mb-navy: #0e2a5c;        /* dark blue of the map and the word "my" */
+  --mb-navy-deep: #081b3f;   /* almost black blue, used for the background */
+  --mb-teal: #1a7fb4;        /* blue/teal of the word "bledi" and the waves */
+  --mb-teal-light: #4aa8db;
+  --mb-gold: #c9a24b;        /* gold of the circuit lines in the logo */
+  --mb-gold-light: #e8c87c;
+
+  --bg: #05070d;
+  --panel: rgba(255, 255, 255, 0.045);
+  --panel-strong: rgba(255, 255, 255, 0.075);
+  --line: rgba(255, 255, 255, 0.12);
+  --text: #eef1f8;
+  --muted: #94a1c4;
+  --radius: 18px;
+
+  /* overridden per-page by an inline <style> built from site_settings (see header.php) */
+  --font-heading: 'Poppins', 'Segoe UI', Arial, sans-serif;
+  --font-body: 'Inter', 'Segoe UI', Arial, sans-serif;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-body);
+  font-size: 15.5px;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* background: a soft glow with the 3 logo colors, like the dashboard model */
+body {
+  background-image:
+    radial-gradient(650px 420px at 12% 0%, rgba(201, 162, 75, 0.14), transparent 60%),
+    radial-gradient(750px 500px at 90% 10%, rgba(26, 127, 180, 0.18), transparent 60%),
+    radial-gradient(600px 500px at 50% 100%, rgba(14, 42, 92, 0.35), transparent 60%);
+  background-color: var(--bg);
+  background-attachment: fixed;
+}
+
+a { color: var(--mb-teal-light); }
+h1, h2, h3 { color: var(--text); font-family: var(--font-heading); letter-spacing: -0.01em; }
+h2 { font-size: 22px; }
+hr { border: none; border-top: 1px solid var(--line); margin: 30px 0; }
+
+/* ---------- top navigation (same block for every page of the project) ---------- */
+.topnav {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 14px;
+  padding: 14px 4vw;
+  border-bottom: 1px solid var(--line);
+  background: rgba(5, 7, 13, 0.7);
+}
+.nav-badge {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font-size: 18px;
+  background: linear-gradient(135deg, var(--mb-navy), var(--mb-teal));
+  box-shadow: 0 0 16px rgba(26, 127, 180, 0.5);
+}
+.nav-brand { font-weight: bold; letter-spacing: 1px; }
+.nav-brand small { display: block; font-weight: normal; color: var(--muted); font-size: 12px; }
+.topnav nav ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 18px;
+  list-style: none;
+  padding-left: 0;
+  margin: 0 0 0 20px;
+}
+.topnav nav a {
+  color: var(--muted);
+  text-decoration: none;
+  font-size: 14px;
+}
+.topnav nav a[aria-current="page"] { color: var(--mb-teal-light); font-weight: bold; }
+.topnav nav a:hover { color: var(--text); }
+
+main { max-width: 1180px; margin: 0 auto; padding: 0 4vw 60px; }
+
+/* ---------- hero (same shape as the Smart Queue model) ---------- */
+.hero {
+  display: grid;
+  grid-template-columns: 1.15fr 0.85fr;
+  gap: 26px;
+  align-items: center;
+  padding: 36px;
+  margin-top: 26px;
+  border-radius: var(--radius);
+  border: 1px solid var(--line);
+  background: linear-gradient(160deg, rgba(14, 42, 92, 0.55), rgba(5, 7, 13, 0.4));
+}
+.eyebrow {
+  display: inline-block;
+  padding: 5px 13px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: var(--panel);
+  color: var(--mb-gold-light);
+  font-size: 12px;
+  letter-spacing: 1px;
+  margin-bottom: 16px;
+}
+.hero h1 { font-size: clamp(28px, 4vw, 42px); margin: 0 0 14px; line-height: 1.15; }
+.hero h1 .accent { color: var(--mb-teal-light); }
+.hero p.lead { color: var(--muted); max-width: 46ch; }
+.hero .actions { margin-top: 20px; display: flex; flex-wrap: wrap; gap: 12px; }
+
+.btn {
+  display: inline-block;
+  padding: 11px 20px;
+  border-radius: 999px;
+  font-weight: bold;
+  text-decoration: none;
+  border: 1px solid transparent;
+}
+.btn-light { background: #fff; color: var(--mb-navy-deep); }
+.btn-outline { background: transparent; color: var(--text); border-color: var(--line); }
+button, input[type="submit"] {
+  font: inherit;
+  cursor: pointer;
+  padding: 9px 16px;
+  border-radius: 10px;
+  border: 1px solid var(--line);
+  background: var(--panel-strong);
+  color: var(--text);
+}
+
+/* right side of the hero: one visual card, like the ticket card of the model */
+.hero-visual { position: relative; display: grid; place-items: center; min-height: 230px; }
+.hero-card {
+  width: 190px;
+  height: 190px;
+  border-radius: 24px;
+  display: grid;
+  place-items: center;
+  text-align: center;
+  background: linear-gradient(145deg, var(--mb-navy), var(--mb-teal));
+  box-shadow: 0 20px 50px rgba(26, 127, 180, 0.35);
+}
+.hero-card .icon { font-size: 46px; }
+.hero-card .label { font-size: 12px; letter-spacing: 2px; margin-top: 6px; color: rgba(255,255,255,.85); }
+.chip {
+  position: absolute;
+  padding: 8px 12px;
+  border-radius: 12px;
+  border: 1px solid var(--line);
+  background: var(--panel-strong);
+  font-size: 12.5px;
+  white-space: nowrap;
+}
+.chip.a { top: 6px; left: -4px; }
+.chip.b { bottom: 18px; right: -10px; }
+.chip.c { top: 46%; right: -26px; }
+
+/* ---------- stat cards row ---------- */
+.stat-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 16px; margin: 22px 0 8px; }
+.stat-card { border: 1px solid var(--line); background: var(--panel); border-radius: var(--radius); padding: 18px 20px; }
+.stat-card .value { font-size: 30px; font-weight: bold; color: var(--mb-teal-light); }
+.stat-card .label { color: var(--muted); font-size: 13px; }
+.stat-note { color: var(--muted); font-size: 12.5px; margin: 4px 0 30px; }
+
+/* ---------- content sections, tables and forms ---------- */
+section { margin-top: 10px; }
+.table-wrap { overflow-x: auto; border: 1px solid var(--line); border-radius: var(--radius); background: var(--panel); margin: 14px 0; }
+table { width: 100%; border-collapse: collapse; font-size: 14px; }
+table, th, td { border: none; }
+th { text-align: left; padding: 12px 14px; color: var(--muted); font-size: 12.5px; text-transform: uppercase; border-bottom: 1px solid var(--line); }
+td { padding: 11px 14px; border-bottom: 1px solid rgba(255,255,255,.06); }
+tr:last-child td { border-bottom: none; }
+
+form { margin: 10px 0; }
+input, select, textarea {
+  font: inherit;
+  background: rgba(255,255,255,.06);
+  border: 1px solid var(--line);
+  color: var(--text);
+  border-radius: 8px;
+  padding: 7px 9px;
+}
+select option { background: #10162a; color: var(--text); }
+
+details {
+  border: 1px solid var(--line);
+  background: var(--panel);
+  border-radius: var(--radius);
+  padding: 14px 18px;
+  margin: 14px 0;
+}
+details summary { cursor: pointer; font-weight: bold; color: var(--mb-gold-light); }
+
+.backlink { color: var(--muted); font-size: 13.5px; text-decoration: none; }
+.backlink:hover { color: var(--text); }
+
+footer, .pagefoot { color: var(--muted); font-size: 13px; padding: 20px 4vw 40px; }
+
+@media (max-width: 860px) {
+  .hero { grid-template-columns: 1fr; }
+  .hero-visual { min-height: 200px; }
+}
+
+/* ---------- small page header for the CRUD pages (pets.php, appointments.php...) ---------- */
+.page-head { margin: 26px 0 6px; }
+.page-head h1 { font-size: 26px; margin: 0 0 6px; }
+.page-head p { color: var(--muted); margin: 0; }
+
+/* ---------- messages after a form submit ---------- */
+.alert { border-radius: 12px; padding: 12px 16px; margin: 14px 0; font-size: 14px; }
+.alert-ok { background: rgba(26, 127, 180, 0.18); border: 1px solid var(--mb-teal); color: var(--text); }
+.alert-error { background: rgba(190, 60, 60, 0.18); border: 1px solid #c75c5c; color: #ffd9d9; }
+
+/* ---------- a form where fields sit next to each other on one line ---------- */
+.form-row { display: flex; flex-wrap: wrap; gap: 10px; align-items: end; }
+.form-row label { display: flex; flex-direction: column; gap: 4px; font-size: 12.5px; color: var(--muted); }
+.form-row .actions-inline { display: flex; gap: 8px; }
+
+/* ---------- role choice on the home page: two big clickable cards ---------- */
+.role-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 18px;
+  margin: 28px 0;
+}
+.role-card {
+  display: block;
+  text-decoration: none;
+  color: var(--text);
+  padding: 28px;
+  border-radius: var(--radius);
+  border: 1px solid var(--line);
+  background: linear-gradient(160deg, rgba(14, 42, 92, 0.45), rgba(5, 7, 13, 0.35));
+  transition: transform .15s ease, border-color .15s ease, background .15s ease;
+}
+.role-card:hover {
+  transform: translateY(-4px);
+  border-color: var(--mb-teal);
+  background: linear-gradient(160deg, rgba(14, 42, 92, 0.65), rgba(5, 7, 13, 0.45));
+}
+.role-card .role-icon {
+  width: 54px; height: 54px;
+  border-radius: 16px;
+  display: grid; place-items: center;
+  font-size: 26px;
+  margin-bottom: 16px;
+  background: linear-gradient(135deg, var(--mb-navy), var(--mb-teal));
+}
+.role-card h3 { margin: 0 0 8px; font-size: 20px; }
+.role-card p { margin: 0; color: var(--muted); font-size: 14px; }
+.role-card .role-go { display: inline-block; margin-top: 16px; color: var(--mb-teal-light); font-weight: bold; font-size: 13.5px; }
+
+/* ---------- data shown as cards instead of a plain table (pets, appointments, vets) ---------- */
+.data-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 16px;
+  margin: 18px 0;
+}
+.data-card {
+  border: 1px solid var(--line);
+  background: var(--panel);
+  border-radius: var(--radius);
+  padding: 18px 20px;
+  transition: border-color .15s ease, transform .15s ease;
+}
+.data-card:hover { border-color: var(--mb-teal); transform: translateY(-2px); }
+.data-card-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+.data-card-title { font-weight: bold; font-size: 16px; display: flex; align-items: center; gap: 8px; }
+.data-card-sub { color: var(--muted); font-size: 12.5px; margin-top: 2px; }
+.data-card-body { display: flex; flex-direction: column; gap: 5px; font-size: 13.5px; }
+.data-card-body .row { display: flex; gap: 6px; }
+.data-card-body .row .k { color: var(--muted); min-width: 84px; flex-shrink: 0; }
+.data-card-actions { display: flex; gap: 14px; margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--line); font-size: 13px; }
+.data-card-actions a { text-decoration: none; }
+.data-empty { color: var(--muted); border: 1px dashed var(--line); border-radius: var(--radius); padding: 30px; text-align: center; }
+
+.type-icon { font-size: 18px; }
+
+.badge {
+  display: inline-block;
+  padding: 3px 10px;
+  border-radius: 999px;
+  font-size: 11.5px;
+  font-weight: bold;
+  letter-spacing: .3px;
+  text-transform: uppercase;
+  border: 1px solid var(--line);
+  white-space: nowrap;
+}
+.badge-pending   { background: rgba(201, 162, 75, 0.18); color: var(--mb-gold-light); border-color: var(--mb-gold); }
+.badge-confirmed { background: rgba(26, 127, 180, 0.18); color: var(--mb-teal-light); border-color: var(--mb-teal); }
+.badge-done      { background: rgba(80, 180, 120, 0.18); color: #7fe0ad; border-color: #4caf7c; }
+.badge-cancelled { background: rgba(190, 60, 60, 0.18); color: #ffb3b3; border-color: #c75c5c; }
+
+/* ---------- pet / vet photo thumbnails on the data cards + the form preview ---------- */
+.data-card-photo {
+  width: 52px;
+  height: 52px;
+  border-radius: 14px;
+  object-fit: cover;
+  flex-shrink: 0;
+  background: var(--panel-strong);
+}
+.data-card-photo-placeholder {
+  display: grid;
+  place-items: center;
+  font-size: 22px;
+}
+.current-photo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 12.5px;
+  color: var(--muted);
+}
+.current-photo img {
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  object-fit: cover;
+}
+
+/* ---------- support page: contact line + the email/phone choice ---------- */
+.support-contact {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 22px;
+  margin: 10px 0 20px;
+  font-size: 14.5px;
+  color: var(--muted);
+}
+.contact-method-row { gap: 24px; }
+.radio-label {
+  flex-direction: row !important;
+  align-items: center;
+  gap: 8px !important;
+  color: var(--text) !important;
+  font-size: 14px !important;
+}
+.radio-label input { accent-color: var(--mb-teal); width: 16px; height: 16px; }
+
+/* ---------- the small admin-access icon, bottom of the home page footer ---------- */
+.admin-access-icon {
+  float: right;
+  text-decoration: none;
+  opacity: 0.35;
+  font-size: 15px;
+  transition: opacity .15s ease;
+}
+.admin-access-icon:hover { opacity: 0.9; }
+
+/* =========================================================================
+   BACK OFFICE: a sidebar app shell, deliberately different from the
+   front office's top-nav layout, so it always reads as "admin panel".
+   ========================================================================= */
+body.office-back { background-image: none; background-color: #04060b; }
+
+.admin-shell { display: flex; min-height: 100vh; align-items: stretch; }
+
+.admin-sidebar {
+  width: 250px;
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 26px;
+  padding: 24px 18px;
+  background: linear-gradient(185deg, rgba(14, 42, 92, 0.5), rgba(4, 6, 11, 0.9));
+  border-right: 1px solid var(--line);
+  position: sticky;
+  top: 0;
+  height: 100vh;
+}
+.admin-brand { display: flex; align-items: center; gap: 12px; padding: 0 6px; }
+.admin-brand small { display: block; color: var(--muted); font-size: 11.5px; font-weight: normal; }
+.admin-sidebar nav { display: flex; flex-direction: column; gap: 2px; flex: 1; }
+.admin-sidebar nav a {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 12px;
+  border-radius: 10px;
+  color: var(--muted);
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: 500;
+}
+.admin-sidebar nav a span { font-size: 15px; }
+.admin-sidebar nav a:hover { background: var(--panel); color: var(--text); }
+.admin-sidebar nav a.active { background: linear-gradient(135deg, var(--mb-navy), var(--mb-teal)); color: #fff; }
+.nav-pill {
+  margin-left: auto;
+  background: var(--mb-gold);
+  color: #241a05;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: bold;
+  padding: 1px 7px;
+}
+.admin-sidebar-foot {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding-top: 14px;
+  border-top: 1px solid var(--line);
+  font-size: 12.5px;
+  color: var(--muted);
+}
+.btn-sm { padding: 6px 12px; font-size: 13px; }
+
+.admin-main { flex: 1; min-width: 0; padding: 30px 4vw 60px; max-width: 1180px; }
+.admin-main .page-head { margin: 0 0 6px; }
+.admin-lede { color: var(--muted); margin: 0 0 18px; max-width: 70ch; }
+
+@media (max-width: 860px) {
+  .admin-shell { flex-direction: column; }
+  .admin-sidebar { width: auto; height: auto; position: relative; flex-direction: row; flex-wrap: wrap; align-items: center; }
+  .admin-sidebar nav { flex-direction: row; flex-wrap: wrap; }
+  .admin-sidebar-foot { flex-direction: row; align-items: center; border-top: none; }
+}
+
+/* ---------- quick-link cards on the admin dashboard ---------- */
+.quick-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 16px; margin: 24px 0; }
+.quick-card {
+  display: flex;
+  gap: 14px;
+  align-items: flex-start;
+  text-decoration: none;
+  color: var(--text);
+  padding: 18px 20px;
+  border-radius: var(--radius);
+  border: 1px solid var(--line);
+  background: var(--panel);
+  transition: border-color .15s ease, transform .15s ease;
+}
+.quick-card:hover { border-color: var(--mb-teal); transform: translateY(-2px); }
+.quick-card .quick-icon { font-size: 22px; }
+.quick-card strong { display: flex; align-items: center; gap: 8px; }
+.quick-card p { margin: 4px 0 0; color: var(--muted); font-size: 13px; }
+
+/* ---------- the login page ---------- */
+.login-shell { min-height: 100vh; display: grid; place-items: center; padding: 24px; background-color: #04060b; }
+.login-card {
+  width: 100%;
+  max-width: 380px;
+  padding: 34px 32px;
+  border-radius: var(--radius);
+  border: 1px solid var(--line);
+  background: linear-gradient(160deg, rgba(14, 42, 92, 0.5), rgba(5, 7, 13, 0.55));
+  text-align: center;
+}
+.login-badge { margin: 0 auto 16px; }
+.login-card h1 { font-size: 22px; margin: 0 0 8px; }
+.login-card .lead { color: var(--muted); font-size: 13.5px; margin: 0 0 20px; }
+.login-card form { display: flex; flex-direction: column; gap: 14px; text-align: left; }
+.login-card label { display: flex; flex-direction: column; gap: 5px; font-size: 12.5px; color: var(--muted); }
+.login-card input { width: 100%; }
+.login-submit { width: 100%; margin-top: 4px; }
+.login-card .backlink { display: block; margin-top: 18px; }
+
+/* ---------- filter tabs (messages.php) ---------- */
+.filter-tabs { display: flex; gap: 8px; margin: 6px 0 18px; }
+.filter-tabs a {
+  padding: 7px 14px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  color: var(--muted);
+  text-decoration: none;
+  font-size: 13px;
+}
+.filter-tabs a.active { background: var(--mb-teal); border-color: var(--mb-teal); color: #fff; }
+
+/* ---------- message cards (support inbox) ---------- */
+.data-grid-wide { grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); }
+.message-card .reply-form { margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--line); display: flex; flex-direction: column; gap: 8px; }
+.message-card textarea { width: 100%; resize: vertical; }
+
+/* ---------- settings form ---------- */
+.settings-form h3 { margin: 22px 0 10px; font-size: 15px; color: var(--mb-gold-light); }
+.settings-form h3:first-child { margin-top: 0; }
+input[type="color"] { width: 54px; height: 38px; padding: 3px; cursor: pointer; }
