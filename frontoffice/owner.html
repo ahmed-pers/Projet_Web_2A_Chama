@@ -1,68 +1,35 @@
 <?php
-require_once __DIR__ . '/../config/Database.php';
-require_once __DIR__ . '/../models/SettingsModel.php';
-$settings = (new SettingsModel(Database::getConnection()))->get();
+$pageTitle = null;
+$activePage = 'home';
+$hidePageHead = true;
+include __DIR__ . '/../views/partials/header.php';
 ?>
-<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Smart Vet &mdash; Pet owner space</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link href="https://fonts.googleapis.com/css2?family=<?= urlencode($settings['font_heading']) ?>:wght@600;700&family=<?= urlencode($settings['font_body']) ?>:wght@400;500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../assets/css/theme.css">
-  <style>
-    :root {
-      --mb-navy: <?= htmlspecialchars($settings['color_primary']) ?>;
-      --mb-teal: <?= htmlspecialchars($settings['color_accent']) ?>;
-      --mb-gold: <?= htmlspecialchars($settings['color_gold']) ?>;
-      --font-heading: '<?= htmlspecialchars($settings['font_heading']) ?>', sans-serif;
-      --font-body: '<?= htmlspecialchars($settings['font_body']) ?>', sans-serif;
-    }
-  </style>
-</head>
-<body>
-
-<header class="topnav">
-  <span class="nav-badge">🐾</span>
-  <span class="nav-brand">MyBledi<small>Smart Vet</small></span>
-  <nav aria-label="Project pages">
-    <ul>
-      <li><a href="Smart_Vet.html">Smart Vet home</a></li>
-      <li><a href="owner.html" aria-current="page">Pet owner space</a></li>
-      <li><a href="vet.html">Veterinarian space</a></li>
-    </ul>
-  </nav>
-</header>
-
-<main>
 
   <div class="page-head">
-    <span class="eyebrow">PET OWNER / ADOPTER</span>
-    <h1>Your pet owner space</h1>
-    <p class="lead">Manage your animals, adopt a pet, find a vet or a store, and book appointments.</p>
+    <span class="eyebrow"><?= t('owner_eyebrow') ?></span>
+    <h1><?= t('owner_h1') ?></h1>
+    <p class="lead"><?= t('owner_lead') ?></p>
   </div>
-  <p><a class="backlink" href="Smart_Vet.html">&larr; Back: change role</a></p>
+  <p><a class="backlink" href="Smart_Vet.html">&larr; <?= t('back_change_role') ?></a></p>
 
   <!-- my pets: this part now really works, it's a PHP page with a database -->
   <section id="my-pets">
-    <h3>1. My pets</h3>
-    <p>Add your animals and keep their information up to date.</p>
-    <p><a class="btn btn-light" href="pets.php">Open "My pets" &rarr;</a></p>
+    <h3>1. <?= t('sec_my_pets') ?></h3>
+    <p><?= t('my_pets_desc') ?></p>
+    <p><a class="btn btn-light" href="pets.php"><?= t('open_my_pets') ?> &rarr;</a></p>
   </section>
 
   <hr>
 
   <!-- adopt a pet: search and filter the animals -->
   <section id="adopt">
-    <h3>2. Adopt a pet</h3>
+    <h3>2. <?= t('sec_adopt') ?></h3>
     <!-- filters: i choose something and click on Filter -->
     <form method="get" action="">
-      Search: <input type="search" name="q">
-      Type:
+      <?= t('search_label') ?>: <input type="search" name="q">
+      <?= t('type_label') ?>:
       <select name="type">
-        <option value="">All types</option>
+        <option value=""><?= t('all_types') ?></option>
         <option>Dog</option>
         <option>Cat</option>
         <option>Bird</option>
@@ -70,9 +37,9 @@ $settings = (new SettingsModel(Database::getConnection()))->get();
         <option>Reptile</option>
         <option>Other</option>
       </select>
-      City:
+      <?= t('city_label') ?>:
       <select name="city">
-        <option value="">All cities</option>
+        <option value=""><?= t('all_cities') ?></option>
         <option>Tunis</option>
         <option>Ariana</option>
         <option>Sfax</option>
@@ -82,24 +49,24 @@ $settings = (new SettingsModel(Database::getConnection()))->get();
         <option>Monastir</option>
         <option>Gabes</option>
       </select>
-      <button type="submit">Filter</button>
+      <button type="submit"><?= t('filter_btn') ?></button>
     </form>
 
     <!-- the data is empty, the backend will put it here -->
-    <p class="data-empty">Nothing here yet.</p>
+    <p class="data-empty"><?= t('nothing_yet') ?></p>
   </section>
 
   <hr>
 
   <!-- find a veterinarian: filter by city and specialty -->
   <section id="vets">
-    <h3>3. Find a veterinarian</h3>
+    <h3>3. <?= t('sec_find_vet') ?></h3>
     <!-- filters: i choose something and click on Filter -->
     <form method="get" action="">
-      Search: <input type="search" name="q">
-      City:
+      <?= t('search_label') ?>: <input type="search" name="q">
+      <?= t('city_label') ?>:
       <select name="city">
-        <option value="">All cities</option>
+        <option value=""><?= t('all_cities') ?></option>
         <option>Tunis</option>
         <option>Ariana</option>
         <option>Sfax</option>
@@ -109,9 +76,9 @@ $settings = (new SettingsModel(Database::getConnection()))->get();
         <option>Monastir</option>
         <option>Gabes</option>
       </select>
-      Specialty:
+      <?= t('specialty_label') ?>:
       <select name="specialty">
-        <option value="">All specialties</option>
+        <option value=""><?= t('all_specialties') ?></option>
         <option>Small animals</option>
         <option>Surgery</option>
         <option>Exotic pets</option>
@@ -120,24 +87,24 @@ $settings = (new SettingsModel(Database::getConnection()))->get();
         <option>Dentistry</option>
         <option>Large animals</option>
       </select>
-      <button type="submit">Filter</button>
+      <button type="submit"><?= t('filter_btn') ?></button>
     </form>
 
     <!-- the data is empty, the backend will put it here -->
-    <p class="data-empty">Nothing here yet.</p>
+    <p class="data-empty"><?= t('nothing_yet') ?></p>
   </section>
 
   <hr>
 
   <!-- stores: find a store -->
   <section id="stores">
-    <h3>4. Stores</h3>
+    <h3>4. <?= t('sec_stores') ?></h3>
     <!-- filters: i choose something and click on Filter -->
     <form method="get" action="">
-      Search: <input type="search" name="q">
-      City:
+      <?= t('search_label') ?>: <input type="search" name="q">
+      <?= t('city_label') ?>:
       <select name="city">
-        <option value="">All cities</option>
+        <option value=""><?= t('all_cities') ?></option>
         <option>Tunis</option>
         <option>Ariana</option>
         <option>Sfax</option>
@@ -147,24 +114,21 @@ $settings = (new SettingsModel(Database::getConnection()))->get();
         <option>Monastir</option>
         <option>Gabes</option>
       </select>
-      Category: <input type="text" name="category">
-      <button type="submit">Filter</button>
+      <?= t('category_label') ?>: <input type="text" name="category">
+      <button type="submit"><?= t('filter_btn') ?></button>
     </form>
 
     <!-- the data is empty, the backend will put it here -->
-    <p class="data-empty">Nothing here yet.</p>
+    <p class="data-empty"><?= t('nothing_yet') ?></p>
   </section>
 
   <hr>
 
   <!-- my appointments: this part now really works, it's a PHP page with a database -->
   <section id="owner-appointments">
-    <h3>5. My appointments</h3>
-    <p>Book an appointment with a veterinarian for one of your pets, or check your existing ones.</p>
-    <p><a class="btn btn-light" href="appointments.php">Open "Appointments" &rarr;</a></p>
+    <h3>5. <?= t('sec_owner_appts') ?></h3>
+    <p><?= t('owner_appts_desc') ?></p>
+    <p><a class="btn btn-light" href="appointments.php"><?= t('open_appointments') ?> &rarr;</a></p>
   </section>
 
-  <p class="pagefoot">&copy; 2026 MyBledi &mdash; Smart Vet</p>
-</main>
-</body>
-</html>
+<?php include __DIR__ . '/../views/partials/footer.php'; ?>

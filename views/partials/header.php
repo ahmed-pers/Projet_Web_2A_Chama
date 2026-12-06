@@ -1,26 +1,48 @@
 <?php
 /**
- * Shared top of every PHP page in the FRONT office (pets.php, appointments.php, support.php).
- * Variables expected before this file is included:
- *   $pageTitle   (string) e.g. "My pets"
- *   $activePage  (string) 'pets', 'appointments' or 'support' - which nav link to highlight
+ * Shared top of every FRONT OFFICE page (the 3 role pages + pets.php,
+ * appointments.php, support.php all include this - or, for the 3 .html
+ * pages, are processed as PHP via frontoffice/.htaccess / router.php so
+ * they can include it too).
  *
- * Also pulls site_settings from the DB, so colors/fonts/support info edited
- * from the back office (backoffice/settings.php) apply here automatically.
+ * Variables expected before this file is included:
+ *   $pageTitle     (string) e.g. "My pets"
+ *   $activePage    (string) which nav link to highlight
+ *   $hidePageHead  (bool, optional) true to skip the automatic <h1> (the
+ *                  home page builds its own hero instead)
+ *
+ * Pulls the site settings (colors, fonts, support email/phone) from the
+ * database so the whole front office reacts instantly to whatever the
+ * admin saves from backoffice/settings.php, and sets up the chosen
+ * language (English / French / Arabic) for this request.
  */
 require_once __DIR__ . '/../../config/Database.php';
 require_once __DIR__ . '/../../models/SettingsModel.php';
-$settings = (new SettingsModel(Database::getConnection()))->get();
+require_once __DIR__ . '/../../helpers/Translator.php';
+
+Translator::init();
+
+$pdo = Database::getConnection();
+$settings = (new SettingsModel($pdo))->get();
 
 $activePage = $activePage ?? '';
-function navCurrent($name, $activePage) { return $name === $activePage ? ' aria-current="page"' : ''; }
+$hidePageHead = $hidePageHead ?? false;
+function navCurrent($name, $activePage) { return $name === $activePage ? ' class="active"' : ''; }
+
+/** builds "?lang=xx" while keeping any other query string params (edit=, delete=...) on the current page */
+function langLink($code) {
+    $q = $_GET;
+    $q['lang'] = $code;
+    return '?' . http_build_query($q);
+}
 ?><!DOCTYPE html>
-<html lang="en">
+<html lang="<?= Translator::lang() ?>" dir="<?= Translator::dir() ?>">
 <head>
 <meta charset="UTF-8">
-<title>MyBledi - Smart Vet - <?= htmlspecialchars($pageTitle) ?></title>
+<title>MyBledi - <?= t('smart_vet') ?> - <?= htmlspecialchars($pageTitle ?? '') ?></title>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=<?= urlencode($settings['font_heading']) ?>:wght@600;700&family=<?= urlencode($settings['font_body']) ?>:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../assets/css/theme.css">
 <style>
@@ -28,26 +50,53 @@ function navCurrent($name, $activePage) { return $name === $activePage ? ' aria-
   --mb-navy: <?= htmlspecialchars($settings['color_primary']) ?>;
   --mb-teal: <?= htmlspecialchars($settings['color_accent']) ?>;
   --mb-gold: <?= htmlspecialchars($settings['color_gold']) ?>;
-  --font-heading: '<?= htmlspecialchars($settings['font_heading']) ?>', sans-serif;
-  --font-body: '<?= htmlspecialchars($settings['font_body']) ?>', sans-serif;
+  --font-heading: '<?= htmlspecialchars($settings['font_heading']) ?>', "Segoe UI", sans-serif;
+  --font-body: '<?= htmlspecialchars($settings['font_body']) ?>', "Segoe UI", sans-serif;
 }
 </style>
+<script>
+(function(){try{if(localStorage.getItem('mb-theme')==='light'){document.documentElement.setAttribute('data-theme','light');}}catch(e){}})();
+</script>
 </head>
 <body>
 
-<header class="topnav">
-  <span class="nav-badge">🐾</span>
-  <span class="nav-brand">MyBledi<small>Smart Vet</small></span>
-  <nav>
-    <ul>
-      <li><a href="Smart_Vet.html">Smart Vet home</a></li>
-      <li><a href="pets.php"<?= navCurrent('pets', $activePage) ?>>My pets</a></li>
-      <li><a href="appointments.php"<?= navCurrent('appointments', $activePage) ?>>Appointments</a></li>
-      <li><a href="support.php"<?= navCurrent('support', $activePage) ?>>Support</a></li>
-      <li><a href="../backoffice/dashboard.php">Admin</a></li>
-    </ul>
-  </nav>
-</header>
+<div class="site-shell">
+  <aside class="site-sidebar">
+    <div class="site-brand">
+      <span class="nav-badge">🐾</span>
+      <div><strong>MyBledi</strong><small><?= t('smart_vet') ?></small></div>
+    </div>
 
-<main>
-<div class="page-head"><h1><?= htmlspecialchars($pageTitle) ?></h1></div>
+    <nav class="site-nav">
+      <a href="Smart_Vet.html"<?= navCurrent('home', $activePage) ?>>🏠 <?= t('nav_home') ?></a>
+      <a href="pets.php"<?= navCurrent('pets', $activePage) ?>>🐾 <?= t('nav_pets') ?></a>
+      <a href="appointments.php"<?= navCurrent('appointments', $activePage) ?>>📅 <?= t('nav_appointments') ?></a>
+      <a href="support.php"<?= navCurrent('support', $activePage) ?>>✉️ <?= t('nav_support') ?></a>
+    </nav>
+
+    <div class="site-nav-group-label"><?= t('other_services') ?></div>
+    <nav class="site-nav site-nav-secondary">
+      <a href="indexFIXMYCITY.html">🏙️ <?= t('svc_fixmycity') ?></a>
+      <a href="lost-and-found.html">🔎 <?= t('svc_lostfound') ?></a>
+      <a href="smart-queue.html">🎫 <?= t('svc_queue') ?></a>
+      <a href="smart-sport.html">🏅 <?= t('svc_sport') ?></a>
+      <a href="transport.html">🚌 <?= t('svc_transport') ?></a>
+    </nav>
+
+    <div class="site-sidebar-foot">
+      <div class="utility-row">
+        <div class="lang-switch">
+          <a href="<?= langLink('en') ?>" class="<?= Translator::lang() === 'en' ? 'active' : '' ?>">EN</a>
+          <a href="<?= langLink('fr') ?>" class="<?= Translator::lang() === 'fr' ? 'active' : '' ?>">FR</a>
+          <a href="<?= langLink('ar') ?>" class="<?= Translator::lang() === 'ar' ? 'active' : '' ?>">AR</a>
+        </div>
+      </div>
+      <button type="button" class="theme-toggle-btn" onclick="mbToggleTheme()">🌓 <?= t('toggle_theme') ?></button>
+      <a class="backlink" href="../backoffice/dashboard.php">🛠 <?= t('nav_admin') ?></a>
+    </div>
+  </aside>
+
+  <main class="site-main">
+<?php if (!$hidePageHead): ?>
+<div class="page-head"><h1><?= htmlspecialchars($pageTitle ?? '') ?></h1></div>
+<?php endif; ?>

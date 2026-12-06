@@ -2,6 +2,9 @@
 require_once __DIR__ . '/../config/Database.php';
 require_once __DIR__ . '/../controllers/AuthController.php';
 require_once __DIR__ . '/../models/SettingsModel.php';
+require_once __DIR__ . '/../helpers/Translator.php';
+
+Translator::init();
 
 // already signed in? skip the login form
 if (AuthController::isLoggedIn()) {
@@ -20,8 +23,14 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         exit;
     }
 }
+
+function langLinkLogin($code) {
+    $q = $_GET;
+    $q['lang'] = $code;
+    return '?' . http_build_query($q);
+}
 ?><!DOCTYPE html>
-<html lang="en">
+<html lang="<?= Translator::lang() ?>" dir="<?= Translator::dir() ?>">
 <head>
 <meta charset="UTF-8">
 <title>Smart Vet Admin &mdash; Sign in</title>
@@ -38,28 +47,41 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
   --font-body: '<?= htmlspecialchars($settings['font_body']) ?>', sans-serif;
 }
 </style>
+<script>
+(function(){try{if(localStorage.getItem('mb-theme')==='light'){document.documentElement.setAttribute('data-theme','light');}}catch(e){}})();
+</script>
 </head>
 <body class="office-back">
 <div class="login-shell">
   <div class="login-card">
     <span class="nav-badge login-badge">🐾</span>
-    <h1>Smart Vet admin</h1>
-    <p class="lead">Sign in to manage pets, veterinarians, appointments and support messages.</p>
+    <h1><?= t('admin_title') ?></h1>
+    <p class="lead"><?= t('admin_subtitle') ?></p>
 
     <?php if ($error): ?><div class="alert alert-error"><?= htmlspecialchars($error) ?></div><?php endif; ?>
 
     <form method="post">
-      <label>Username
+      <label><?= t('field_username') ?>
         <input type="text" name="username" required autofocus value="<?= htmlspecialchars($_POST['username'] ?? '') ?>">
       </label>
-      <label>Password
+      <label><?= t('field_password') ?>
         <input type="password" name="password" required>
       </label>
-      <button type="submit" class="btn btn-light login-submit">Sign in</button>
+      <button type="submit" class="btn btn-light login-submit"><?= t('sign_in') ?></button>
     </form>
 
-    <p class="backlink"><a href="../frontoffice/Smart_Vet.html">&larr; Back to the site</a></p>
+    <div class="utility-row" style="justify-content:center; margin-top:18px;">
+      <div class="lang-switch">
+        <a href="<?= langLinkLogin('en') ?>" class="<?= Translator::lang() === 'en' ? 'active' : '' ?>">EN</a>
+        <a href="<?= langLinkLogin('fr') ?>" class="<?= Translator::lang() === 'fr' ? 'active' : '' ?>">FR</a>
+        <a href="<?= langLinkLogin('ar') ?>" class="<?= Translator::lang() === 'ar' ? 'active' : '' ?>">AR</a>
+      </div>
+      <button type="button" class="theme-toggle-btn" style="width:auto;" onclick="mbToggleTheme()">🌓</button>
+    </div>
+
+    <p class="backlink"><a href="../frontoffice/Smart_Vet.html">&larr; <?= t('back_to_site') ?></a></p>
   </div>
 </div>
+<script src="../assets/js/theme.js"></script>
 </body>
 </html>

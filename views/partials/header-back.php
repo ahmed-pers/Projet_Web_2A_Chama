@@ -16,8 +16,10 @@ require_once __DIR__ . '/../../config/Database.php';
 require_once __DIR__ . '/../../controllers/AuthController.php';
 require_once __DIR__ . '/../../models/SettingsModel.php';
 require_once __DIR__ . '/../../models/SupportModel.php';
+require_once __DIR__ . '/../../helpers/Translator.php';
 
 AuthController::requireLogin();
+Translator::init();
 
 $pdo = Database::getConnection();
 $settings = (new SettingsModel($pdo))->get();
@@ -28,8 +30,13 @@ function navBack($name, $activePage)
 {
     return $name === $activePage ? ' class="active"' : '';
 }
+function langLinkBack($code) {
+    $q = $_GET;
+    $q['lang'] = $code;
+    return '?' . http_build_query($q);
+}
 ?><!DOCTYPE html>
-<html lang="en">
+<html lang="<?= Translator::lang() ?>" dir="<?= Translator::dir() ?>">
 <head>
 <meta charset="UTF-8">
 <title>Smart Vet admin - <?= htmlspecialchars($pageTitle) ?></title>
@@ -47,6 +54,9 @@ function navBack($name, $activePage)
   --font-body: '<?= htmlspecialchars($settings['font_body']) ?>', "Segoe UI", sans-serif;
 }
 </style>
+<script>
+(function(){try{if(localStorage.getItem('mb-theme')==='light'){document.documentElement.setAttribute('data-theme','light');}}catch(e){}})();
+</script>
 </head>
 <body class="office-back">
 
@@ -54,25 +64,33 @@ function navBack($name, $activePage)
   <aside class="admin-sidebar">
     <div class="admin-brand">
       <span class="nav-badge">🐾</span>
-      <div><strong>MyBledi</strong><small>Smart Vet admin</small></div>
+      <div><strong>MyBledi</strong><small><?= t('smart_vet') ?> admin</small></div>
     </div>
 
     <nav class="admin-nav">
-      <a href="dashboard.php"<?= navBack('dashboard', $activePage) ?>><span>📊</span> Dashboard</a>
-      <a href="pets.php"<?= navBack('pets', $activePage) ?>><span>🐾</span> Pets</a>
-      <a href="appointments.php"<?= navBack('appointments', $activePage) ?>><span>📅</span> Appointments</a>
-      <a href="vets.php"<?= navBack('vets', $activePage) ?>><span>🩺</span> Veterinarians</a>
+      <a href="dashboard.php"<?= navBack('dashboard', $activePage) ?>><span>📊</span> <?= t('nav_dashboard') ?></a>
+      <a href="pets.php"<?= navBack('pets', $activePage) ?>><span>🐾</span> <?= t('nav_pets') ?></a>
+      <a href="appointments.php"<?= navBack('appointments', $activePage) ?>><span>📅</span> <?= t('nav_appointments') ?></a>
+      <a href="vets.php"<?= navBack('vets', $activePage) ?>><span>🩺</span> <?= t('vets_title') ?></a>
       <a href="messages.php"<?= navBack('messages', $activePage) ?>>
-        <span>✉️</span> Messages
+        <span>✉️</span> <?= t('nav_messages') ?>
         <?php if ($openMessages > 0): ?><span class="nav-pill"><?= $openMessages ?></span><?php endif; ?>
       </a>
-      <a href="settings.php"<?= navBack('settings', $activePage) ?>><span>⚙️</span> Settings</a>
+      <a href="settings.php"<?= navBack('settings', $activePage) ?>><span>⚙️</span> <?= t('nav_settings') ?></a>
     </nav>
 
     <div class="admin-sidebar-foot">
-      <div class="admin-whoami">Signed in as<br><strong><?= htmlspecialchars($_SESSION['admin_username'] ?? 'admin') ?></strong></div>
-      <a class="btn btn-outline btn-block" href="logout.php">Log out</a>
-      <a class="backlink" href="../frontoffice/Smart_Vet.html">&larr; Open the front office</a>
+      <div class="utility-row">
+        <div class="lang-switch">
+          <a href="<?= langLinkBack('en') ?>" class="<?= Translator::lang() === 'en' ? 'active' : '' ?>">EN</a>
+          <a href="<?= langLinkBack('fr') ?>" class="<?= Translator::lang() === 'fr' ? 'active' : '' ?>">FR</a>
+          <a href="<?= langLinkBack('ar') ?>" class="<?= Translator::lang() === 'ar' ? 'active' : '' ?>">AR</a>
+        </div>
+      </div>
+      <button type="button" class="theme-toggle-btn" onclick="mbToggleTheme()">🌓 <?= t('toggle_theme') ?></button>
+      <div class="admin-whoami"><?= t('signed_in_as') ?><br><strong><?= htmlspecialchars($_SESSION['admin_username'] ?? 'admin') ?></strong></div>
+      <a class="btn btn-outline btn-block" href="logout.php"><?= t('log_out') ?></a>
+      <a class="backlink" href="../frontoffice/Smart_Vet.html">&larr; <?= t('open_front_office') ?></a>
     </div>
   </aside>
 

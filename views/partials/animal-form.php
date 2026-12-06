@@ -6,71 +6,71 @@ $a = $editing ?? [];
 $isEdit = $editing !== null;
 ?>
 <details<?= $isEdit ? ' open' : '' ?>>
-  <summary><?= $isEdit ? 'Edit this pet' : 'Add a new pet' ?></summary>
+  <summary><?= $isEdit ? t('edit_pet') : t('add_new_pet') ?></summary>
   <form method="post" data-validate enctype="multipart/form-data">
     <?php if ($isEdit): ?>
       <input type="hidden" name="id" value="<?= (int) $a['id_animal'] ?>">
     <?php endif; ?>
 
     <div class="form-row">
-      <label>Pet name
+      <label><?= t('field_name') ?>
         <input type="text" name="nom" required value="<?= htmlspecialchars($a['nom'] ?? '') ?>">
       </label>
 
-      <label>Type
+      <label><?= t('type_label') ?>
         <select name="type" required>
-          <option value="">-- choose --</option>
+          <option value=""><?= t('choose_option') ?></option>
           <?php foreach (AnimalModel::TYPES as $t): ?>
             <option value="<?= $t ?>" <?= ($a['type'] ?? '') === $t ? 'selected' : '' ?>><?= $t ?></option>
           <?php endforeach; ?>
         </select>
       </label>
 
-      <label>Breed
+      <label><?= t('field_breed') ?>
         <input type="text" name="race" value="<?= htmlspecialchars($a['race'] ?? '') ?>">
       </label>
 
-      <label>Age
+      <label><?= t('field_age') ?>
         <input type="number" name="age" min="0" max="60" value="<?= htmlspecialchars((string) ($a['age'] ?? '')) ?>">
       </label>
     </div>
 
     <div class="form-row">
-      <label>Owner name
+      <label><?= t('field_owner_name') ?>
         <input type="text" name="nom_proprietaire" required value="<?= htmlspecialchars($a['nom_proprietaire'] ?? '') ?>">
       </label>
 
-      <label>Owner email
+      <label><?= t('field_owner_email') ?>
         <input type="email" name="email_proprietaire" value="<?= htmlspecialchars($a['email_proprietaire'] ?? '') ?>">
       </label>
 
-      <label>Owner phone
+      <label><?= t('field_owner_phone') ?>
         <input type="text" name="telephone_proprietaire" value="<?= htmlspecialchars($a['telephone_proprietaire'] ?? '') ?>">
       </label>
     </div>
 
     <div class="form-row">
-      <label style="flex:1 1 100%">Notes
+      <label style="flex:1 1 100%"><?= t('notes_label') ?>
         <textarea name="notes" rows="2"><?= htmlspecialchars($a['notes'] ?? '') ?></textarea>
       </label>
     </div>
 
     <div class="form-row">
-      <label>Photo <small>(JPG/PNG/WEBP/GIF, max 3&nbsp;MB)</small>
+      <label><?= t('field_photo') ?> <small><?= t('photo_hint') ?></small>
         <input type="file" name="photo" accept="image/jpeg,image/png,image/webp,image/gif">
       </label>
       <?php if (!empty($a['photo'])): ?>
         <div class="current-photo">
-          <img src="../<?= htmlspecialchars($a['photo']) ?>" alt="Current photo of <?= htmlspecialchars($a['nom'] ?? '') ?>">
-          <span>Current photo &mdash; choose a new file to replace it</span>
+          <img src="../<?= htmlspecialchars($a['photo']) ?>" alt="<?= htmlspecialchars($a['nom'] ?? '') ?>">
+          <span><?= t('current_photo_hint') ?></span>
         </div>
       <?php endif; ?>
     </div>
 
     <div class="actions-inline">
-      <button type="submit"><?= $isEdit ? 'Save changes' : 'Add pet' ?></button>
+      <button type="submit"><?= $isEdit ? t('save') : t('add_new_pet') ?></button>
       <?php if ($isEdit): ?>
-        <a class="backlink" href="pets.php">Cancel</a>
+        <a class="backlink" href="pets.php"><?= t('cancel') ?></a>
       <?php endif; ?>
     </div>
   </form>

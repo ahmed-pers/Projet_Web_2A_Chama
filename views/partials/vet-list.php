@@ -8,7 +8,7 @@
 <?php include __DIR__ . '/vet-form.php'; ?>
 
 <?php if (empty($veterinaires)): ?>
-  <p class="data-empty">Nothing here yet.</p>
+  <p class="data-empty"><?= t('nothing_yet') ?></p>
 <?php else: ?>
   <div class="data-grid">
     <?php foreach ($veterinaires as $v): ?>
@@ -26,15 +26,15 @@
         </div>
         <div class="data-card-body">
           <?php if ($v['telephone']): ?>
-            <div class="row"><span class="k">Phone</span><span><?= htmlspecialchars($v['telephone']) ?></span></div>
+            <div class="row"><span class="k"><?= t('phone_label') ?></span><span><?= htmlspecialchars($v['telephone']) ?></span></div>
           <?php endif; ?>
           <?php if ($v['email']): ?>
-            <div class="row"><span class="k">Email</span><span><?= htmlspecialchars($v['email']) ?></span></div>
+            <div class="row"><span class="k"><?= t('email_label') ?></span><span><?= htmlspecialchars($v['email']) ?></span></div>
           <?php endif; ?>
         </div>
         <div class="data-card-actions">
-          <a href="vets.php?edit=<?= (int) $v['id_veterinaire'] ?>">Edit</a>
-          <a href="vets.php?delete=<?= (int) $v['id_veterinaire'] ?>" onclick="return confirm('Delete this veterinarian?')">Delete</a>
+          <a href="vets.php?edit=<?= (int) $v['id_veterinaire'] ?>"><?= t('edit') ?></a>
+          <a href="vets.php?delete=<?= (int) $v['id_veterinaire'] ?>" onclick="return confirm('<?= t('confirm_delete_vet') ?>')"><?= t('delete') ?></a>
         </div>
       </div>
     <?php endforeach; ?>

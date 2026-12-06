@@ -1,9 +1,8 @@
-</main>
+    <p class="pagefoot"><?= t('footer_copy') ?></p>
+  </main>
+</div>
 
-<footer class="pagefoot">
-  MyBledi - Smart Vet module - built with PHP, PDO and MySQL.
-</footer>
-
+<script src="../assets/js/theme.js"></script>
 <script src="../assets/js/validate.js"></script>
 </body>
 </html>

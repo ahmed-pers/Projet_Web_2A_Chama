@@ -119,10 +119,20 @@ then in SQL Developer: `UPDATE admin_user SET password_hash = '<paste the hash>'
   page reads this on every request, so one save updates colors/fonts/contact info everywhere -
   no code to touch.
 - A visually separate back office: a dark **sidebar app shell** (Dashboard / Pets / Appointments
-  / Veterinarians / Messages / Settings), nothing like the front office's top navbar, so you
-  always know which side you're on. The dashboard shows live counts instead of placeholder dashes.
+  / Veterinarians / Messages / Settings), with its own colors so it never looks like the front
+  office's sidebar, so you always know which side you're on. The dashboard shows live counts
+  instead of placeholder dashes.
 - Modern card-based layouts everywhere (no plain HTML tables), Google Fonts (Poppins/Inter by
   default, changeable from Settings), photo thumbnails, status badges.
+- **Left-hand sidebar navigation** on every page, front and back office (no more top navbar) -
+  the front-office sidebar also links out to the rest of the team's MyBledi modules (Fix My
+  City, Lost and Found, Smart Queue, Smart Sport, Transport).
+- **3 languages** (English / Français / العربية): a flag-free EN/FR/AR switcher sits at the
+  bottom of every sidebar. The choice is saved in a cookie for a year, so it's remembered next
+  visit. Arabic automatically switches the whole layout to right-to-left.
+- **Light / dark mode**: a toggle button under the language switcher flips every page between
+  a dark theme (default) and a light one, remembered per-browser (`localStorage`), with no
+  flash of the wrong theme on reload.
 - Business rules: required fields, allowed type/specialty/status lists, age 0-60, valid email,
   date not in the past, a veterinarian can't be double-booked at the same date+time, and the
   same animal can't be booked twice the same day.

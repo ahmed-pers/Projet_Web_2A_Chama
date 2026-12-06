@@ -4,6 +4,9 @@ require_once __DIR__ . '/../config/Database.php';
 require_once __DIR__ . '/../controllers/AuthController.php';
 AuthController::requireLogin();
 require_once __DIR__ . '/../controllers/AnimalController.php';
+require_once __DIR__ . '/../helpers/Translator.php';
+
+Translator::init();
 
 $pdo = Database::getConnection();
 $controller = new AnimalController($pdo, 'back');
@@ -13,13 +16,13 @@ $message = $controller->message;
 $error = $controller->error;
 $editing = $controller->editing;
 $office = 'back';
-$pageTitle = 'Pets';
+$pageTitle = traw('pets_title');
 $activePage = 'pets';
 
 // ----- VIEW PART -----
 include __DIR__ . '/../views/partials/header-back.php';
 ?>
-<p>Every pet registered by every owner, with edit and delete.</p>
+<p><?= t('pets_back_intro') ?></p>
 
 <?php include __DIR__ . '/../views/partials/animal-list.php'; ?>
 

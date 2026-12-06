@@ -7,6 +7,9 @@ require_once __DIR__ . '/../models/AnimalModel.php';
 require_once __DIR__ . '/../models/VeterinaireModel.php';
 require_once __DIR__ . '/../models/RendezVousModel.php';
 require_once __DIR__ . '/../models/SupportModel.php';
+require_once __DIR__ . '/../helpers/Translator.php';
+
+Translator::init();
 
 $pdo = Database::getConnection();
 $petCount = (new AnimalModel($pdo))->count();
@@ -16,41 +19,41 @@ $todayCount = $rdv->countToday();
 $pendingCount = $rdv->countPending();
 $openMessages = (new SupportModel($pdo))->countOpen();
 
-$pageTitle = 'Dashboard';
+$pageTitle = traw('dash_title');
 $activePage = 'dashboard';
 
 // ----- VIEW PART -----
 include __DIR__ . '/../views/partials/header-back.php';
 ?>
-<p class="admin-lede">Everything you need to run Smart Vet day to day: pets, appointments, veterinarians, and the messages visitors send from the support page.</p>
+<p class="admin-lede"><?= t('dash_intro') ?></p>
 
 <div class="stat-row">
-  <div class="stat-card"><div class="value"><?= $petCount ?></div><div class="label">Registered pets</div></div>
-  <div class="stat-card"><div class="value"><?= $vetCount ?></div><div class="label">Veterinarians</div></div>
-  <div class="stat-card"><div class="value"><?= $todayCount ?></div><div class="label">Appointments today</div></div>
-  <div class="stat-card"><div class="value"><?= $pendingCount ?></div><div class="label">Pending appointments</div></div>
+  <div class="stat-card"><div class="value"><?= $petCount ?></div><div class="label"><?= t('stat_registered_pets') ?></div></div>
+  <div class="stat-card"><div class="value"><?= $vetCount ?></div><div class="label"><?= t('stat_vets') ?></div></div>
+  <div class="stat-card"><div class="value"><?= $todayCount ?></div><div class="label"><?= t('stat_appts_today') ?></div></div>
+  <div class="stat-card"><div class="value"><?= $pendingCount ?></div><div class="label"><?= t('stat_pending_appts') ?></div></div>
 </div>
 
 <div class="quick-grid">
   <a class="quick-card" href="pets.php">
     <span class="quick-icon">🐾</span>
-    <div><strong>Pets</strong><p>Every registered pet, add / edit / delete, with photos.</p></div>
+    <div><strong><?= t('nav_pets') ?></strong><p><?= t('card_pets_desc') ?></p></div>
   </a>
   <a class="quick-card" href="appointments.php">
     <span class="quick-icon">📅</span>
-    <div><strong>Appointments</strong><p>All bookings, joined with pet and veterinarian.</p></div>
+    <div><strong><?= t('nav_appointments') ?></strong><p><?= t('card_appts_desc') ?></p></div>
   </a>
   <a class="quick-card" href="vets.php">
     <span class="quick-icon">🩺</span>
-    <div><strong>Veterinarians</strong><p>Manage the clinic's team, with photos.</p></div>
+    <div><strong><?= t('vets_title') ?></strong><p><?= t('card_vets_desc') ?></p></div>
   </a>
   <a class="quick-card" href="messages.php">
     <span class="quick-icon">✉️</span>
-    <div><strong>Messages<?php if ($openMessages > 0): ?> <span class="nav-pill"><?= $openMessages ?> open</span><?php endif; ?></strong><p>Support messages, reply by email or SMS.</p></div>
+    <div><strong><?= t('nav_messages') ?><?php if ($openMessages > 0): ?> <span class="nav-pill"><?= $openMessages ?></span><?php endif; ?></strong><p><?= t('card_messages_desc') ?></p></div>
   </a>
   <a class="quick-card" href="settings.php">
     <span class="quick-icon">⚙️</span>
-    <div><strong>Settings</strong><p>Colors, fonts, support email and phone number.</p></div>
+    <div><strong><?= t('nav_settings') ?></strong><p><?= t('card_settings_desc') ?></p></div>
   </a>
 </div>
 

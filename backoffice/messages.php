@@ -4,6 +4,9 @@ require_once __DIR__ . '/../config/Database.php';
 require_once __DIR__ . '/../controllers/AuthController.php';
 AuthController::requireLogin();
 require_once __DIR__ . '/../controllers/SupportController.php';
+require_once __DIR__ . '/../helpers/Translator.php';
+
+Translator::init();
 
 $pdo = Database::getConnection();
 $controller = new SupportController($pdo);
@@ -14,54 +17,54 @@ $replyResult = $controller->handleReply();
 $tickets = $controller->list();
 $statusFilter = $_GET['status'] ?? '';
 
-$pageTitle = 'Support messages';
+$pageTitle = traw('messages_title');
 $activePage = 'messages';
 
 // ----- VIEW PART -----
 include __DIR__ . '/../views/partials/header-back.php';
 ?>
-<p class="admin-lede">Messages sent from the "Support" page on the front office. Each one came in either by email or by phone &mdash; reply the same way the visitor asked for.</p>
+<p class="admin-lede"><?= t('messages_intro') ?></p>
 
 <?php if ($replyResult): ?>
   <div class="alert <?= $replyResult['ok'] ? 'alert-ok' : 'alert-error' ?>"><?= htmlspecialchars($replyResult['note']) ?></div>
 <?php endif; ?>
 
 <div class="filter-tabs">
-  <a href="messages.php" class="<?= $statusFilter === '' ? 'active' : '' ?>">All</a>
-  <a href="messages.php?status=open" class="<?= $statusFilter === 'open' ? 'active' : '' ?>">Open</a>
-  <a href="messages.php?status=closed" class="<?= $statusFilter === 'closed' ? 'active' : '' ?>">Closed / replied</a>
+  <a href="messages.php" class="<?= $statusFilter === '' ? 'active' : '' ?>"><?= t('filter_all') ?></a>
+  <a href="messages.php?status=open" class="<?= $statusFilter === 'open' ? 'active' : '' ?>"><?= t('filter_open') ?></a>
+  <a href="messages.php?status=closed" class="<?= $statusFilter === 'closed' ? 'active' : '' ?>"><?= t('filter_closed') ?></a>
 </div>
 
 <?php if (empty($tickets)): ?>
-  <p class="data-empty">Nothing here yet.</p>
+  <p class="data-empty"><?= t('nothing_yet') ?></p>
 <?php else: ?>
   <div class="data-grid data-grid-wide">
-    <?php foreach ($tickets as $t): ?>
+    <?php foreach ($tickets as $ticket): ?>
       <div class="data-card message-card">
         <div class="data-card-head">
           <div style="flex:1">
             <div class="data-card-title">
-              <?= $t['contact_method'] === 'email' ? '📧' : '📱' ?>
-              <?= htmlspecialchars($t['nom']) ?>
+              <?= $ticket['contact_method'] === 'email' ? '📧' : '📱' ?>
+              <?= htmlspecialchars($ticket['nom']) ?>
             </div>
             <div class="data-card-sub">
-              <?= htmlspecialchars($t['contact_method'] === 'email' ? $t['email'] : $t['telephone']) ?>
-              &middot; <?= htmlspecialchars($t['date_ticket']) ?>
+              <?= htmlspecialchars($ticket['contact_method'] === 'email' ? $ticket['email'] : $ticket['telephone']) ?>
+              &middot; <?= htmlspecialchars($ticket['date_ticket']) ?>
             </div>
           </div>
-          <span class="badge badge-<?= $t['statut'] === 'open' ? 'pending' : 'done' ?>"><?= htmlspecialchars($t['statut']) ?></span>
+          <span class="badge badge-<?= $ticket['statut'] === 'open' ? 'pending' : 'done' ?>"><?= $ticket['statut'] === 'open' ? t('filter_open') : t('status_done') ?></span>
         </div>
         <div class="data-card-body">
-          <?php if ($t['sujet']): ?><div class="row"><span class="k">Subject</span><span><?= htmlspecialchars($t['sujet']) ?></span></div><?php endif; ?>
-          <div class="row"><span class="k">Message</span><span><?= nl2br(htmlspecialchars($t['message'])) ?></span></div>
-          <?php if ($t['reponse']): ?>
-            <div class="row"><span class="k">Your reply</span><span><?= nl2br(htmlspecialchars($t['reponse'])) ?> <em>(<?= htmlspecialchars($t['date_reponse']) ?>)</em></span></div>
+          <?php if ($ticket['sujet']): ?><div class="row"><span class="k"><?= t('subject_label') ?></span><span><?= htmlspecialchars($ticket['sujet']) ?></span></div><?php endif; ?>
+          <div class="row"><span class="k"><?= t('message_label') ?></span><span><?= nl2br(htmlspecialchars($ticket['message'])) ?></span></div>
+          <?php if ($ticket['reponse']): ?>
+            <div class="row"><span class="k"><?= t('your_reply') ?></span><span><?= nl2br(htmlspecialchars($ticket['reponse'])) ?> <em>(<?= htmlspecialchars($ticket['date_reponse']) ?>)</em></span></div>
           <?php endif; ?>
         </div>
         <form method="post" class="reply-form">
-          <input type="hidden" name="reply_to" value="<?= (int) $t['id_ticket'] ?>">
-          <textarea name="reponse" rows="2" placeholder="<?= $t['contact_method'] === 'email' ? 'Write your email reply...' : 'Write your SMS reply...' ?>"><?= htmlspecialchars($t['reponse'] ?? '') ?></textarea>
-          <button type="submit" class="btn btn-light btn-sm"><?= $t['contact_method'] === 'email' ? 'Send email reply' : 'Send SMS reply' ?></button>
+          <input type="hidden" name="reply_to" value="<?= (int) $ticket['id_ticket'] ?>">
+          <textarea name="reponse" rows="2" placeholder="<?= $ticket['contact_method'] === 'email' ? t('reply_email') : t('reply_phone') ?>"><?= htmlspecialchars($ticket['reponse'] ?? '') ?></textarea>
+          <button type="submit" class="btn btn-light btn-sm"><?= $ticket['contact_method'] === 'email' ? t('send_email_reply') : t('send_sms_reply') ?></button>
         </form>
       </div>
     <?php endforeach; ?>
