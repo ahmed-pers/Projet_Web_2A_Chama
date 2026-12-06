@@ -54,6 +54,17 @@ function langLinkLogin($code) {
 <body class="office-back">
 <div class="login-shell">
   <div class="login-card">
+    <div class="topbar-utility login-utility">
+      <button type="button" class="icon-btn" onclick="mbToggleTheme()" title="<?= t('toggle_theme') ?>" aria-label="<?= t('toggle_theme') ?>">🌓</button>
+      <div class="lang-dropdown">
+        <button type="button" id="langBtn" class="icon-btn" onclick="mbToggleLangMenu(event)" title="<?= t('language_label') ?>" aria-label="<?= t('language_label') ?>">🌐</button>
+        <div id="langMenu" class="lang-dropdown-list">
+          <a href="<?= langLinkLogin('en') ?>" class="<?= Translator::lang() === 'en' ? 'active' : '' ?>">🇬🇧 English</a>
+          <a href="<?= langLinkLogin('fr') ?>" class="<?= Translator::lang() === 'fr' ? 'active' : '' ?>">🇫🇷 Français</a>
+          <a href="<?= langLinkLogin('ar') ?>" class="<?= Translator::lang() === 'ar' ? 'active' : '' ?>">🇹🇳 العربية</a>
+        </div>
+      </div>
+    </div>
     <span class="nav-badge login-badge">🐾</span>
     <h1><?= t('admin_title') ?></h1>
     <p class="lead"><?= t('admin_subtitle') ?></p>
@@ -70,16 +81,7 @@ function langLinkLogin($code) {
       <button type="submit" class="btn btn-light login-submit"><?= t('sign_in') ?></button>
     </form>
 
-    <div class="utility-row" style="justify-content:center; margin-top:18px;">
-      <div class="lang-switch">
-        <a href="<?= langLinkLogin('en') ?>" class="<?= Translator::lang() === 'en' ? 'active' : '' ?>">EN</a>
-        <a href="<?= langLinkLogin('fr') ?>" class="<?= Translator::lang() === 'fr' ? 'active' : '' ?>">FR</a>
-        <a href="<?= langLinkLogin('ar') ?>" class="<?= Translator::lang() === 'ar' ? 'active' : '' ?>">AR</a>
-      </div>
-      <button type="button" class="theme-toggle-btn" style="width:auto;" onclick="mbToggleTheme()">🌓</button>
-    </div>
-
-    <p class="backlink"><a href="../frontoffice/Smart_Vet.html">&larr; <?= t('back_to_site') ?></a></p>
+    <p class="backlink" style="text-align:center; margin-top:18px;"><a href="../frontoffice/Smart_Vet.html">&larr; <?= t('back_to_site') ?></a></p>
   </div>
 </div>
 <script src="../assets/js/theme.js"></script>

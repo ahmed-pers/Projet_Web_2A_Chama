@@ -80,14 +80,6 @@ function langLinkBack($code) {
     </nav>
 
     <div class="admin-sidebar-foot">
-      <div class="utility-row">
-        <div class="lang-switch">
-          <a href="<?= langLinkBack('en') ?>" class="<?= Translator::lang() === 'en' ? 'active' : '' ?>">EN</a>
-          <a href="<?= langLinkBack('fr') ?>" class="<?= Translator::lang() === 'fr' ? 'active' : '' ?>">FR</a>
-          <a href="<?= langLinkBack('ar') ?>" class="<?= Translator::lang() === 'ar' ? 'active' : '' ?>">AR</a>
-        </div>
-      </div>
-      <button type="button" class="theme-toggle-btn" onclick="mbToggleTheme()">🌓 <?= t('toggle_theme') ?></button>
       <div class="admin-whoami"><?= t('signed_in_as') ?><br><strong><?= htmlspecialchars($_SESSION['admin_username'] ?? 'admin') ?></strong></div>
       <a class="btn btn-outline btn-block" href="logout.php"><?= t('log_out') ?></a>
       <a class="backlink" href="../frontoffice/Smart_Vet.html">&larr; <?= t('open_front_office') ?></a>
@@ -95,4 +87,17 @@ function langLinkBack($code) {
   </aside>
 
   <main class="admin-main">
+    <div class="admin-topbar">
+      <div class="topbar-utility">
+        <button type="button" class="icon-btn" onclick="mbToggleTheme()" title="<?= t('toggle_theme') ?>" aria-label="<?= t('toggle_theme') ?>">🌓</button>
+        <div class="lang-dropdown">
+          <button type="button" id="langBtn" class="icon-btn" onclick="mbToggleLangMenu(event)" title="<?= t('language_label') ?>" aria-label="<?= t('language_label') ?>">🌐</button>
+          <div id="langMenu" class="lang-dropdown-list">
+            <a href="<?= langLinkBack('en') ?>" class="<?= Translator::lang() === 'en' ? 'active' : '' ?>">🇬🇧 English</a>
+            <a href="<?= langLinkBack('fr') ?>" class="<?= Translator::lang() === 'fr' ? 'active' : '' ?>">🇫🇷 Français</a>
+            <a href="<?= langLinkBack('ar') ?>" class="<?= Translator::lang() === 'ar' ? 'active' : '' ?>">🇹🇳 العربية</a>
+          </div>
+        </div>
+      </div>
+    </div>
     <div class="page-head"><h1><?= htmlspecialchars($pageTitle) ?></h1></div>

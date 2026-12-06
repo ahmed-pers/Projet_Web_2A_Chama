@@ -16,6 +16,7 @@ return [
     'svc_sport' => 'Smart Sport',
     'svc_transport' => 'Transport',
     'toggle_theme' => 'Light / dark',
+    'language_label' => 'Language',
     'language' => 'Language',
     'footer_copy' => 'MyBledi - Smart Vet module - built with PHP, PDO and Oracle.',
 

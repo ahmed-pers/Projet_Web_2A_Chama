@@ -74,29 +74,36 @@ function langLink($code) {
       <a href="support.php"<?= navCurrent('support', $activePage) ?>>✉️ <?= t('nav_support') ?></a>
     </nav>
 
-    <div class="site-nav-group-label"><?= t('other_services') ?></div>
-    <nav class="site-nav site-nav-secondary">
-      <a href="indexFIXMYCITY.html">🏙️ <?= t('svc_fixmycity') ?></a>
-      <a href="lost-and-found.html">🔎 <?= t('svc_lostfound') ?></a>
-      <a href="smart-queue.html">🎫 <?= t('svc_queue') ?></a>
-      <a href="smart-sport.html">🏅 <?= t('svc_sport') ?></a>
-      <a href="transport.html">🚌 <?= t('svc_transport') ?></a>
-    </nav>
-
     <div class="site-sidebar-foot">
-      <div class="utility-row">
-        <div class="lang-switch">
-          <a href="<?= langLink('en') ?>" class="<?= Translator::lang() === 'en' ? 'active' : '' ?>">EN</a>
-          <a href="<?= langLink('fr') ?>" class="<?= Translator::lang() === 'fr' ? 'active' : '' ?>">FR</a>
-          <a href="<?= langLink('ar') ?>" class="<?= Translator::lang() === 'ar' ? 'active' : '' ?>">AR</a>
-        </div>
-      </div>
-      <button type="button" class="theme-toggle-btn" onclick="mbToggleTheme()">🌓 <?= t('toggle_theme') ?></button>
       <a class="backlink" href="../backoffice/dashboard.php">🛠 <?= t('nav_admin') ?></a>
     </div>
   </aside>
 
   <main class="site-main">
+    <div class="site-topbar">
+      <nav class="site-topbar-services" aria-label="<?= t('other_services') ?>">
+        <span class="site-topbar-label"><?= t('other_services') ?></span>
+        <div class="site-topbar-scroll">
+          <a href="indexFIXMYCITY.html">🏙️ <?= t('svc_fixmycity') ?></a>
+          <a href="lost-and-found.html">🔎 <?= t('svc_lostfound') ?></a>
+          <a href="smart-queue.html">🎫 <?= t('svc_queue') ?></a>
+          <a href="smart-sport.html">🏅 <?= t('svc_sport') ?></a>
+          <a href="transport.html">🚌 <?= t('svc_transport') ?></a>
+        </div>
+      </nav>
+
+      <div class="topbar-utility">
+        <button type="button" class="icon-btn" onclick="mbToggleTheme()" title="<?= t('toggle_theme') ?>" aria-label="<?= t('toggle_theme') ?>">🌓</button>
+        <div class="lang-dropdown">
+          <button type="button" id="langBtn" class="icon-btn" onclick="mbToggleLangMenu(event)" title="<?= t('language_label') ?>" aria-label="<?= t('language_label') ?>">🌐</button>
+          <div id="langMenu" class="lang-dropdown-list">
+            <a href="<?= langLink('en') ?>" class="<?= Translator::lang() === 'en' ? 'active' : '' ?>">🇬🇧 English</a>
+            <a href="<?= langLink('fr') ?>" class="<?= Translator::lang() === 'fr' ? 'active' : '' ?>">🇫🇷 Français</a>
+            <a href="<?= langLink('ar') ?>" class="<?= Translator::lang() === 'ar' ? 'active' : '' ?>">🇹🇳 العربية</a>
+          </div>
+        </div>
+      </div>
+    </div>
 <?php if (!$hidePageHead): ?>
 <div class="page-head"><h1><?= htmlspecialchars($pageTitle ?? '') ?></h1></div>
 <?php endif; ?>

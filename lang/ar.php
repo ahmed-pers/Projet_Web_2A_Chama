@@ -14,6 +14,7 @@ return [
     'svc_sport' => 'الرياضة الذكية',
     'svc_transport' => 'النقل',
     'toggle_theme' => 'فاتح / داكن',
+    'language_label' => 'اللغة',
     'language' => 'اللغة',
     'footer_copy' => 'مايبليدي - وحدة سمارت فيت - بُنيت باستخدام PHP وPDO وOracle.',
 

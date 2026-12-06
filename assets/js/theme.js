@@ -26,4 +26,21 @@
   };
 
   applyStoredTheme();
+
+  // Small dropdown used by the language button in the top-right corner
+  // (works the same in the front office and the back office).
+  window.mbToggleLangMenu = function (event) {
+    if (event) { event.stopPropagation(); }
+    var menu = document.getElementById('langMenu');
+    if (!menu) { return; }
+    menu.classList.toggle('open');
+  };
+
+  document.addEventListener('click', function (event) {
+    var menu = document.getElementById('langMenu');
+    var btn = document.getElementById('langBtn');
+    if (!menu || !menu.classList.contains('open')) { return; }
+    if (event.target === btn || (btn && btn.contains(event.target))) { return; }
+    if (!menu.contains(event.target)) { menu.classList.remove('open'); }
+  });
 })();
