@@ -1,4 +1,3 @@
-    <p class="pagefoot"><?= t('footer_copy') ?></p>
   </main>
 </div>
 
