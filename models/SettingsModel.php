@@ -15,9 +15,9 @@ class SettingsModel
         'site_tagline' => 'Pet care in one place: your animals, veterinarians, adoption and stores.',
         'support_email' => 'support@smartvet.tn',
         'support_phone' => '+216 70 123 456',
-        'color_primary' => '#0e2a5c',
-        'color_accent' => '#1a7fb4',
-        'color_gold' => '#c9a24b',
+        'color_primary' => '#103040',
+        'color_accent' => '#2f7d8c',
+        'color_gold' => '#c0a050',
         'font_heading' => 'Poppins',
         'font_body' => 'Inter',
     ];

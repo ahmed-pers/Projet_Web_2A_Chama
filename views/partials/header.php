@@ -55,7 +55,7 @@ function langLink($code) {
 }
 </style>
 <script>
-(function(){try{if(localStorage.getItem('mb-theme')==='light'){document.documentElement.setAttribute('data-theme','light');}}catch(e){}})();
+(function(){try{if(localStorage.getItem('mb-theme')==='dark'){document.documentElement.setAttribute('data-theme','dark');}}catch(e){}})();
 </script>
 </head>
 <body>
