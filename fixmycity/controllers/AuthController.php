@@ -4,12 +4,13 @@
  * It only has the SAME public method names as the workshop's class, so that at merge time
  * you simply replace this file with theirs and nothing else changes.
  *
- * Dev behaviour: every call "logs in" a fake user from the seed data in config/fixmycity.sql
- * (id 1 = user, id 2 = admin). Change DEV_ROLE to 'admin' to test the back office.
+ * Dev behaviour: when nobody is logged in, the front office uses the fake user from the seed data
+ * in config/fixmycity.sql (id 1 = user). The back office needs a real admin login
+ * (AdminLoginController: email + numeric password), so requireRole('admin') redirects to it.
  */
 class AuthController
 {
-    private const DEV_ROLE = 'admin'; // 'user' | 'admin'
+    private const DEV_ROLE = 'user'; // fake front office user when nobody is logged in ('user' | 'admin')
 
     public function __construct()
     {
@@ -25,7 +26,9 @@ class AuthController
 
     public static function isAuthenticated(): bool
     {
-        self::devLogin();
+        if (empty($_SESSION['user_id'])) {
+            self::devLogin();
+        }
         return !empty($_SESSION['user_id']);
     }
 
@@ -46,6 +49,10 @@ class AuthController
     {
         self::requireAuth();
         if (($_SESSION['role'] ?? null) !== $role) {
+            if ($role === 'admin') {
+                header('Location: index.php?action=admin_login');
+                exit;
+            }
             http_response_code(403);
             die('Access denied: you do not have the required permissions.');
         }

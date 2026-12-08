@@ -12,15 +12,19 @@ $descValue   = $old['description'] ?? ($report->getDescription() ?? '');
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>CityFix – Edit my report</title>
   <link rel="stylesheet" href="assets/css/style.css">
+  <script src="assets/js/theme.js"></script>
   <script src="assets/js/script.js" defer></script>
 </head>
 <body>
 
-  <?php require __DIR__ . '/partials/sidebar.php'; ?>
+  <?php require __DIR__ . '/partials/navbar.php'; ?>
+
+  <div class="page">
 
   <main id="content">
-    <header>
-      <h1>Edit my report</h1>
+    <header class="page-head">
+      <p class="eyebrow">Your space</p>
+      <h1>Edit my <span class="accent">report</span></h1>
       <p>You can change the category and the description while the report is pending.</p>
     </header>
 
@@ -55,5 +59,6 @@ $descValue   = $old['description'] ?? ($report->getDescription() ?? '');
 
   <?php require __DIR__ . '/partials/right_panel.php'; ?>
 
+  </div>
 </body>
 </html>

@@ -147,6 +147,37 @@ if (form) {
     return true;
   }
 
+  /* ---------- map (iframe): a click writes the location in the fields ---------- */
+  const mapFrame = document.getElementById("location-map");
+
+  window.addEventListener("message", (event) => {
+    // only trust our own map page (same origin, and really the iframe of this form)
+    if (event.origin !== window.location.origin) return;
+    if (!mapFrame || event.source !== mapFrame.contentWindow) return;
+
+    const data = event.data;
+    if (!data || data.type !== "fixmycity:location") return;
+
+    const lat = Number(data.lat);
+    const lng = Number(data.lng);
+    const valid = Number.isFinite(lat) && Number.isFinite(lng) &&
+                  lat >= -90 && lat <= 90 && lng >= -180 && lng <= 180;
+    if (!valid) return;
+
+    latInput.value = lat;
+    lngInput.value = lng;
+
+    const address = typeof data.address === "string" ? data.address.trim().slice(0, 255) : "";
+    if (address !== "") {
+      addressInput.value = address;
+      clearError("location");
+    } else if (data.done && !addressInput.disabled) {
+      // no street name found for this point: show the coordinates instead
+      setLocationMode("coordinates");
+    }
+    clearError("location");
+  });
+
   /* ---------- listeners (registered once at load) ---------- */
   checkbox.addEventListener("change", toggleDescription);
   addressBtn.addEventListener("click", () => setLocationMode("address"));
@@ -179,5 +210,6 @@ if (form) {
     setLocationMode("address");
     resetPreview();
     clearAllErrors();
+    if (mapFrame) mapFrame.src = mapFrame.src; // remove the marker
   });
 }

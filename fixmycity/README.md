@@ -8,8 +8,8 @@ to a department. Stack: PHP (OOP, MVC, PDO), MySQL, HTML/CSS/JS. Single entry po
 2. Import `config/fixmycity.sql` in phpMyAdmin (creates the DB, the tables, seed departments/categories and 2 dev users).
 3. Put `logo.png` and `avatar.png` in `assets/imgs/`, your background images in `assets/backgrounds/`.
 4. Open http://localhost/fixmycity/index.php  (front office)
-   Back office: set `DEV_ROLE` to `'admin'` in `controllers/AuthController.php` (stub), then
-   http://localhost/fixmycity/index.php?action=admin_reports
+   Back office: http://localhost/fixmycity/index.php?action=admin_login — email `admin1@example.com`,
+   numeric password `123456` (6 to 12 digits). Already imported the SQL? Run `config/admin_password_update.sql` once.
 
 ## Structure
 - `index.php` session config, security headers, router
@@ -32,7 +32,7 @@ address OR coordinates in range; edit/delete only own reports while pending; cat
 a category with reports cannot be deleted.
 Advanced: (1) status workflow pending -> in_progress -> resolved, no going back;
 (2) automatic routing category -> department -> contact_email (shown on forms and in the back office);
-(3) points and rank computed in PHP: 10 points per report in_progress/resolved, ranks by thresholds, no extra column.
+(3) points and rank computed in PHP: 10 points per report in_progress/resolved, ranks by thresholds (Uninvolved 0, First Voice 10, Report Rookie 50, Issue Scout 150, Community Watch 300), no extra column.
 
 ## Merging with the auth teammate
 - Replace `controllers/AuthController.php` (stub) with theirs. Same method names: `isAuthenticated`, `requireAuth`,

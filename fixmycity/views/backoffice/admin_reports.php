@@ -105,7 +105,6 @@ $nextStep = ['pending' => ['in_progress', 'Mark in progress'], 'in_progress' => 
 
           <footer>
             <p>
-              <img src="assets/imgs/avatar.png" alt="" width="24" height="24">
               by <?= e($r->getUsername()) ?>
             </p>
 

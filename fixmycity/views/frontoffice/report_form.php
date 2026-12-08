@@ -13,16 +13,20 @@ $wantsDesc  = !empty($old['add_description']);
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>CityFix – Report a problem</title>
   <link rel="stylesheet" href="assets/css/style.css">
+  <script src="assets/js/theme.js"></script>
   <script src="assets/js/script.js" defer></script>
 </head>
 <body>
 
-  <?php require __DIR__ . '/partials/sidebar.php'; ?>
+  <?php require __DIR__ . '/partials/navbar.php'; ?>
+
+  <div class="page">
 
   <!-- ========== MIDDLE: MAIN (the form) ========== -->
   <main id="content">
-    <header>
-      <h1>Report a problem</h1>
+    <header class="page-head">
+      <p class="eyebrow">Citizen report</p>
+      <h1>Report a <span class="accent">problem</span></h1>
       <p>Add a photo, tell us where it is, and we send it to the right department.</p>
     </header>
 
@@ -73,6 +77,12 @@ $wantsDesc  = !empty($old['add_description']);
           </div>
         </div>
 
+        <!-- Click on the map: the clicked point is written in the fields above (see script.js / map_picker.js) -->
+        <div class="map-picker">
+          <iframe id="location-map" src="index.php?action=location_picker" title="Map: click to choose the location" loading="lazy"></iframe>
+          <p class="hint">Click on the map to fill the location automatically.</p>
+        </div>
+
         <p class="error" id="location-error"<?= isset($errors['location']) ? '' : ' hidden' ?>><?= e($errors['location'] ?? '') ?></p>
       </fieldset>
 
@@ -119,5 +129,6 @@ $wantsDesc  = !empty($old['add_description']);
 
   <?php require __DIR__ . '/partials/right_panel.php'; ?>
 
+  </div>
 </body>
 </html>

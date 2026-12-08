@@ -61,7 +61,8 @@ INSERT IGNORE INTO problem_category (id, name, department_id) VALUES
   (6, 'Other',                   6);
 
 -- DEV ONLY (delete once the teammate's register/login works): one user and one admin.
--- Both use the workshop's test password: User@1234
+-- user1 uses the workshop's test password: User@1234
+-- admin1 logs in to the back office with a NUMERIC password: 123456
 INSERT IGNORE INTO users (id, username, email, password, role) VALUES
   (1, 'user1',  'user1@example.com',  '$2y$10$B9OJgl/Y9A05dLd4TYZtsuZ2.qLbFcnJYdxLHcije9.Z/hhkDxkcq', 'user'),
-  (2, 'admin1', 'admin1@example.com', '$2y$10$B9OJgl/Y9A05dLd4TYZtsuZ2.qLbFcnJYdxLHcije9.Z/hhkDxkcq', 'admin');
+  (2, 'admin1', 'admin1@example.com', '$2y$10$x2i9s2.JkJdH94fiwdODIOkKjl.5nnH8y09RxKhVFLkpRkoGDTuZ.', 'admin');
