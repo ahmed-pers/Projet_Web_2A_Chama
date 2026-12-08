@@ -47,10 +47,11 @@ class ReportController
     // Points: 10 per report taken into account by the admin (in_progress or resolved)
     private const POINTS_PER_REPORT = 10;
     private const RANKS = [
-        ['name' => 'Newcomer',       'min' => 0],
-        ['name' => 'Active citizen', 'min' => 50],
-        ['name' => 'Guardian',       'min' => 150],
-        ['name' => 'City hero',      'min' => 300],
+        ['name' => 'Uninvolved',      'min' => 0],    // no accepted report yet
+        ['name' => 'First Voice',     'min' => 10],   // 1st report accepted
+        ['name' => 'Report Rookie',   'min' => 50],
+        ['name' => 'Issue Scout',     'min' => 150],
+        ['name' => 'Community Watch', 'min' => 300],
     ];
     private const NOTICES = [
         'sent'         => ['success', 'Your report was sent to the right department. Thank you!'],
@@ -239,6 +240,13 @@ class ReportController
     public function showInfo(): void
     {
         $this->render('frontoffice/info');
+    }
+
+    /** Map shown in the iframe of the report form (click = coordinates + address) */
+    public function showLocationPicker(): void
+    {
+        AuthController::requireAuth();
+        require __DIR__ . '/../views/frontoffice/location_picker.php';
     }
 
     /* =====================================================
@@ -486,12 +494,14 @@ class ReportController
             $clean['category_id'] = (int) $categoryId;
         }
 
-        // 4. optional description, 500 characters max
-        $description = trim((string) ($post['description'] ?? ''));
-        if (mb_strlen($description) > 500) {
-            $errors['description'] = 'The description is limited to 500 characters.';
-        } elseif ($description !== '') {
-            $clean['description'] = $description;
+        // 4. optional description, 500 characters max (only when the checkbox is ticked)
+        if (!empty($post['add_description'])) {
+            $description = trim((string) ($post['description'] ?? ''));
+            if (mb_strlen($description) > 500) {
+                $errors['description'] = 'The description is limited to 500 characters.';
+            } elseif ($description !== '') {
+                $clean['description'] = $description;
+            }
         }
 
         return [$errors, $clean];
@@ -605,7 +615,6 @@ class ReportController
         return [
             'user' => [
                 'name'     => (string) ($_SESSION['username'] ?? ''),
-                'photo'    => 'assets/imgs/avatar.png',
                 'points'   => $points,
                 'rank'     => $rank['name'],
                 'progress' => $progress,

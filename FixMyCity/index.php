@@ -18,23 +18,45 @@ if (isset($_SESSION['last_activity']) && (time() - $_SESSION['last_activity'] > 
 $_SESSION['last_activity'] = time();
 
 // 3. HTTP security headers
-header('X-Frame-Options: DENY');
+$isMapPage = ($_GET['action'] ?? '') === 'location_picker';   // the page shown inside the form's iframe
+
+// DENY everywhere, except our own map page which our own form may frame
+header($isMapPage ? 'X-Frame-Options: SAMEORIGIN' : 'X-Frame-Options: DENY');
 header('X-Content-Type-Options: nosniff');
 header('Referrer-Policy: strict-origin-when-cross-origin');
-// Keep page resources local and block embedding; this app uses server-rendered forms.
-header("Content-Security-Policy: default-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:");
+if ($isMapPage) {
+    // map page only: OpenStreetMap tiles (images) + Nominatim (address lookup); still no external scripts
+    header("Content-Security-Policy: default-src 'self'; style-src 'self' 'unsafe-inline'; "
+         . "img-src 'self' data: blob: https://tile.openstreetmap.org; "
+         . "connect-src 'self' https://nominatim.openstreetmap.org; frame-ancestors 'self'");
+} else {
+    // 'self' for scripts (so no inline <script> / onclick in the views); blob: = photo preview before upload
+    // frame-src falls back to default-src 'self': only our own map page can be put in an iframe
+    header("Content-Security-Policy: default-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:");
+}
 
 // 4. Controllers
-require_once __DIR__ . '/user/AuthController.php';
+require_once __DIR__ . '/user/AuthController.php';          // account system (register, login, password reset)
 require_once __DIR__ . '/controllers/ReportController.php';
+require_once __DIR__ . '/controllers/AdminLoginController.php';
 
 $authController   = new AuthController();
 $reportController = new ReportController($authController);
+$adminLogin       = new AdminLoginController($authController);
 
 // 5. Routing
 $action = $_GET['action'] ?? 'auth';
 
+// Back office pages are for admins only. Anyone else (not signed in, or a normal user) is sent to the
+// admin login form instead of seeing a bare error. admin_login / admin_logout stay reachable.
+if (str_starts_with($action, 'admin_') && !in_array($action, ['admin_login', 'admin_logout'], true)
+    && ($_SESSION['role'] ?? null) !== 'admin') {
+    header('Location: index.php?action=admin_login');
+    exit;
+}
+
 switch ($action) {
+    // ---------------- ACCOUNT (public) ----------------
     case 'auth':
         $mode = (string) ($_GET['mode'] ?? 'login');
         if (!in_array($mode, ['login', 'register', 'forgot', 'reset'], true)) $mode = 'login';
@@ -80,6 +102,21 @@ switch ($action) {
         break;
     case 'info':
         $reportController->showInfo();
+        break;
+    case 'location_picker':        // map inside the iframe of the report form
+        $reportController->showLocationPicker();
+        break;
+
+    // ---------------- BACK OFFICE LOGIN (public) ----------------
+    case 'admin_login':            // GET = form, POST = check email + numeric password
+        if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+            $adminLogin->login();
+        } else {
+            $adminLogin->showLogin();
+        }
+        break;
+    case 'admin_logout':           // POST
+        $adminLogin->logout();
         break;
 
     // ---------------- BACK OFFICE (role: admin only) ----------------

@@ -1,8 +1,12 @@
 <?php // View: display only. Needs $user and $latestReports ?>
   <aside id="right-panel">
 
+    <div class="panel-top">
+      <span class="live"><span class="dot" aria-hidden="true"></span>My space</span>
+      <time datetime="<?= e(date('Y-m-d')) ?>"><?= e(date('d/m/Y')) ?></time>
+    </div>
+
     <section id="profile">
-      <img id="user-photo" src="<?= e($user['photo']) ?>" alt="Profile picture" width="72" height="72">
       <h2 id="user-name"><?= e($user['name']) ?></h2>
       <p>Rank: <span id="user-rank"><?= e($user['rank']) ?></span></p>
     </section>

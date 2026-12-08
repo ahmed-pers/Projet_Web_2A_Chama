@@ -3,6 +3,8 @@
 // Expects: $categories (CategoryModel[]), $errors, $old, $csrfToken, $user, $latestReports
 $currentPage = 'report_form';
 
+$coordsMode = (($old['latitude'] ?? '') !== '' || ($old['longitude'] ?? '') !== '');
+$wantsDesc  = !empty($old['add_description']);
 ?>
 <!DOCTYPE html>
 <html lang="en">
@@ -11,19 +13,24 @@ $currentPage = 'report_form';
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>CityFix – Report a problem</title>
   <link rel="stylesheet" href="assets/css/style.css">
+  <script src="assets/js/theme.js"></script>
+  <script src="assets/js/script.js" defer></script>
 </head>
 <body>
 
-  <?php require __DIR__ . '/partials/sidebar.php'; ?>
+  <?php require __DIR__ . '/partials/navbar.php'; ?>
+
+  <div class="page">
 
   <!-- ========== MIDDLE: MAIN (the form) ========== -->
   <main id="content">
-    <header>
-      <h1>Report a problem</h1>
+    <header class="page-head">
+      <p class="eyebrow">Citizen report</p>
+      <h1>Report a <span class="accent">problem</span></h1>
       <p>Add a photo, tell us where it is, and we send it to the right department.</p>
     </header>
 
-    <form id="report-form" action="index.php?action=report_create" method="post" enctype="multipart/form-data">
+    <form id="report-form" action="index.php?action=report_create" method="post" enctype="multipart/form-data" novalidate>
       <input type="hidden" name="csrf_token" value="<?= e($csrfToken) ?>">
 
       <?php if (isset($errors['form'])): ?>
@@ -35,6 +42,7 @@ $currentPage = 'report_form';
         <legend>1. Photo</legend>
         <label for="photo">Take or choose a picture</label>
         <input type="file" id="photo" name="photo" accept="image/jpeg,image/png,image/webp" capture="environment" required>
+        <img id="photo-preview" src="" alt="Preview of the selected photo" hidden>
         <p class="error" id="photo-error"<?= isset($errors['photo']) ? '' : ' hidden' ?>><?= e($errors['photo'] ?? '') ?></p>
       </fieldset>
 
@@ -42,21 +50,37 @@ $currentPage = 'report_form';
       <fieldset>
         <legend>2. Location</legend>
 
-        <label for="address">Road, street or address (or enter coordinates)</label>
-        <input type="text" id="address" name="address" maxlength="255" placeholder="Street, neighbourhood, landmark…" value="<?= e($old['address'] ?? '') ?>">
-        <div id="coords-fields">
+        <div class="mode-switch" role="group" aria-label="How do you want to give the location?">
+          <button type="button" id="mode-address" aria-pressed="<?= $coordsMode ? 'false' : 'true' ?>">Address</button>
+          <button type="button" id="mode-coords" aria-pressed="<?= $coordsMode ? 'true' : 'false' ?>">Coordinates</button>
+        </div>
+
+        <div id="address-fields"<?= $coordsMode ? ' hidden' : '' ?>>
+          <label for="address">Road, street or address</label>
+          <input type="text" id="address" name="address" maxlength="255"
+                 placeholder="Street, neighbourhood, landmark…"
+                 value="<?= e($old['address'] ?? '') ?>" required<?= $coordsMode ? ' disabled' : '' ?>>
+        </div>
+
+        <div id="coords-fields"<?= $coordsMode ? '' : ' hidden' ?>>
           <div class="coords">
             <div>
               <label for="latitude">Latitude</label>
               <input type="number" id="latitude" name="latitude" step="any" min="-90" max="90"
-                     placeholder="36.8065" value="<?= e($old['latitude'] ?? '') ?>">
+                     placeholder="36.8065" value="<?= e($old['latitude'] ?? '') ?>" required<?= $coordsMode ? '' : ' disabled' ?>>
             </div>
             <div>
               <label for="longitude">Longitude</label>
               <input type="number" id="longitude" name="longitude" step="any" min="-180" max="180"
-                     placeholder="10.1815" value="<?= e($old['longitude'] ?? '') ?>">
+                     placeholder="10.1815" value="<?= e($old['longitude'] ?? '') ?>" required<?= $coordsMode ? '' : ' disabled' ?>>
             </div>
           </div>
+        </div>
+
+        <!-- Click on the map: the clicked point is written in the fields above (see script.js / map_picker.js) -->
+        <div class="map-picker">
+          <iframe id="location-map" src="index.php?action=location_picker" title="Map: click to choose the location" loading="lazy"></iframe>
+          <p class="hint">Click on the map to fill the location automatically.</p>
         </div>
 
         <p class="error" id="location-error"<?= isset($errors['location']) ? '' : ' hidden' ?>><?= e($errors['location'] ?? '') ?></p>
@@ -83,8 +107,14 @@ $currentPage = 'report_form';
       <fieldset>
         <legend>4. Details (optional)</legend>
 
+        <div class="check">
+          <input type="checkbox" id="add-description" name="add_description" value="1"<?= $wantsDesc ? ' checked' : '' ?>>
+          <label for="add-description">I want to add a description</label>
+        </div>
+
         <label for="description">Description</label>
-        <textarea id="description" name="description" rows="4" maxlength="500" placeholder="Describe the problem…"><?= e($old['description'] ?? '') ?></textarea>
+        <textarea id="description" name="description" rows="4" maxlength="500"
+                  placeholder="Describe the problem…"<?= $wantsDesc ? '' : ' disabled' ?>><?= $wantsDesc ? e($old['description'] ?? '') : '' ?></textarea>
         <p class="hint">Up to 500 characters.</p>
         <p class="error" id="description-error"<?= isset($errors['description']) ? '' : ' hidden' ?>><?= e($errors['description'] ?? '') ?></p>
       </fieldset>
@@ -99,5 +129,6 @@ $currentPage = 'report_form';
 
   <?php require __DIR__ . '/partials/right_panel.php'; ?>
 
+  </div>
 </body>
 </html>

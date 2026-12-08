@@ -2,7 +2,7 @@
 CREATE DATABASE IF NOT EXISTS fixmycity CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
 USE fixmycity;
 
--- Teammate's table (same DDL as the workshop). IF NOT EXISTS: harmless if it already exists.
+-- Accounts table used by the sign-in / register system in user/. IF NOT EXISTS: harmless if it already exists.
 CREATE TABLE IF NOT EXISTS users (
   id         INT AUTO_INCREMENT PRIMARY KEY,
   username   VARCHAR(50)  NOT NULL UNIQUE,
@@ -50,6 +50,18 @@ CREATE TABLE IF NOT EXISTS report (
   CONSTRAINT fk_report_category FOREIGN KEY (category_id) REFERENCES problem_category(id) ON DELETE RESTRICT
 ) ENGINE=InnoDB;
 
+-- ---------------- vehicle rental ----------------
+CREATE TABLE IF NOT EXISTS rental_vehicle (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  name VARCHAR(100) NOT NULL,
+  type ENUM('Car','SUV','Van','Motorcycle','Scooter','Bicycle') NOT NULL,
+  location VARCHAR(100) NOT NULL,
+  details VARCHAR(255) NULL,
+  price_per_day DECIMAL(10,2) NOT NULL,
+  status ENUM('available','rented','maintenance') NOT NULL DEFAULT 'available',
+  created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP
+) ENGINE=InnoDB;
+
 -- ---------------- seed data ----------------
 INSERT IGNORE INTO department (id, name, contact_email) VALUES
   (1, 'Roads',          'roads@city.example'),
@@ -67,20 +79,9 @@ INSERT IGNORE INTO problem_category (id, name, department_id) VALUES
   (5, 'Water leak',              5),
   (6, 'Other',                   6);
 
--- ---------------- vehicle rental ----------------
-CREATE TABLE IF NOT EXISTS rental_vehicle (
-  id INT AUTO_INCREMENT PRIMARY KEY,
-  name VARCHAR(100) NOT NULL,
-  type ENUM('Car','SUV','Van','Motorcycle','Scooter','Bicycle') NOT NULL,
-  location VARCHAR(100) NOT NULL,
-  details VARCHAR(255) NULL,
-  price_per_day DECIMAL(10,2) NOT NULL,
-  status ENUM('available','rented','maintenance') NOT NULL DEFAULT 'available',
-  created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP
-) ENGINE=InnoDB;
-
--- DEV ONLY (delete once the teammate's register/login works): one user and one admin.
--- Both use the workshop's test password: User@1234
+-- DEV ONLY (delete before going live): one test user and one test admin.
+-- user1 uses the workshop's test password: User@1234
+-- admin1 logs in to the back office with a NUMERIC password: 123456
 INSERT IGNORE INTO users (id, username, email, password, role) VALUES
   (1, 'user1',  'user1@example.com',  '$2y$10$B9OJgl/Y9A05dLd4TYZtsuZ2.qLbFcnJYdxLHcije9.Z/hhkDxkcq', 'user'),
-  (2, 'admin1', 'admin1@example.com', '$2y$10$B9OJgl/Y9A05dLd4TYZtsuZ2.qLbFcnJYdxLHcije9.Z/hhkDxkcq', 'admin');
+  (2, 'admin1', 'admin1@example.com', '$2y$10$x2i9s2.JkJdH94fiwdODIOkKjl.5nnH8y09RxKhVFLkpRkoGDTuZ.', 'admin');
