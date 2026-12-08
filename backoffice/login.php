@@ -37,6 +37,7 @@ function langLinkLogin($code) {
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=<?= urlencode($settings['font_heading']) ?>:wght@600;700&family=<?= urlencode($settings['font_body']) ?>:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="icon" type="image/png" href="../assets/img/smart-vet.png">
 <link rel="stylesheet" href="../assets/css/theme.css">
 <style>
 :root {
@@ -65,7 +66,7 @@ function langLinkLogin($code) {
         </div>
       </div>
     </div>
-    <span class="nav-badge login-badge">🐾</span>
+    <img class="brand-logo login-badge" src="../assets/img/smart-vet.png" alt="Smart Vet">
     <h1><?= t('admin_title') ?></h1>
     <p class="lead"><?= t('admin_subtitle') ?></p>
 
