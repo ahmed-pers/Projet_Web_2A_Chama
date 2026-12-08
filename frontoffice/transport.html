@@ -1,7 +1,129 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Transport | City Services</title><link rel="stylesheet" href="../transport/assets/css/transport.css"><style>
-.friendly-transport{--ink:#263849;--muted:#71818c;--blue:#198b78;--blue-dark:#117464;--canvas:#f7f8f4;--line:#e8ece6;--shadow:0 12px 30px rgba(50,85,70,.07)}.friendly-transport .sidebar{background:#fffdf8;color:#52655f;border-right:1px solid #edf0e8}.friendly-transport .brand{color:#263849}.friendly-transport .brand-mark{background:#e0f3e8;color:#16846f}.friendly-transport .nav-label{color:#84928a}.friendly-transport .side-nav a{color:#596c65}.friendly-transport .side-nav a:hover,.friendly-transport .side-nav a[aria-current=page]{background:#eaf6ef;color:#176b58;box-shadow:inset 3px 0 #38a987}.friendly-transport .sidebar-note{background:#f5f7ee;border-color:#e7ecdf;color:#6f7f6e}.friendly-transport .sidebar-note strong{color:#344b3e}.friendly-transport .hero{background:radial-gradient(circle at 88% 25%,rgba(255,255,255,.48),transparent 30%),linear-gradient(120deg,#dff2e7,#c5e9d7 56%,#a8ddc9);color:#234538;box-shadow:none}.friendly-transport .hero p{color:#4f7161}.friendly-transport .hero .eyebrow{color:#277c63}.friendly-transport .hero-stat{color:#547263;border-color:rgba(57,113,86,.25)}.friendly-transport .hero-stat strong{color:#234538}.friendly-transport .page-heading h1,.friendly-transport h2,.friendly-transport h3{letter-spacing:-.025em}.friendly-transport .filter-panel{border-radius:20px;padding:22px}.friendly-transport .field input,.friendly-transport .field select{border-radius:12px}.friendly-transport .button{border-radius:12px}.friendly-transport .vehicle-card{border-radius:20px}.friendly-transport .vehicle-visual{height:164px;background:linear-gradient(135deg,#f4eadb,#f9f5eb);font-size:62px}.friendly-transport .vehicle-content{padding:20px}.friendly-transport .status-pill{background:#e5f5e9;color:#398254}.friendly-transport .notice{background:#eef5ec;color:#617568;border-radius:14px}@media(max-width:720px){.friendly-transport .sidebar{border-right:0;border-bottom:1px solid #edf0e8}.friendly-transport .hero{border-radius:18px}}
-+
-.friendly-transport .app-shell{display:flex;flex-direction:column;min-height:100vh}.friendly-transport .sidebar{width:100%;padding:14px clamp(18px,4vw,60px);display:flex;flex-direction:row;align-items:center;justify-content:space-between;gap:22px;border-right:0;border-bottom:1px solid #edf0e8;position:sticky;top:0;z-index:5;background:rgba(255,253,248,.96);backdrop-filter:blur(12px)}.friendly-transport .sidebar>div:first-of-type{display:flex;align-items:center;gap:18px}.friendly-transport .side-nav{display:flex;gap:6px}.friendly-transport .side-nav a{white-space:nowrap;padding:9px 13px}.friendly-transport .nav-label,.friendly-transport .sidebar-note{display:none}.friendly-transport .workspace{width:100%;max-width:1500px;margin:0 auto}.friendly-transport .topbar{margin-bottom:25px}@media(max-width:760px){.friendly-transport .sidebar{position:relative;align-items:flex-start;flex-direction:column;gap:10px;padding:12px 16px}.friendly-transport .sidebar>div:first-of-type{display:block;width:100%}.friendly-transport .side-nav{width:calc(100vw - 32px);overflow-x:auto;padding-bottom:2px}.friendly-transport .side-nav a{padding:8px 11px;font-size:13px}.friendly-transport .workspace{padding-top:18px}}
-</style><style id="top-navigation-layout">.friendly-transport .app-shell{display:block!important}.friendly-transport .sidebar{width:100%!important;min-height:68px;padding:10px clamp(16px,4vw,64px)!important;display:flex!important;flex-direction:row!important;align-items:center!important;justify-content:space-between!important;gap:24px!important;position:relative!important;top:auto!important}.friendly-transport .sidebar>div:first-of-type{display:block!important;flex:1}.friendly-transport .side-nav{display:flex!important;flex-direction:row!important;align-items:center;gap:8px!important}.friendly-transport .side-nav a{white-space:nowrap}.friendly-transport .workspace{width:100%;max-width:1500px;margin:0 auto}.friendly-transport .topbar{margin-top:20px}@media(max-width:760px){.friendly-transport .sidebar{align-items:flex-start!important;flex-direction:column!important;gap:8px!important}.friendly-transport .side-nav{width:calc(100vw - 32px);overflow-x:auto;flex-wrap:nowrap;padding-bottom:2px}.friendly-transport .side-nav a{padding:8px 11px;font-size:13px}.friendly-transport .workspace{padding-top:14px}}</style></head><body class="friendly-transport"><div class="app-shell"><aside class="sidebar"><a class="brand" href="index.html"><span class="brand-mark">↗</span> City Services</a><div><div class="nav-label">Transport</div><nav class="side-nav"><a href="index.html" aria-current="page">Browse vehicles</a><a href="../backoffice/transport.html">Manage vehicles</a><a href="../frontoffice/indexFIXMYCITY.html">Other services</a></nav></div><div class="sidebar-note"><strong>Here to help you get moving</strong>Pick a ride that suits your day and your budget.</div></aside><main class="workspace"><div class="topbar"><span class="breadcrumb">City Services / Transport</span><a class="topbar-label" href="../backoffice/transport.html">Open vehicle admin →</a></div><section class="hero"><span class="eyebrow">Let’s get you moving</span><h1>Where would you like to go?</h1><p>Find a comfy car, a nimble scooter, or a bicycle for a sunny day out. Browse local rides and choose what feels right.</p><div class="hero-stats"><div class="hero-stat"><strong id="total">0</strong>friendly rides</div><div class="hero-stat"><strong>6</strong>vehicle types</div><div class="hero-stat"><strong>TND</strong>local pricing</div></div></section><section class="panel filter-panel"><div class="filter-grid"><div class="field search-field"><label for="search">What are you looking for?</label><input id="search" type="search" placeholder="Name, location or details"></div><div class="field"><label for="type">Vehicle type</label><select id="type"><option value="">All types</option><option>Car</option><option>SUV</option><option>Van</option><option>Motorcycle</option><option>Scooter</option><option>Bicycle</option></select></div><div class="field"><label for="price">Maximum daily price</label><input id="price" type="number" min="0" step="1" placeholder="Any price"></div><button id="reset" class="button secondary" type="button">Clear filters</button></div></section><div class="results-heading"><h2>Rides ready for you</h2><div><span id="count" class="results-count"></span> &nbsp; <label class="results-count" for="sort">Sort:</label> <select id="sort" style="border:0;background:transparent;color:#2864e8;font-weight:700"><option value="newest">Newest</option><option value="low">Price: low to high</option><option value="high">Price: high to low</option><option value="name">Name</option></select></div></div><div id="cards" class="vehicle-grid"></div><p class="notice">Found a favorite? Send a quick message to ask about dates and pickup. Prices are per day in TND.</p></main></div><script>
-(()=>{const KEY='city-transport-vehicles-v1',seed=[{id:3,name:'Peugeot 3008',type:'SUV',location:'Sousse',details:'Spacious family SUV with air conditioning.',price:135,status:'available'},{id:2,name:'Yamaha NMAX',type:'Scooter',location:'La Marsa',details:'Fuel-efficient scooter, helmet included.',price:45,status:'available'},{id:1,name:'Toyota Corolla',type:'Car',location:'Tunis Centre',details:'Comfortable air-conditioned sedan for city trips.',price:95,status:'available'}],icon={Car:'🚗',SUV:'🚙',Van:'🚐',Motorcycle:'🏍️',Scooter:'🛵',Bicycle:'🚲'},read=()=>{try{return JSON.parse(localStorage.getItem(KEY))||seed}catch{return seed}},esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])),els=['search','type','price','sort'].map(x=>document.getElementById(x));function show(){let all=read().filter(x=>x.status==='available');document.getElementById('total').textContent=all.length;const q=els[0].value.toLowerCase().trim(),typ=els[1].value,max=Number(els[2].value)||Infinity;all=all.filter(v=>(`${v.name} ${v.type} ${v.location} ${v.details}`).toLowerCase().includes(q)&&(!typ||v.type===typ)&&Number(v.price)<=max);all.sort((a,b)=>els[3].value==='low'?a.price-b.price:els[3].value==='high'?b.price-a.price:els[3].value==='name'?a.name.localeCompare(b.name):b.id-a.id);document.getElementById('count').textContent=`${all.length} ${all.length===1?'ride':'rides'}`;document.getElementById('cards').innerHTML=all.map(v=>`<article class="vehicle-card"><div class="vehicle-visual">${icon[v.type]||'🚘'}</div><div class="vehicle-content"><div class="card-top"><div><h3>${esc(v.name)}</h3><span class="vehicle-type">${esc(v.type)}</span></div><span class="status-pill">Available</span></div><p class="vehicle-details">${esc(v.details||'Ready for your next journey.')}</p><div class="location">⌖ &nbsp;${esc(v.location)}</div><div class="card-bottom"><span class="price">${Number(v.price).toFixed(2)} <small>TND / day</small></span><a class="button" href="mailto:?subject=${encodeURIComponent('Rental enquiry: '+v.name)}&body=${encodeURIComponent('I am interested in '+v.name+' in '+v.location+'.')}">Ask about this ride →</a></div></div></article>`).join('')||'<div class="panel empty-state"><strong>No matching rides found</strong>Try changing your search or filters.</div>'}els.forEach(e=>e.addEventListener('input',show));document.getElementById('reset').onclick=()=>{els[0].value=els[1].value=els[2].value='';els[3].value='newest';show()};window.addEventListener('storage',show);show()})();
-</script></body></html>
+﻿<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Transport | City Services</title>
+  <link rel="stylesheet" href="../transport/assets/css/transport.css">
+</head>
+<body class="friendly-transport">
+  <div class="app-shell">
+    <aside class="sidebar">
+      <a class="brand" href="../services.php"><span class="brand-mark">&#9670;</span> City Services</a>
+      <div>
+        <div class="nav-label">Transport</div>
+        <nav class="side-nav">
+          <a href="transport.html" aria-current="page">Browse vehicles</a>
+          <a href="../backoffice/transport.html">Manage vehicles</a>
+          <a href="../services.php">All services</a>
+        </nav>
+      </div>
+      <div class="sidebar-note"><strong>Here to help you get moving</strong>Pick a ride that suits your day and your budget.</div>
+    </aside>
+
+    <main class="workspace">
+      <div class="topbar">
+        <span class="breadcrumb">City Services / Transport</span>
+        <a class="topbar-label" href="../backoffice/transport.html">Open vehicle admin &rarr;</a>
+      </div>
+
+      <section class="hero">
+        <span class="eyebrow">Let&rsquo;s get you moving</span>
+        <h1>Where would you like to go?</h1>
+        <p>Find a comfy car, a nimble scooter, or a bicycle for a sunny day out. Browse local rides and choose what feels right.</p>
+        <div class="hero-stats">
+          <div class="hero-stat"><strong id="total">0</strong>friendly rides</div>
+          <div class="hero-stat"><strong>6</strong>vehicle types</div>
+          <div class="hero-stat"><strong>TND</strong>local pricing</div>
+        </div>
+      </section>
+
+      <section class="panel filter-panel">
+        <div class="filter-grid">
+          <div class="field search-field">
+            <label for="search">What are you looking for?</label>
+            <input id="search" type="search" placeholder="Name, location or details">
+          </div>
+          <div class="field">
+            <label for="type">Vehicle type</label>
+            <select id="type">
+              <option value="">All types</option>
+              <option>Car</option><option>SUV</option><option>Van</option>
+              <option>Motorcycle</option><option>Scooter</option><option>Bicycle</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="price">Maximum daily price</label>
+            <input id="price" type="number" min="0" step="1" placeholder="Any price">
+          </div>
+          <button id="reset" class="button secondary" type="button">Clear filters</button>
+        </div>
+      </section>
+
+      <div class="results-heading">
+        <h2>Rides ready for you</h2>
+        <div>
+          <span id="count" class="results-count"></span>
+          &nbsp;
+          <label class="results-count" for="sort">Sort:</label>
+          <select id="sort" style="border:0;background:transparent;color:#b8872f;font-weight:700">
+            <option value="newest">Newest</option>
+            <option value="low">Price: low to high</option>
+            <option value="high">Price: high to low</option>
+            <option value="name">Name</option>
+          </select>
+        </div>
+      </div>
+
+      <div id="cards" class="vehicle-grid"></div>
+      <p class="notice">Found a favorite? Send a quick message to ask about dates and pickup. Prices are per day in TND.</p>
+    </main>
+  </div>
+
+  <script>
+    (() => {
+      const KEY = 'city-transport-vehicles-v1';
+      const seed = [
+        { id: 3, name: 'Peugeot 3008', type: 'SUV', location: 'Sousse', details: 'Spacious family SUV with air conditioning.', price: 135, status: 'available' },
+        { id: 2, name: 'Yamaha NMAX', type: 'Scooter', location: 'La Marsa', details: 'Fuel-efficient scooter, helmet included.', price: 45, status: 'available' },
+        { id: 1, name: 'Toyota Corolla', type: 'Car', location: 'Tunis Centre', details: 'Comfortable air-conditioned sedan for city trips.', price: 95, status: 'available' }
+      ];
+      const icon = { Car: '&#128663;', SUV: '&#128665;', Van: '&#128656;', Motorcycle: '&#127949;&#65039;', Scooter: '&#128757;', Bicycle: '&#128690;' };
+      const read = () => { try { return JSON.parse(localStorage.getItem(KEY)) || seed; } catch { return seed; } };
+      const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+      const els = ['search', 'type', 'price', 'sort'].map(id => document.getElementById(id));
+      function show() {
+        let all = read().filter(v => v.status === 'available');
+        document.getElementById('total').textContent = all.length;
+        const q = els[0].value.toLowerCase().trim(), typ = els[1].value, max = Number(els[2].value) || Infinity;
+        all = all.filter(v => (`${v.name} ${v.type} ${v.location} ${v.details}`).toLowerCase().includes(q) && (!typ || v.type === typ) && Number(v.price) <= max);
+        all.sort((a, b) => els[3].value === 'low' ? a.price - b.price : els[3].value === 'high' ? b.price - a.price : els[3].value === 'name' ? a.name.localeCompare(b.name) : b.id - a.id);
+        document.getElementById('count').textContent = `${all.length} ${all.length === 1 ? 'ride' : 'rides'}`;
+        document.getElementById('cards').innerHTML = all.map(v => `
+          <article class="vehicle-card">
+            <div class="vehicle-visual">${icon[v.type] || '&#128664;'}</div>
+            <div class="vehicle-content">
+              <div class="card-top">
+                <div><h3>${esc(v.name)}</h3><span class="vehicle-type">${esc(v.type)}</span></div>
+                <span class="status-pill">Available</span>
+              </div>
+              <p class="vehicle-details">${esc(v.details || 'Ready for your next journey.')}</p>
+              <div class="location">&#128205; ${esc(v.location)}</div>
+              <div class="card-bottom">
+                <span class="price">${Number(v.price).toFixed(2)} <small>TND / day</small></span>
+                <a class="button" href="mailto:?subject=${encodeURIComponent('Rental enquiry: ' + v.name)}&body=${encodeURIComponent('I am interested in ' + v.name + ' in ' + v.location + '.') }">Ask about this ride &rarr;</a>
+              </div>
+            </div>
+          </article>`).join('') || '<div class="panel empty-state"><strong>No matching rides found</strong>Try changing your search or filters.</div>';
+      }
+      els.forEach(el => el.addEventListener('input', show));
+      document.getElementById('reset').onclick = () => { els[0].value = ''; els[1].value = ''; els[2].value = ''; els[3].value = 'newest'; show(); };
+      window.addEventListener('storage', show);
+      show();
+    })();
+  </script>
+</body>
+</html>
+
+
+
