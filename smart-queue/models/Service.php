@@ -50,10 +50,10 @@ class Service extends Model
 
         // Règle métier : le nom et le préfixe doivent être uniques.
         if ($this->findByName($data['name'])) {
-            $errors[] = "Un service avec ce nom existe déjà.";
+            $errors[] = t('error.serviceExists');
         }
         if ($this->findByPrefix($data['prefix'])) {
-            $errors[] = "Ce préfixe est déjà utilisé par un autre service.";
+            $errors[] = t('error.prefixUsed');
         }
 
         if ($errors) {
@@ -79,16 +79,16 @@ class Service extends Model
     public function update($id, $data)
     {
         if (!$this->find($id)) {
-            return ['success' => false, 'errors' => ["Service introuvable."]];
+            return ['success' => false, 'errors' => [t('error.serviceNotFound')]];
         }
 
         $errors = [];
 
         if ($this->findByName($data['name'], $id)) {
-            $errors[] = "Un service avec ce nom existe déjà.";
+            $errors[] = t('error.serviceExists');
         }
         if ($this->findByPrefix($data['prefix'], $id)) {
-            $errors[] = "Ce préfixe est déjà utilisé par un autre service.";
+            $errors[] = t('error.prefixUsed');
         }
 
         if ($errors) {
@@ -118,7 +118,7 @@ class Service extends Model
         $service = $this->find($id);
 
         if (!$service) {
-            return ['success' => false, 'errors' => ["Service introuvable."]];
+            return ['success' => false, 'errors' => [t('error.serviceNotFound')]];
         }
 
         // Règle métier : on ne supprime pas un service qui possède des tickets.
@@ -126,7 +126,7 @@ class Service extends Model
         if ($tickets->countForService($id) > 0) {
             return [
                 'success' => false,
-                'errors'  => ["Impossible de supprimer : des tickets existent pour ce service. Désactivez-le plutôt."],
+                'errors'  => [t('error.serviceHasTickets')],
             ];
         }
 

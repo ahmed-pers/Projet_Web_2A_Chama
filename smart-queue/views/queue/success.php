@@ -6,7 +6,7 @@ $wait = $peopleAhead * (int) $ticket['avg_minutes'];
 <section class="page-narrow">
     <div class="ticket">
         <div class="ticket-top">
-            <span class="eyebrow">Ticket confirmé</span>
+            <span class="eyebrow"><?= e(t('success.eyebrow')) ?></span>
             <p class="ticket-code"><?= e($ticket['code']) ?></p>
             <p class="ticket-service"><?= e($ticket['service_name']) ?></p>
         </div>
@@ -14,32 +14,36 @@ $wait = $peopleAhead * (int) $ticket['avg_minutes'];
         <div class="ticket-body">
             <div class="ticket-grid">
                 <div>
-                    <span>Nom</span>
+                    <span><?= e(t('label.nameShort')) ?></span>
                     <strong><?= e($ticket['client_name']) ?></strong>
                 </div>
                 <div>
-                    <span>Téléphone</span>
+                    <span><?= e(t('label.phoneShort')) ?></span>
                     <strong><?= e($ticket['phone']) ?></strong>
                 </div>
                 <div>
-                    <span>Heure</span>
+                    <span><?= e(t('label.time')) ?></span>
                     <strong><?= short_time($ticket['created_at']) ?></strong>
                 </div>
                 <div>
-                    <span>Position</span>
+                    <span><?= e(t('label.position')) ?></span>
                     <strong>
-                        <?= (int) $position === 1 ? 'Vous êtes le prochain' : (int) $position . 'e dans la file' ?>
+                        <?= (int) $position === 1
+                            ? e(t('success.next'))
+                            : e(t('success.positionN', ['n' => (int) $position])) ?>
                     </strong>
                 </div>
                 <div>
-                    <span>Attente estimée</span>
-                    <strong><?= $wait === 0 ? "Moins d'une minute" : '≈ ' . $wait . ' min' ?></strong>
+                    <span><?= e(t('label.waitEstimate')) ?></span>
+                    <strong><?= $wait === 0
+                        ? e(t('success.lessMinute'))
+                        : '≈ ' . $wait . ' ' . e(t('home.min')) ?></strong>
                 </div>
                 <div>
-                    <span>Statut</span>
+                    <span><?= e(t('label.status')) ?></span>
                     <strong>
                         <span class="badge badge-<?= e($ticket['status']) ?>">
-                            <?= status_label($ticket['status']) ?>
+                            <?= e(status_label($ticket['status'])) ?>
                         </span>
                     </strong>
                 </div>
@@ -48,16 +52,16 @@ $wait = $peopleAhead * (int) $ticket['avg_minutes'];
 
         <div class="ticket-actions">
             <a class="btn btn-primary" href="<?= BASE_URL ?>/index.php?url=queue/status&code=<?= urlencode($ticket['code']) ?>">
-                Suivre mon ticket
+                <?= e(t('success.track')) ?>
             </a>
             <?php if ($linkedUser): ?>
-                <a class="btn btn-outline" href="<?= BASE_URL ?>/index.php?url=user/profile">Voir mes tickets</a>
+                <a class="btn btn-outline" href="<?= BASE_URL ?>/index.php?url=user/profile"><?= e(t('success.myTickets')) ?></a>
             <?php endif; ?>
-            <a class="btn btn-outline" href="<?= BASE_URL ?>/index.php">Retour à l'accueil</a>
+            <a class="btn btn-outline" href="<?= BASE_URL ?>/index.php"><?= e(t('success.home')) ?></a>
         </div>
     </div>
 
     <p class="form-note" style="margin-top: 16px;">
-        Conservez ce code : il vous permet de suivre votre position à tout moment.
+        <?= e(t('success.note')) ?>
     </p>
 </section>

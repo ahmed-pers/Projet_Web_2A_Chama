@@ -49,14 +49,14 @@ class AdminServicesController extends Controller
 
         $validator = new Validator($_POST);
         $validator
-            ->required('name', 'Le nom')
-            ->min('name', 3, 'Le nom')
-            ->max('name', 100, 'Le nom')
-            ->required('prefix', 'Le préfixe')
-            ->prefix('prefix', 'Le préfixe')
-            ->required('avg_minutes', 'La durée moyenne')
-            ->integer('avg_minutes', 1, 120, 'La durée moyenne')
-            ->max('description', 255, 'La description');
+            ->required('name', t('field.name'))
+            ->min('name', 3, t('field.name'))
+            ->max('name', 100, t('field.name'))
+            ->required('prefix', t('field.prefix'))
+            ->prefix('prefix', t('field.prefix'))
+            ->required('avg_minutes', t('field.avg'))
+            ->integer('avg_minutes', 1, 120, t('field.avg'))
+            ->max('description', 255, t('field.description'));
 
         $data = $this->formData();
 
@@ -72,7 +72,7 @@ class AdminServicesController extends Controller
             return;
         }
 
-        $this->flash('success', 'Le service a été créé avec succès.');
+        $this->flash('success', t('flash.serviceCreated'));
         $this->redirect('admin/services');
     }
 
@@ -82,7 +82,7 @@ class AdminServicesController extends Controller
         $service = $this->serviceModel->find($id);
 
         if (!$service) {
-            $this->flash('error', 'Service introuvable.');
+            $this->flash('error', t('error.serviceNotFound'));
             $this->redirect('admin/services');
         }
 
@@ -99,20 +99,20 @@ class AdminServicesController extends Controller
         $service = $this->serviceModel->find($id);
 
         if (!$service) {
-            $this->flash('error', 'Service introuvable.');
+            $this->flash('error', t('error.serviceNotFound'));
             $this->redirect('admin/services');
         }
 
         $validator = new Validator($_POST);
         $validator
-            ->required('name', 'Le nom')
-            ->min('name', 3, 'Le nom')
-            ->max('name', 100, 'Le nom')
-            ->required('prefix', 'Le préfixe')
-            ->prefix('prefix', 'Le préfixe')
-            ->required('avg_minutes', 'La durée moyenne')
-            ->integer('avg_minutes', 1, 120, 'La durée moyenne')
-            ->max('description', 255, 'La description');
+            ->required('name', t('field.name'))
+            ->min('name', 3, t('field.name'))
+            ->max('name', 100, t('field.name'))
+            ->required('prefix', t('field.prefix'))
+            ->prefix('prefix', t('field.prefix'))
+            ->required('avg_minutes', t('field.avg'))
+            ->integer('avg_minutes', 1, 120, t('field.avg'))
+            ->max('description', 255, t('field.description'));
 
         $data = $this->formData();
 
@@ -128,7 +128,7 @@ class AdminServicesController extends Controller
             return;
         }
 
-        $this->flash('success', 'Le service a été mis à jour.');
+        $this->flash('success', t('flash.serviceUpdated'));
         $this->redirect('admin/services');
     }
 
@@ -142,7 +142,7 @@ class AdminServicesController extends Controller
         $result = $this->serviceModel->deleteService($id);
 
         if ($result['success']) {
-            $this->flash('success', 'Le service a été supprimé.');
+            $this->flash('success', t('flash.serviceDeleted'));
         } else {
             $this->flash('error', implode(' ', $result['errors']));
         }

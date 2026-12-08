@@ -5,48 +5,93 @@ $isUserLogged = isset($_SESSION['user']);
 $isAdminLogged = $isUserLogged && ($_SESSION['user']['role'] ?? '') === 'admin';
 $showAdminShell = $isAdminArea && $isAdminLogged;
 $firstName = $isUserLogged ? explode(' ', trim($_SESSION['user']['name']))[0] : '';
+
+// Petit sélecteur de langue réutilisé dans le site et le back office.
+$langSwitcher = function () {
+    echo '<div class="lang-switch" aria-label="' . e(t('lang.label')) . '">';
+    foreach (available_languages() as $code => $label) {
+        $active = current_lang() === $code ? ' active' : '';
+        echo '<a class="lang-link' . $active . '" href="' . e(lang_url($code)) . '"'
+            . ' hreflang="' . e($code) . '" lang="' . e($code) . '" title="' . e($label) . '">'
+            . strtoupper($code) . '</a>';
+    }
+    echo '</div>';
+};
+
+// Bouton mode sombre / clair. Le JS change le libellé selon le thème actif.
+$themeToggle = function () {
+    echo '<button type="button" class="theme-toggle" data-theme-toggle aria-pressed="false"'
+        . ' data-label-dark="' . e(t('theme.toDark')) . '"'
+        . ' data-label-light="' . e(t('theme.toLight')) . '"'
+        . ' title="' . e(t('theme.toDark')) . '"'
+        . ' aria-label="' . e(t('theme.toDark')) . '">'
+        . '<span class="theme-icon-moon" aria-hidden="true">&#9789;</span>'
+        . '<span class="theme-icon-sun" aria-hidden="true">&#9728;</span>'
+        . '</button>';
+};
 ?>
 <!DOCTYPE html>
-<html lang="fr">
+<html lang="<?= e(current_lang()) ?>" dir="<?= e(lang_dir()) ?>">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Smart Queue — Gestion de file d'attente</title>
-    <link rel="stylesheet" href="<?= BASE_URL ?>/assets/css/style.css?v=2">
+    <title><?= e(t('app.title')) ?></title>
+    <link rel="icon" type="image/png" href="<?= BASE_URL ?>/assets/img/logo.png">
+    <script>
+        // Applique le thème enregistré avant le premier affichage (pas de flash).
+        (function () {
+            try {
+                if (localStorage.getItem('sq-theme') === 'dark') {
+                    document.documentElement.setAttribute('data-theme', 'dark');
+                }
+            } catch (error) {
+                // localStorage indisponible : on reste en mode clair.
+            }
+        })();
+    </script>
+    <link rel="stylesheet" href="<?= BASE_URL ?>/assets/css/style.css?v=15">
 </head>
 <body class="<?= $showAdminShell ? 'admin-body' : '' ?>">
 
 <?php if ($showAdminShell): ?>
     <div class="admin-shell">
         <aside class="sidebar">
-            <a class="brand" href="<?= BASE_URL ?>/index.php">Smart<span>Queue</span></a>
-            <p class="sidebar-caption">Back office</p>
+            <a class="brand" href="<?= BASE_URL ?>/index.php">
+                <img class="brand-logo" src="<?= BASE_URL ?>/assets/img/logo.png" alt="">
+                Smart<span>Queue</span>
+            </a>
+            <p class="sidebar-caption"><?= e(t('adminnav.caption')) ?></p>
 
             <nav class="side-nav">
                 <a href="<?= BASE_URL ?>/index.php?url=admin/dashboard"
                    class="<?= $currentUrl === 'admin/dashboard' ? 'active' : '' ?>">
-                    Tableau de bord
+                    <?= e(t('adminnav.dashboard')) ?>
                 </a>
                 <a href="<?= BASE_URL ?>/index.php?url=admin/services"
                    class="<?= strpos($currentUrl, 'admin/services') === 0 ? 'active' : '' ?>">
-                    Services
+                    <?= e(t('adminnav.services')) ?>
                 </a>
                 <a href="<?= BASE_URL ?>/index.php?url=admin/tickets"
                    class="<?= strpos($currentUrl, 'admin/tickets') === 0 ? 'active' : '' ?>">
-                    Tickets
+                    <?= e(t('adminnav.tickets')) ?>
                 </a>
                 <a href="<?= BASE_URL ?>/index.php?url=admin/users"
                    class="<?= strpos($currentUrl, 'admin/users') === 0 ? 'active' : '' ?>">
-                    Utilisateurs
+                    <?= e(t('adminnav.users')) ?>
                 </a>
                 <span class="side-sep"></span>
-                <a class="side-link" href="<?= BASE_URL ?>/index.php">Voir le site</a>
+                <a class="side-link" href="<?= BASE_URL ?>/index.php"><?= e(t('adminnav.site')) ?></a>
             </nav>
 
+            <div class="sidebar-tools">
+                <?php $themeToggle(); ?>
+                <?php $langSwitcher(); ?>
+            </div>
+
             <div class="sidebar-foot">
-                <p>Connecté en tant que</p>
+                <p><?= e(t('adminnav.connected')) ?></p>
                 <strong><?= e($_SESSION['user']['email']) ?></strong>
-                <a class="side-logout" href="<?= BASE_URL ?>/index.php?url=user/logout">Déconnexion</a>
+                <a class="side-logout" href="<?= BASE_URL ?>/index.php?url=user/logout"><?= e(t('nav.logout')) ?></a>
             </div>
         </aside>
 
@@ -61,33 +106,41 @@ $firstName = $isUserLogged ? explode(' ', trim($_SESSION['user']['name']))[0] : 
 <?php else: ?>
     <header class="site-header">
         <div class="container header-inner">
-            <a class="brand" href="<?= BASE_URL ?>/index.php">Smart<span>Queue</span></a>
+            <a class="brand" href="<?= BASE_URL ?>/index.php">
+                <img class="brand-logo" src="<?= BASE_URL ?>/assets/img/logo.png" alt="">
+                Smart<span>Queue</span>
+            </a>
 
             <nav class="main-nav">
                 <?php if ($isAdminArea): ?>
-                    <a href="<?= BASE_URL ?>/index.php">Retour au site</a>
+                    <a href="<?= BASE_URL ?>/index.php"><?= e(t('nav.backToSite')) ?></a>
                 <?php else: ?>
-                    <a href="<?= BASE_URL ?>/index.php">Accueil</a>
-                    <a href="<?= BASE_URL ?>/index.php?url=queue/status">Suivre un ticket</a>
+                    <a href="<?= BASE_URL ?>/index.php"><?= e(t('nav.home')) ?></a>
+                    <a href="<?= BASE_URL ?>/index.php?url=queue/status"><?= e(t('nav.track')) ?></a>
 
                     <?php if ($isUserLogged): ?>
-                        <a class="nav-user" href="<?= BASE_URL ?>/index.php?url=user/profile">Mes tickets</a>
-                        <span class="nav-user-name">Bonjour <?= e($firstName) ?></span>
-                        <a class="nav-logout" href="<?= BASE_URL ?>/index.php?url=user/logout">Déconnexion</a>
+                        <a class="nav-user" href="<?= BASE_URL ?>/index.php?url=user/profile"><?= e(t('nav.myTickets')) ?></a>
+                        <span class="nav-user-name"><?= e(t('nav.hello', ['name' => $firstName])) ?></span>
+                        <a class="nav-logout" href="<?= BASE_URL ?>/index.php?url=user/logout"><?= e(t('nav.logout')) ?></a>
                     <?php else: ?>
-                        <a class="nav-user" href="<?= BASE_URL ?>/index.php?url=user/login">Connexion</a>
-                        <a class="nav-signup" href="<?= BASE_URL ?>/index.php?url=user/register">Inscription</a>
+                        <a class="nav-user" href="<?= BASE_URL ?>/index.php?url=user/login"><?= e(t('nav.login')) ?></a>
+                        <a class="nav-signup" href="<?= BASE_URL ?>/index.php?url=user/register"><?= e(t('nav.register')) ?></a>
                     <?php endif; ?>
 
-                    <a class="nav-cta" href="<?= BASE_URL ?>/index.php?url=queue/take">Prendre un ticket</a>
+                    <a class="nav-cta" href="<?= BASE_URL ?>/index.php?url=queue/take"><?= e(t('nav.take')) ?></a>
 
                     <?php if ($isAdminLogged): ?>
-                        <a class="nav-admin" href="<?= BASE_URL ?>/index.php?url=admin/dashboard">Back office</a>
+                        <a class="nav-admin" href="<?= BASE_URL ?>/index.php?url=admin/dashboard"><?= e(t('nav.backOffice')) ?></a>
                     <?php elseif (!$isUserLogged): ?>
-                        <a class="nav-admin" href="<?= BASE_URL ?>/index.php?url=admin/login">Admin</a>
+                        <a class="nav-admin" href="<?= BASE_URL ?>/index.php?url=admin/login"><?= e(t('nav.admin')) ?></a>
                     <?php endif; ?>
                 <?php endif; ?>
             </nav>
+
+            <div class="header-tools">
+                <?php $themeToggle(); ?>
+                <?php $langSwitcher(); ?>
+            </div>
         </div>
     </header>
 

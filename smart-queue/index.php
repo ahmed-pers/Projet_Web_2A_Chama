@@ -19,6 +19,12 @@ require_once __DIR__ . '/core/Model.php';
 require_once __DIR__ . '/core/Controller.php';
 require_once __DIR__ . '/core/Validator.php';
 require_once __DIR__ . '/core/helpers.php';
+require_once __DIR__ . '/core/i18n.php';
+
+// Changement de langue depuis le sélecteur (?lang=fr|en|ar).
+if (isset($_GET['lang'])) {
+    set_lang((string) $_GET['lang']);
+}
 
 // Chargement automatique des modèles et des contrôleurs.
 spl_autoload_register(function ($class) {

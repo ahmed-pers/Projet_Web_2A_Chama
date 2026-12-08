@@ -1,11 +1,11 @@
 <?php /** Formulaire de prise de ticket. */ ?>
 <section class="page-narrow">
-    <a class="back-link" href="<?= BASE_URL ?>/index.php">← Retour à l'accueil</a>
+    <a class="back-link" href="<?= BASE_URL ?>/index.php"><?= e(t('take.back')) ?></a>
 
     <div class="page-head">
-        <span class="eyebrow">Nouveau ticket</span>
-        <h1>Prendre un ticket</h1>
-        <p>Choisissez un service et laissez-nous vos coordonnées.</p>
+        <span class="eyebrow"><?= e(t('take.eyebrow')) ?></span>
+        <h1><?= e(t('take.title')) ?></h1>
+        <p><?= e(t('take.sub')) ?></p>
     </div>
 
     <?php if (!empty($errors['global'])): ?>
@@ -14,18 +14,18 @@
 
     <?php if ($linkedUser): ?>
         <div class="alert alert-info">
-            Vos informations sont préremplies. Ce ticket sera ajouté à votre espace « Mes tickets ».
+            <?= e(t('take.prefilled')) ?>
         </div>
     <?php else: ?>
         <p class="form-hint" style="margin-bottom: 16px;">
-            <a href="<?= BASE_URL ?>/index.php?url=user/login">Connectez-vous</a> ou
-            <a href="<?= BASE_URL ?>/index.php?url=user/register">créez un compte</a> pour garder vos tickets.
+            <a href="<?= BASE_URL ?>/index.php?url=user/login"><?= e(t('take.login')) ?></a> <?= e(t('take.or')) ?>
+            <a href="<?= BASE_URL ?>/index.php?url=user/register"><?= e(t('take.create')) ?></a> <?= e(t('take.keep')) ?>
         </p>
     <?php endif; ?>
 
     <?php if (empty($services)): ?>
         <div class="empty">
-            <p>Aucun service n'est ouvert pour le moment. Revenez plus tard.</p>
+            <p><?= e(t('take.noServices')) ?></p>
         </div>
     <?php else: ?>
         <form method="post"
@@ -35,13 +35,13 @@
               novalidate>
 
             <div class="field">
-                <label for="service_id">Service</label>
+                <label for="service_id"><?= e(t('label.service')) ?></label>
                 <select id="service_id" name="service_id" data-rule="required">
-                    <option value="">-- Choisir un service --</option>
+                    <option value=""><?= e(t('take.chooseService')) ?></option>
                     <?php foreach ($services as $service): ?>
                         <option value="<?= (int) $service['id'] ?>"
                             <?= (string) ($old['service_id'] ?? '') === (string) $service['id'] ? 'selected' : '' ?>>
-                            <?= e($service['name']) ?> (≈ <?= (int) $service['avg_minutes'] ?> min / personne)
+                            <?= e($service['name']) ?> <?= e(t('take.perPerson', ['min' => (int) $service['avg_minutes']])) ?>
                         </option>
                     <?php endforeach; ?>
                 </select>
@@ -49,30 +49,30 @@
             </div>
 
             <div class="field">
-                <label for="client_name">Nom complet</label>
+                <label for="client_name"><?= e(t('label.name')) ?></label>
                 <input type="text"
                        id="client_name"
                        name="client_name"
                        value="<?= e($old['client_name'] ?? '') ?>"
-                       placeholder="Ex : Ahmed Ben Ali"
+                       placeholder="<?= e(t('take.namePlaceholder')) ?>"
                        data-rule="required|min:3|max:100">
                 <small class="field-error" data-error-for="client_name"><?= e($errors['client_name'] ?? '') ?></small>
             </div>
 
             <div class="field">
-                <label for="phone">Numéro de téléphone</label>
+                <label for="phone"><?= e(t('label.phone')) ?></label>
                 <input type="text"
                        id="phone"
                        name="phone"
                        value="<?= e($old['phone'] ?? '') ?>"
-                       placeholder="8 chiffres, ex : 25123456"
+                       placeholder="<?= e(t('take.phonePlaceholder')) ?>"
                        data-rule="required|phone">
                 <small class="field-error" data-error-for="phone"><?= e($errors['phone'] ?? '') ?></small>
             </div>
 
-            <button type="submit" class="btn btn-primary btn-block btn-lg">Obtenir mon ticket</button>
+            <button type="submit" class="btn btn-primary btn-block btn-lg"><?= e(t('take.submit')) ?></button>
 
-            <p class="form-note">Un seul ticket actif par numéro de téléphone et par jour.</p>
+            <p class="form-note"><?= e(t('take.note')) ?></p>
         </form>
     <?php endif; ?>
 </section>

@@ -35,7 +35,7 @@ class AdminTicketsController extends Controller
             $this->redirect('admin/tickets');
         }
 
-        $this->handleResult($this->ticketModel->call($id), 'Ticket appelé.');
+        $this->handleResult($this->ticketModel->call($id), t('flash.ticketCalled'));
     }
 
     // Appeler le ticket suivant d'un service.
@@ -45,7 +45,7 @@ class AdminTicketsController extends Controller
             $this->redirect('admin/dashboard');
         }
 
-        $this->handleResult($this->ticketModel->callNext($serviceId), 'Ticket suivant appelé.');
+        $this->handleResult($this->ticketModel->callNext($serviceId), t('flash.nextCalled'));
     }
 
     // Marquer un ticket comme servi.
@@ -55,7 +55,7 @@ class AdminTicketsController extends Controller
             $this->redirect('admin/tickets');
         }
 
-        $this->handleResult($this->ticketModel->serve($id), 'Ticket marqué comme servi.');
+        $this->handleResult($this->ticketModel->serve($id), t('flash.ticketServed'));
     }
 
     // Marquer un ticket comme absent.
@@ -65,7 +65,7 @@ class AdminTicketsController extends Controller
             $this->redirect('admin/tickets');
         }
 
-        $this->handleResult($this->ticketModel->markAbsent($id), 'Ticket marqué comme absent.');
+        $this->handleResult($this->ticketModel->markAbsent($id), t('flash.ticketAbsent'));
     }
 
     // Supprimer un ticket terminé.
@@ -75,7 +75,7 @@ class AdminTicketsController extends Controller
             $this->redirect('admin/tickets');
         }
 
-        $this->handleResult($this->ticketModel->deleteTicket($id), 'Ticket supprimé.');
+        $this->handleResult($this->ticketModel->deleteTicket($id), t('flash.ticketDeleted'));
     }
 
     // Affiche le message de succès ou d'erreur puis redirige.

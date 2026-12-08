@@ -7,6 +7,18 @@
 (function () {
     'use strict';
 
+    // Messages traduits fournis par PHP (voir views/layout/footer.php).
+    var I18N = window.SQ_I18N || {};
+
+    function message(key, fallback, values) {
+        var text = I18N[key] || fallback;
+        values = values || {};
+        Object.keys(values).forEach(function (name) {
+            text = text.split(':' + name).join(values[name]);
+        });
+        return text;
+    }
+
     function errorMessage(field, rule) {
         var parts = rule.split(':');
         var name = parts[0];
@@ -14,23 +26,23 @@
 
         switch (name) {
             case 'required':
-                return 'Ce champ est obligatoire.';
+                return message('required', 'Ce champ est obligatoire.');
             case 'min':
-                return 'Ce champ doit contenir au moins ' + args[0] + ' caractères.';
+                return message('min', 'Ce champ doit contenir au moins :min caractères.', { min: args[0] });
             case 'max':
-                return 'Ce champ ne doit pas dépasser ' + args[0] + ' caractères.';
+                return message('max', 'Ce champ ne doit pas dépasser :max caractères.', { max: args[0] });
             case 'phone':
-                return 'Le numéro doit contenir 8 chiffres (ex : 25123456).';
+                return message('phone', 'Le numéro doit contenir 8 chiffres (ex : 25123456).');
             case 'email':
-                return 'Entrez une adresse email valide.';
+                return message('email', 'Entrez une adresse email valide.');
             case 'match':
-                return 'Les mots de passe ne correspondent pas.';
+                return message('match', 'Les mots de passe ne correspondent pas.');
             case 'int':
-                return 'Ce champ doit être un nombre entre ' + args[0] + ' et ' + args[1] + '.';
+                return message('int', 'Ce champ doit être un nombre entre :min et :max.', { min: args[0], max: args[1] });
             case 'prefix':
-                return 'Le préfixe doit contenir 2 à 4 lettres.';
+                return message('prefix', 'Le préfixe doit contenir 2 à 4 lettres.');
             default:
-                return 'Valeur invalide.';
+                return message('invalid', 'Valeur invalide.');
         }
     }
 

@@ -34,11 +34,11 @@ class User extends Model
         $errors = [];
 
         if ($this->findByEmail($data['email'])) {
-            $errors[] = "Un compte existe déjà avec cet email.";
+            $errors[] = t('error.emailExists');
         }
 
         if ($data['phone'] !== '' && $this->findByPhone($data['phone'])) {
-            $errors[] = "Ce numéro de téléphone est déjà utilisé.";
+            $errors[] = t('error.phoneUsed');
         }
 
         if ($errors) {

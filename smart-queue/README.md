@@ -23,15 +23,13 @@ Il comprend un **Front Office** (compte client, prise de ticket et suivi) et un
 
 > Si le dossier est renommé, l'URL de base est détectée automatiquement.
 
-### Comptes de démonstration
-
-| Rôle | Email | Mot de passe |
-|---|---|---|
-| Administrateur | `admin@smartqueue.local` | `admin123` |
-| Client | `demo@smartqueue.local` | `demo1234` |
+### Comptes
 
 Les comptes sont stockés dans la table `users`. Les mots de passe sont hachés avec
 `password_hash()` puis vérifiés avec `password_verify()` (aucun mot de passe en clair).
+
+Les identifiants de démonstration sont fournis **séparément** dans la note locale du
+projet (fichier non versionné) et ne sont pas publiés dans ce dépôt.
 
 ---
 
@@ -50,6 +48,14 @@ Les comptes sont stockés dans la table `users`. Les mots de passe sont hachés 
 | Back | `?url=admin/services` | CRUD des services |
 | Back | `?url=admin/tickets` | Gestion des tickets du jour |
 | Back | `?url=admin/users` | Liste des comptes utilisateurs |
+
+### Langues
+
+L'interface est disponible en **français** (par défaut), **anglais** et **arabe**.
+Le petit sélecteur `FR | EN | AR` se trouve dans l'en-tête du site et dans la barre
+latérale du back office. La langue choisie est gardée en session et l'arabe passe
+automatiquement la page en écriture de droite à gauche (`dir="rtl"`). On peut aussi
+forcer une langue avec `?lang=fr`, `?lang=en` ou `?lang=ar` dans l'URL.
 
 ---
 

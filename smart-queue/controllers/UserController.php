@@ -40,20 +40,20 @@ class UserController extends Controller
 
         $validator = new Validator($_POST);
         $validator
-            ->required('name', 'Le nom')
-            ->min('name', 3, 'Le nom')
-            ->max('name', 100, 'Le nom')
-            ->required('email', 'L\'email')
-            ->email('email', 'L\'email')
-            ->max('email', 150, 'L\'email')
-            ->required('password', 'Le mot de passe')
-            ->min('password', 6, 'Le mot de passe')
-            ->max('password', 100, 'Le mot de passe')
-            ->required('password_confirm', 'La confirmation')
-            ->same('password_confirm', 'password', 'La confirmation');
+            ->required('name', t('field.name'))
+            ->min('name', 3, t('field.name'))
+            ->max('name', 100, t('field.name'))
+            ->required('email', t('field.email'))
+            ->email('email', t('field.email'))
+            ->max('email', 150, t('field.email'))
+            ->required('password', t('field.password'))
+            ->min('password', 6, t('field.password'))
+            ->max('password', 100, t('field.password'))
+            ->required('password_confirm', t('field.confirm'))
+            ->same('password_confirm', 'password', t('field.confirm'));
 
         if ($old['phone'] !== '') {
-            $validator->phone('phone', 'Le téléphone');
+            $validator->phone('phone', t('field.phone'));
         }
 
         if (!$validator->passes()) {
@@ -79,7 +79,7 @@ class UserController extends Controller
         $user = $this->userModel->findSafe($result['id']);
         session_regenerate_id(true);
         $_SESSION['user'] = $user;
-        $this->flash('success', 'Compte créé avec succès. Bienvenue !');
+        $this->flash('success', t('flash.accountCreated'));
         $this->redirect('user/profile');
     }
 
@@ -108,7 +108,7 @@ class UserController extends Controller
 
         if ($this->loginLocked($key)) {
             $this->view('user/login', [
-                'error' => 'Trop de tentatives. Réessayez dans quelques minutes.',
+                'error' => t('flash.tooMany'),
                 'email' => $email,
             ]);
             return;
@@ -119,7 +119,7 @@ class UserController extends Controller
         if (!$user) {
             $this->failedLogin($key);
             $this->view('user/login', [
-                'error' => 'Email ou mot de passe incorrect.',
+                'error' => t('flash.badCredentials'),
                 'email' => $email,
             ]);
             return;
@@ -130,11 +130,11 @@ class UserController extends Controller
         $_SESSION['user'] = $user;
 
         if ($user['role'] === 'admin') {
-            $this->flash('success', 'Bienvenue dans le back office.');
+            $this->flash('success', t('flash.welcomeAdmin'));
             $this->redirect('admin/dashboard');
         }
 
-        $this->flash('success', 'Connexion réussie.');
+        $this->flash('success', t('flash.loginOk'));
         $this->redirect('user/profile');
     }
 
@@ -155,7 +155,7 @@ class UserController extends Controller
     {
         unset($_SESSION['user']);
         session_regenerate_id(true);
-        $this->flash('success', 'Vous êtes déconnecté.');
+        $this->flash('success', t('flash.loggedOut'));
         $this->redirect('home');
     }
 }

@@ -17,14 +17,14 @@ class Ticket extends Model
 
         // Règle métier : le service doit exister et être ouvert.
         if (!$service) {
-            $errors[] = "Le service choisi n'existe pas.";
+            $errors[] = t('error.serviceMissing');
         } elseif ((int) $service['is_active'] !== 1) {
-            $errors[] = "Ce service est actuellement fermé.";
+            $errors[] = t('error.serviceClosed');
         }
 
         // Règle métier : une seule demande active par numéro de téléphone et par jour.
         if ($this->findActiveByPhone($data['phone'])) {
-            $errors[] = "Ce numéro possède déjà un ticket en cours aujourd'hui.";
+            $errors[] = t('error.phoneHasTicket');
         }
 
         if ($errors) {
@@ -217,11 +217,11 @@ class Ticket extends Model
         $ticket = $this->find($id);
 
         if (!$ticket) {
-            return ['success' => false, 'errors' => ["Ticket introuvable."]];
+            return ['success' => false, 'errors' => [t('error.ticketNotFound')]];
         }
 
         if ($ticket['status'] !== 'waiting') {
-            return ['success' => false, 'errors' => ["Ce ticket n'est plus en attente."]];
+            return ['success' => false, 'errors' => [t('error.ticketNotWaiting')]];
         }
 
         // Règle métier : un seul ticket appelé à la fois par service.
@@ -229,7 +229,7 @@ class Ticket extends Model
         if ($current) {
             return [
                 'success' => false,
-                'errors'  => ["Le ticket {$current['code']} est déjà appelé. Terminez-le avant d'appeler le suivant."],
+                'errors'  => [t('error.ticketAlreadyCalled', ['code' => $current['code']])],
             ];
         }
 
@@ -249,7 +249,7 @@ class Ticket extends Model
         if ($current) {
             return [
                 'success' => false,
-                'errors'  => ["Le ticket {$current['code']} est déjà appelé. Terminez-le avant d'appeler le suivant."],
+                'errors'  => [t('error.ticketAlreadyCalled', ['code' => $current['code']])],
             ];
         }
 
@@ -263,7 +263,7 @@ class Ticket extends Model
         $next = $stmt->fetch();
 
         if (!$next) {
-            return ['success' => false, 'errors' => ["Aucun ticket en attente pour ce service."]];
+            return ['success' => false, 'errors' => [t('error.noWaiting')]];
         }
 
         return $this->call($next['id']);
@@ -275,12 +275,12 @@ class Ticket extends Model
         $ticket = $this->find($id);
 
         if (!$ticket) {
-            return ['success' => false, 'errors' => ["Ticket introuvable."]];
+            return ['success' => false, 'errors' => [t('error.ticketNotFound')]];
         }
 
         // Règle métier : seule une personne appelée peut être servie.
         if ($ticket['status'] !== 'called') {
-            return ['success' => false, 'errors' => ["Seul un ticket appelé peut être marqué comme servi."]];
+            return ['success' => false, 'errors' => [t('error.onlyCalledServed')]];
         }
 
         $stmt = $this->db->prepare(
@@ -297,11 +297,11 @@ class Ticket extends Model
         $ticket = $this->find($id);
 
         if (!$ticket) {
-            return ['success' => false, 'errors' => ["Ticket introuvable."]];
+            return ['success' => false, 'errors' => [t('error.ticketNotFound')]];
         }
 
         if (!in_array($ticket['status'], ['waiting', 'called'], true)) {
-            return ['success' => false, 'errors' => ["Ce ticket est déjà terminé."]];
+            return ['success' => false, 'errors' => [t('error.alreadyFinished')]];
         }
 
         $stmt = $this->db->prepare(
@@ -318,13 +318,13 @@ class Ticket extends Model
         $ticket = $this->find($id);
 
         if (!$ticket) {
-            return ['success' => false, 'errors' => ["Ticket introuvable."]];
+            return ['success' => false, 'errors' => [t('error.ticketNotFound')]];
         }
 
         if (in_array($ticket['status'], ['waiting', 'called'], true)) {
             return [
                 'success' => false,
-                'errors'  => ["Impossible de supprimer un ticket encore actif. Terminez-le d'abord."],
+                'errors'  => [t('error.cannotDeleteActive')],
             ];
         }
 

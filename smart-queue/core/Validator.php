@@ -21,7 +21,7 @@ class Validator
     public function required($field, $label)
     {
         if ($this->value($field) === '') {
-            $this->errors[$field] = "$label est obligatoire.";
+            $this->errors[$field] = t('val.required', ['label' => $label]);
         }
         return $this;
     }
@@ -30,7 +30,7 @@ class Validator
     {
         $value = $this->value($field);
         if ($value !== '' && mb_strlen($value) < $length) {
-            $this->errors[$field] = "$label doit contenir au moins $length caractères.";
+            $this->errors[$field] = t('val.min', ['label' => $label, 'min' => $length]);
         }
         return $this;
     }
@@ -39,7 +39,7 @@ class Validator
     {
         $value = $this->value($field);
         if ($value !== '' && mb_strlen($value) > $length) {
-            $this->errors[$field] = "$label ne doit pas dépasser $length caractères.";
+            $this->errors[$field] = t('val.max', ['label' => $label, 'max' => $length]);
         }
         return $this;
     }
@@ -53,9 +53,9 @@ class Validator
         }
 
         if (!ctype_digit($value)) {
-            $this->errors[$field] = "$label doit être un nombre entier.";
+            $this->errors[$field] = t('val.integer', ['label' => $label]);
         } elseif ((int) $value < $min || (int) $value > $max) {
-            $this->errors[$field] = "$label doit être compris entre $min et $max.";
+            $this->errors[$field] = t('val.between', ['label' => $label, 'min' => $min, 'max' => $max]);
         }
         return $this;
     }
@@ -64,7 +64,7 @@ class Validator
     {
         $value = $this->value($field);
         if ($value !== '' && !preg_match('/^[0-9]{8}$/', $value)) {
-            $this->errors[$field] = "$label doit contenir 8 chiffres (ex : 25123456).";
+            $this->errors[$field] = t('val.phone', ['label' => $label]);
         }
         return $this;
     }
@@ -73,7 +73,7 @@ class Validator
     {
         $value = $this->value($field);
         if ($value !== '' && !filter_var($value, FILTER_VALIDATE_EMAIL)) {
-            $this->errors[$field] = "$label n'est pas une adresse email valide.";
+            $this->errors[$field] = t('val.email', ['label' => $label]);
         }
         return $this;
     }
@@ -81,7 +81,7 @@ class Validator
     public function same($field, $other, $label)
     {
         if ($this->value($field) !== $this->value($other)) {
-            $this->errors[$field] = "$label ne correspond pas au mot de passe.";
+            $this->errors[$field] = t('val.same', ['label' => $label]);
         }
         return $this;
     }
@@ -90,7 +90,7 @@ class Validator
     {
         $value = $this->value($field);
         if ($value !== '' && !preg_match('/^[A-Za-z]{2,4}$/', $value)) {
-            $this->errors[$field] = "$label doit contenir 2 à 4 lettres (ex : CL).";
+            $this->errors[$field] = t('val.prefix', ['label' => $label]);
         }
         return $this;
     }

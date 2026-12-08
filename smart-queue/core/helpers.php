@@ -12,14 +12,14 @@ function e($value)
 // Libellé lisible d'un statut de ticket.
 function status_label($status)
 {
-    $labels = [
-        'waiting' => 'En attente',
-        'called'  => 'Appelé',
-        'served'  => 'Servi',
-        'absent'  => 'Absent',
+    $keys = [
+        'waiting' => 'label.statusWaiting',
+        'called'  => 'label.statusCalled',
+        'served'  => 'label.statusServed',
+        'absent'  => 'label.statusAbsent',
     ];
 
-    return $labels[$status] ?? $status;
+    return isset($keys[$status]) ? t($keys[$status]) : $status;
 }
 
 // Heure courte à partir d'une date MySQL (ex: 14:05).

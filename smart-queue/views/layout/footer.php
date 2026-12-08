@@ -13,6 +13,9 @@
     </footer>
 <?php endif; ?>
 
-<script src="<?= BASE_URL ?>/assets/js/validate.js?v=2"></script>
+<script>
+window.SQ_I18N = <?= json_encode(js_translations(), JSON_UNESCAPED_UNICODE) ?>;
+</script>
+<script src="<?= BASE_URL ?>/assets/js/validate.js?v=4"></script>
 </body>
 </html>

@@ -30,7 +30,7 @@ class AdminLoginController extends Controller
 
         if ($this->loginLocked($key)) {
             $this->view('admin/login', [
-                'error' => 'Trop de tentatives. Réessayez dans quelques minutes.',
+                'error' => t('flash.tooMany'),
                 'email' => $email,
             ]);
             return;
@@ -42,7 +42,7 @@ class AdminLoginController extends Controller
             $this->failedLogin($key);
             error_log('Smart Queue : tentative de connexion admin échouée pour ' . $email);
             $this->view('admin/login', [
-                'error' => 'Email ou mot de passe incorrect.',
+                'error' => t('flash.badCredentials'),
                 'email' => $email,
             ]);
             return;
@@ -51,7 +51,7 @@ class AdminLoginController extends Controller
         $this->clearLoginAttempts($key);
         session_regenerate_id(true);
         $_SESSION['user'] = $user;
-        $this->flash('success', 'Bienvenue dans le back office.');
+        $this->flash('success', t('flash.welcomeAdmin'));
         $this->redirect('admin/dashboard');
     }
 
@@ -59,7 +59,7 @@ class AdminLoginController extends Controller
     {
         unset($_SESSION['user']);
         session_regenerate_id(true);
-        $this->flash('success', 'Vous êtes déconnecté.');
+        $this->flash('success', t('flash.loggedOut'));
         $this->redirect('home');
     }
 }

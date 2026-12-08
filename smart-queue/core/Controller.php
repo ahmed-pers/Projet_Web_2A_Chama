@@ -47,7 +47,7 @@ class Controller
     protected function requireLogin()
     {
         if (!$this->isLoggedIn()) {
-            $this->flash('error', 'Veuillez vous connecter pour continuer.');
+            $this->flash('error', t('flash.loginRequired'));
             $this->redirect('user/login');
         }
     }
@@ -55,12 +55,12 @@ class Controller
     protected function requireAdmin()
     {
         if (!$this->isLoggedIn()) {
-            $this->flash('error', 'Veuillez vous connecter pour accéder au back office.');
+            $this->flash('error', t('flash.adminRequired'));
             $this->redirect('user/login');
         }
 
         if (!$this->isAdmin()) {
-            $this->flash('error', 'Accès réservé à l\'administrateur.');
+            $this->flash('error', t('flash.adminOnly'));
             $this->redirect('home');
         }
     }

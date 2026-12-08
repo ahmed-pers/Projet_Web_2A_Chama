@@ -1,20 +1,20 @@
 <?php /** Liste des services (back office). */ ?>
 <div class="admin-page-head">
     <div>
-        <span class="eyebrow">Back office</span>
-        <h1>Services</h1>
-        <p>Gérez les services disponibles dans la file d'attente.</p>
+        <span class="eyebrow"><?= e(t('adminnav.caption')) ?></span>
+        <h1><?= e(t('services.title')) ?></h1>
+        <p><?= e(t('services.sub')) ?></p>
     </div>
     <a class="btn btn-primary" href="<?= BASE_URL ?>/index.php?url=admin/services/create">
-        + Nouveau service
+        <?= e(t('services.new')) ?>
     </a>
 </div>
 
 <?php if (empty($services)): ?>
     <div class="empty">
-        <p>Aucun service enregistré pour le moment.</p>
+        <p><?= e(t('services.empty')) ?></p>
         <a class="btn btn-primary" href="<?= BASE_URL ?>/index.php?url=admin/services/create">
-            Créer le premier service
+            <?= e(t('services.createFirst')) ?>
         </a>
     </div>
 <?php else: ?>
@@ -23,13 +23,13 @@
             <table class="table">
                 <thead>
                     <tr>
-                        <th>Nom</th>
-                        <th>Préfixe</th>
-                        <th>Durée moyenne</th>
-                        <th>En attente</th>
-                        <th>Tickets</th>
-                        <th>Statut</th>
-                        <th>Actions</th>
+                        <th><?= e(t('label.nameShort')) ?></th>
+                        <th><?= e(t('label.prefix')) ?></th>
+                        <th><?= e(t('services.thAvg')) ?></th>
+                        <th><?= e(t('label.waiting')) ?></th>
+                        <th><?= e(t('label.tickets')) ?></th>
+                        <th><?= e(t('label.status')) ?></th>
+                        <th><?= e(t('label.actions')) ?></th>
                     </tr>
                 </thead>
                 <tbody>
@@ -42,26 +42,26 @@
                                 <?php endif; ?>
                             </td>
                             <td><span class="badge badge-called"><?= e($service['prefix']) ?></span></td>
-                            <td><?= (int) $service['avg_minutes'] ?> min</td>
+                            <td><?= (int) $service['avg_minutes'] ?> <?= e(t('home.min')) ?></td>
                             <td><?= (int) $service['waiting_count'] ?></td>
                             <td><?= (int) $service['ticket_count'] ?></td>
                             <td>
                                 <?php if ((int) $service['is_active'] === 1): ?>
-                                    <span class="badge badge-open">Ouvert</span>
+                                    <span class="badge badge-open"><?= e(t('services.open')) ?></span>
                                 <?php else: ?>
-                                    <span class="badge badge-closed">Fermé</span>
+                                    <span class="badge badge-closed"><?= e(t('services.closed')) ?></span>
                                 <?php endif; ?>
                             </td>
                             <td>
                                 <div class="table-actions">
                                     <a class="btn btn-outline btn-sm"
                                        href="<?= BASE_URL ?>/index.php?url=admin/services/edit/<?= (int) $service['id'] ?>">
-                                        Modifier
+                                        <?= e(t('services.edit')) ?>
                                     </a>
                                     <form method="post"
                                           action="<?= BASE_URL ?>/index.php?url=admin/services/delete/<?= (int) $service['id'] ?>"
-                                          onsubmit="return confirm('Supprimer ce service ?');">
-                                        <button type="submit" class="btn btn-danger btn-sm">Supprimer</button>
+                                          onsubmit="return confirm('<?= e(t('services.confirmDelete')) ?>');">
+                                        <button type="submit" class="btn btn-danger btn-sm"><?= e(t('services.delete')) ?></button>
                                     </form>
                                 </div>
                             </td>

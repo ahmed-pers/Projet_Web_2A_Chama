@@ -1,29 +1,29 @@
 <?php /** Liste des comptes utilisateurs (back office). */ ?>
 <div class="admin-page-head">
     <div>
-        <span class="eyebrow">Back office</span>
-        <h1>Utilisateurs</h1>
-        <p>Comptes créés sur le site client (les mots de passe ne sont jamais affichés).</p>
+        <span class="eyebrow"><?= e(t('adminnav.caption')) ?></span>
+        <h1><?= e(t('users.title')) ?></h1>
+        <p><?= e(t('users.sub')) ?></p>
     </div>
-    <a class="btn btn-outline" href="<?= BASE_URL ?>/index.php?url=admin/dashboard">Tableau de bord</a>
+    <a class="btn btn-outline" href="<?= BASE_URL ?>/index.php?url=admin/dashboard"><?= e(t('users.dashboard')) ?></a>
 </div>
 
 <div class="panel">
     <?php if (empty($users)): ?>
         <div class="empty" style="border: none; border-radius: 0; margin: 0;">
-            <p>Aucun compte enregistré pour le moment.</p>
+            <p><?= e(t('users.empty')) ?></p>
         </div>
     <?php else: ?>
         <div class="table-wrap">
             <table class="table">
                 <thead>
                     <tr>
-                        <th>Nom</th>
-                        <th>Email</th>
-                        <th>Téléphone</th>
-                        <th>Rôle</th>
-                        <th>Tickets</th>
-                        <th>Inscrit le</th>
+                        <th><?= e(t('label.nameShort')) ?></th>
+                        <th><?= e(t('label.email')) ?></th>
+                        <th><?= e(t('label.phoneShort')) ?></th>
+                        <th><?= e(t('label.role')) ?></th>
+                        <th><?= e(t('label.tickets')) ?></th>
+                        <th><?= e(t('users.thJoined')) ?></th>
                     </tr>
                 </thead>
                 <tbody>
@@ -34,9 +34,9 @@
                             <td><?= e($user['phone'] ?: '—') ?></td>
                             <td>
                                 <?php if ($user['role'] === 'admin'): ?>
-                                    <span class="badge badge-called">Admin</span>
+                                    <span class="badge badge-called"><?= e(t('users.admin')) ?></span>
                                 <?php else: ?>
-                                    <span class="badge badge-open">Client</span>
+                                    <span class="badge badge-open"><?= e(t('users.client')) ?></span>
                                 <?php endif; ?>
                             </td>
                             <td><?= (int) $user['ticket_count'] ?></td>

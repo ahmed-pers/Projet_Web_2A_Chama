@@ -1,19 +1,19 @@
 <?php /** Liste et gestion des tickets du jour (back office). */ ?>
 <div class="admin-page-head">
     <div>
-        <span class="eyebrow">Back office</span>
-        <h1>Tickets du jour</h1>
-        <p>Appelez, terminez ou marquez les tickets comme absents.</p>
+        <span class="eyebrow"><?= e(t('adminnav.caption')) ?></span>
+        <h1><?= e(t('tickets.title')) ?></h1>
+        <p><?= e(t('tickets.sub')) ?></p>
     </div>
-    <a class="btn btn-outline" href="<?= BASE_URL ?>/index.php?url=admin/services">Gérer les services</a>
+    <a class="btn btn-outline" href="<?= BASE_URL ?>/index.php?url=admin/services"><?= e(t('tickets.manage')) ?></a>
 </div>
 
 <div class="panel">
     <form method="post" action="<?= BASE_URL ?>/index.php?url=admin/tickets" class="filters">
         <div class="field">
-            <label for="filter-service">Service</label>
+            <label for="filter-service"><?= e(t('label.service')) ?></label>
             <select id="filter-service" name="service_id">
-                <option value="">Tous les services</option>
+                <option value=""><?= e(t('tickets.allServices')) ?></option>
                 <?php foreach ($services as $service): ?>
                     <option value="<?= (int) $service['id'] ?>"
                         <?= (string) $selectedService === (string) $service['id'] ? 'selected' : '' ?>>
@@ -24,36 +24,36 @@
         </div>
 
         <div class="field">
-            <label for="filter-status">Statut</label>
+            <label for="filter-status"><?= e(t('label.status')) ?></label>
             <select id="filter-status" name="status">
-                <option value="">Tous les statuts</option>
+                <option value=""><?= e(t('tickets.allStatuses')) ?></option>
                 <?php foreach (['waiting', 'called', 'served', 'absent'] as $status): ?>
                     <option value="<?= e($status) ?>" <?= $selectedStatus === $status ? 'selected' : '' ?>>
-                        <?= status_label($status) ?>
+                        <?= e(status_label($status)) ?>
                     </option>
                 <?php endforeach; ?>
             </select>
         </div>
 
-        <button type="submit" class="btn btn-outline">Filtrer</button>
+        <button type="submit" class="btn btn-outline"><?= e(t('tickets.filter')) ?></button>
     </form>
 
     <?php if (empty($tickets)): ?>
         <div class="empty" style="border: none; border-radius: 0; margin: 0;">
-            <p>Aucun ticket ne correspond aux filtres.</p>
+            <p><?= e(t('tickets.empty')) ?></p>
         </div>
     <?php else: ?>
         <div class="table-wrap">
             <table class="table">
                 <thead>
                     <tr>
-                        <th>Code</th>
-                        <th>Client</th>
-                        <th>Téléphone</th>
-                        <th>Service</th>
-                        <th>Créé à</th>
-                        <th>Statut</th>
-                        <th>Actions</th>
+                        <th><?= e(t('tickets.thCode')) ?></th>
+                        <th><?= e(t('tickets.thClient')) ?></th>
+                        <th><?= e(t('label.phoneShort')) ?></th>
+                        <th><?= e(t('label.service')) ?></th>
+                        <th><?= e(t('tickets.thCreated')) ?></th>
+                        <th><?= e(t('label.status')) ?></th>
+                        <th><?= e(t('label.actions')) ?></th>
                     </tr>
                 </thead>
                 <tbody>
@@ -66,7 +66,7 @@
                             <td><?= short_time($ticket['created_at']) ?></td>
                             <td>
                                 <span class="badge badge-<?= e($ticket['status']) ?>">
-                                    <?= status_label($ticket['status']) ?>
+                                    <?= e(status_label($ticket['status'])) ?>
                                 </span>
                             </td>
                             <td>
@@ -74,30 +74,30 @@
                                     <?php if ($ticket['status'] === 'waiting'): ?>
                                         <form method="post"
                                               action="<?= BASE_URL ?>/index.php?url=admin/tickets/call/<?= (int) $ticket['id'] ?>">
-                                            <button type="submit" class="btn btn-primary btn-sm">Appeler</button>
+                                            <button type="submit" class="btn btn-primary btn-sm"><?= e(t('tickets.call')) ?></button>
                                         </form>
                                     <?php endif; ?>
 
                                     <?php if ($ticket['status'] === 'called'): ?>
                                         <form method="post"
                                               action="<?= BASE_URL ?>/index.php?url=admin/tickets/serve/<?= (int) $ticket['id'] ?>">
-                                            <button type="submit" class="btn btn-primary btn-sm">Servi</button>
+                                            <button type="submit" class="btn btn-primary btn-sm"><?= e(t('tickets.served')) ?></button>
                                         </form>
                                     <?php endif; ?>
 
                                     <?php if (in_array($ticket['status'], ['waiting', 'called'], true)): ?>
                                         <form method="post"
                                               action="<?= BASE_URL ?>/index.php?url=admin/tickets/absent/<?= (int) $ticket['id'] ?>"
-                                              onsubmit="return confirm('Marquer ce ticket comme absent ?');">
-                                            <button type="submit" class="btn btn-danger btn-sm">Absent</button>
+                                              onsubmit="return confirm('<?= e(t('tickets.confirmAbsent')) ?>');">
+                                            <button type="submit" class="btn btn-danger btn-sm"><?= e(t('tickets.absent')) ?></button>
                                         </form>
                                     <?php endif; ?>
 
                                     <?php if (in_array($ticket['status'], ['served', 'absent'], true)): ?>
                                         <form method="post"
                                               action="<?= BASE_URL ?>/index.php?url=admin/tickets/delete/<?= (int) $ticket['id'] ?>"
-                                              onsubmit="return confirm('Supprimer définitivement ce ticket terminé ?');">
-                                            <button type="submit" class="btn btn-danger btn-sm">Supprimer</button>
+                                              onsubmit="return confirm('<?= e(t('tickets.confirmDelete')) ?>');">
+                                            <button type="submit" class="btn btn-danger btn-sm"><?= e(t('tickets.delete')) ?></button>
                                         </form>
                                     <?php endif; ?>
                                 </div>

@@ -51,17 +51,17 @@ class QueueController extends Controller
         // Validation côté serveur (la validation JS est un premier filtre).
         $validator = new Validator($_POST);
         $validator
-            ->required('service_id', 'Le service')
-            ->required('client_name', 'Le nom')
-            ->min('client_name', 3, 'Le nom')
-            ->max('client_name', 100, 'Le nom')
-            ->required('phone', 'Le téléphone')
-            ->phone('phone', 'Le téléphone');
+            ->required('service_id', t('field.service'))
+            ->required('client_name', t('field.name'))
+            ->min('client_name', 3, t('field.name'))
+            ->max('client_name', 100, t('field.name'))
+            ->required('phone', t('field.phone'))
+            ->phone('phone', t('field.phone'));
 
         // Règle métier : le service doit être disponible (ouvert).
         $activeIds = array_map('intval', array_column($services, 'id'));
         if ($old['service_id'] !== '' && !in_array((int) $old['service_id'], $activeIds, true)) {
-            $validator->addError('service_id', "Ce service n'est pas disponible pour le moment.");
+            $validator->addError('service_id', t('error.serviceClosed'));
         }
 
         if (!$validator->passes()) {
@@ -101,7 +101,7 @@ class QueueController extends Controller
         $ticket = $ticketModel->findDetailed($id);
 
         if (!$ticket) {
-            $this->flash('error', 'Ticket introuvable.');
+            $this->flash('error', t('error.ticketNotFound'));
             $this->redirect('home');
         }
 
@@ -126,7 +126,7 @@ class QueueController extends Controller
             if ($ticket) {
                 $position = $ticketModel->position($ticket);
             } else {
-                $error = "Aucun ticket trouvé avec ce code aujourd'hui.";
+                $error = t('track.notFound');
             }
         }
 
