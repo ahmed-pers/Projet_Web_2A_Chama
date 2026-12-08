@@ -6,17 +6,17 @@
 
 /* ---------- 1. Design tokens ---------- */
 :root {
-  --cream: #f7f3ee;       /* page background */
+  --cream: #f4f7fb;       /* page background */
   --white: #ffffff;       /* main card */
-  --sand: #ece5dd;        /* active nav item, soft fills */
-  --peach: #eab48a;       /* progress, accents */
-  --ink: #1a1a1a;         /* text + primary buttons */
-  --muted: #8a847c;       /* secondary text */
-  --line: #e4ded6;        /* borders and dividers */
+  --sand: #eef2ff;        /* active nav item, soft fills */
+  --peach: #06b6d4;       /* progress, accents */
+  --ink: #0f172a;         /* text + primary buttons */
+  --muted: #64748b;       /* secondary text */
+  --line: #e2e8f0;        /* borders and dividers */
   --danger: #c0392b;
 
-  --radius-lg: 22px;
-  --radius-md: 14px;
+  --radius-lg: 20px;
+  --radius-md: 12px;
   --radius-pill: 999px;
 
   --font: "Inter", "Segoe UI", system-ui, -apple-system, Roboto, Arial, sans-serif;
