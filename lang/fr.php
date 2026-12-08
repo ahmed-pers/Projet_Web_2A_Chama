@@ -16,8 +16,6 @@ return [
     'toggle_theme' => 'Clair / sombre',
     'language_label' => 'Langue',
     'language' => 'Langue',
-    'footer_copy' => 'MyBledi - Module Smart Vet - développé avec PHP, PDO et Oracle.',
-
     'home_eyebrow' => 'MYBLEDI - SMART VET',
     'home_h1_line1' => 'Des soins plus intelligents,',
     'home_h1_line2' => 'pour chaque animal.',

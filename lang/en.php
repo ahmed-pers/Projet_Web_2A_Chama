@@ -18,8 +18,6 @@ return [
     'toggle_theme' => 'Light / dark',
     'language_label' => 'Language',
     'language' => 'Language',
-    'footer_copy' => 'MyBledi - Smart Vet module - built with PHP, PDO and Oracle.',
-
     // ----- home page (Smart_Vet.html) -----
     'home_eyebrow' => 'MYBLEDI - SMART VET',
     'home_h1_line1' => 'Smarter care,',

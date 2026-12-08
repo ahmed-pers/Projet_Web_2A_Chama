@@ -16,8 +16,6 @@ return [
     'toggle_theme' => 'فاتح / داكن',
     'language_label' => 'اللغة',
     'language' => 'اللغة',
-    'footer_copy' => 'مايبليدي - وحدة سمارت فيت - بُنيت باستخدام PHP وPDO وOracle.',
-
     'home_eyebrow' => 'مايبليدي - سمارت فيت',
     'home_h1_line1' => 'رعاية أذكى،',
     'home_h1_line2' => 'لكل حيوان أليف.',
