@@ -85,11 +85,11 @@ function langLink($code) {
       <nav class="site-topbar-services" aria-label="<?= t('other_services') ?>">
         <span class="site-topbar-label"><?= t('other_services') ?></span>
         <div class="site-topbar-scroll">
-          <a href="indexFIXMYCITY.html">🏙️ <?= t('svc_fixmycity') ?></a>
-          <a href="lost-and-found.html">🔎 <?= t('svc_lostfound') ?></a>
-          <a href="smart-queue.html">🎫 <?= t('svc_queue') ?></a>
-          <a href="smart-sport.html">🏅 <?= t('svc_sport') ?></a>
-          <a href="transport.html">🚌 <?= t('svc_transport') ?></a>
+          <a href="../../frontoffice/indexFIXMYCITY.html">🏙️ <?= t('svc_fixmycity') ?></a>
+          <a href="../../frontoffice/lost-and-found.html">🔎 <?= t('svc_lostfound') ?></a>
+          <a href="../../frontoffice/smart-queue.html">🎫 <?= t('svc_queue') ?></a>
+          <a href="../../frontoffice/smart-sport.html">🏅 <?= t('svc_sport') ?></a>
+          <a href="../../frontoffice/transport.html">🚌 <?= t('svc_transport') ?></a>
         </div>
       </nav>
 
