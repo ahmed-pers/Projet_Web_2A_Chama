@@ -6,7 +6,7 @@
   <title>Transport Admin | City Services</title>
   <link rel="stylesheet" href="assets/css/transport.css">
 </head>
-<body>
+<body class="friendly-transport">
   <div class="app-shell">
     <aside class="sidebar">
       <a class="brand" href="index.html"><span class="brand-mark">&#9670;</span> City Services</a>
@@ -14,6 +14,7 @@
         <div class="nav-label">Transport</div>
         <nav class="side-nav">
           <a href="index.html">Browse vehicles</a>
+          <a href="#active-rentals">Active rentals</a>
           <a href="admin.html" aria-current="page">Manage vehicles</a>
           <a href="../services.php">All services</a>
         </nav>
@@ -35,6 +36,14 @@
 
       <div id="notice" aria-live="polite"></div>
 
+      <section class="section panel rental-admin-panel" id="active-rentals">
+        <div class="section-heading"><h2>Active rentals</h2><span class="results-count" id="rental-count"></span></div>
+        <div class="table-wrap"><table class="data-table">
+          <thead><tr><th>Vehicle</th><th>Renter</th><th>Return due</th><th>Demo payment</th><th>Time left</th><th>Action</th></tr></thead>
+          <tbody id="rental-rows"></tbody>
+        </table></div>
+      </section>
+
       <div class="admin-layout">
         <section class="section panel" style="padding:20px">
           <div class="section-heading">
@@ -43,7 +52,7 @@
           </div>
           <div class="table-wrap">
             <table class="data-table">
-              <thead><tr><th>Vehicle</th><th>Type / location</th><th>Price / day</th><th>Status</th><th>Actions</th></tr></thead>
+              <thead><tr><th>Vehicle</th><th>Type / store</th><th>Price / day</th><th>Status</th><th>Return timer</th><th>Actions</th></tr></thead>
               <tbody id="rows"></tbody>
             </table>
           </div>
@@ -59,7 +68,7 @@
             <div class="form-grid">
               <div class="field wide"><label for="name">Make and model</label><input id="name" maxlength="100" required placeholder="e.g. Toyota Corolla"></div>
               <div class="field"><label for="type">Vehicle type</label><select id="type" required><option value="">Choose type</option><option>Car</option><option>SUV</option><option>Van</option><option>Motorcycle</option><option>Scooter</option><option>Bicycle</option></select></div>
-              <div class="field"><label for="location">Pickup location</label><input id="location" maxlength="100" required placeholder="e.g. Tunis Centre"></div>
+              <div class="field"><label for="location">Store name / location</label><input id="location" maxlength="100" required placeholder="e.g. CityRide Tunis Centre"></div>
               <div class="field"><label for="price">Price per day (TND)</label><input id="price" type="number" min="1" step="0.01" required></div>
               <div class="field"><label for="status">Availability</label><select id="status"><option value="available">Available</option><option value="rented">Rented</option><option value="maintenance">Maintenance</option></select></div>
               <div class="field wide"><label for="details">Details</label><textarea id="details" maxlength="255" rows="3" placeholder="A short description for renters"></textarea></div>
@@ -73,50 +82,105 @@
 
   <script>
     (() => {
-      const KEY = 'city-transport-vehicles-v1';
-      const seed = [
-        { id: 3, name: 'Peugeot 3008', type: 'SUV', location: 'Sousse', details: 'Spacious family SUV with air conditioning.', price: 135, status: 'available' },
-        { id: 2, name: 'Yamaha NMAX', type: 'Scooter', location: 'La Marsa', details: 'Fuel-efficient scooter, helmet included.', price: 45, status: 'available' },
-        { id: 1, name: 'Toyota Corolla', type: 'Car', location: 'Tunis Centre', details: 'Comfortable air-conditioned sedan for city trips.', price: 95, status: 'available' }
-      ];
+      const KEY = 'city-transport-demo-v2';
+      const OLD_KEY = 'city-transport-vehicles-v1';
+      const seed = () => {
+        const now = Date.now();
+        return { vehicles: [
+          { id: 3, name: 'Peugeot 3008', type: 'SUV', location: 'Sousse', details: 'Spacious family SUV with air conditioning.', price: 135, status: 'available' },
+          { id: 2, name: 'Yamaha NMAX', type: 'Scooter', location: 'La Marsa', details: 'Fuel-efficient scooter, helmet included.', price: 45, status: 'available' },
+          { id: 1, name: 'Toyota Corolla', type: 'Car', location: 'Tunis Centre', details: 'Comfortable air-conditioned sedan.', price: 95, status: 'rented' }
+        ], rentals: [{ id: 1, vehicleId: 1, renter: 'Demo renter', payerPhone: '20 000 000', paymentReference: 'D17-DEMO-SAMPLE', amountPaid: 95, paidAt: now - 3600000, rentedAt: now - 3600000, dueAt: now + 23 * 3600000, status: 'active' }] };
+      };
       const $ = id => document.getElementById(id);
       const form = $('form');
-      const read = () => { try { return JSON.parse(localStorage.getItem(KEY)) || seed; } catch { return seed; } };
+      function read() {
+        try {
+          const saved = JSON.parse(localStorage.getItem(KEY));
+          if (saved && Array.isArray(saved.vehicles) && Array.isArray(saved.rentals)) return saved;
+          const old = JSON.parse(localStorage.getItem(OLD_KEY));
+          if (Array.isArray(old) && old.length) {
+            const now = Date.now(), rented = old.filter(v => v.status === 'rented');
+            const demoVehicle = rented[0] || old.find(v => v.id === 1) || old[0];
+            if (demoVehicle && !rented.length) demoVehicle.status = 'rented';
+            const rentalVehicles = rented.length ? rented : (demoVehicle ? [demoVehicle] : []);
+            const state = { vehicles: old, rentals: rentalVehicles.map((v, i) => ({ id: now + i, vehicleId: v.id, renter: 'Demo renter', payerPhone: '20 000 000', paymentReference: `D17-DEMO-MIG-${now + i}`, amountPaid: Number(v.price) || 0, paidAt: now - 3600000, rentedAt: now - 3600000, dueAt: now + 23 * 3600000, status: 'active' })) };
+            localStorage.setItem(KEY, JSON.stringify(state)); return state;
+          }
+        } catch {}
+        const initial = seed(); localStorage.setItem(KEY, JSON.stringify(initial)); return initial;
+      }
       const write = data => { localStorage.setItem(KEY, JSON.stringify(data)); render(); };
       const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
       const notify = msg => { $('notice').innerHTML = `<p class="alert">${msg}</p>`; setTimeout(() => $('notice').replaceChildren(), 2500); };
       function render() {
-        const data = read();
-        $('count').textContent = `${data.length} total`;
-        $('rows').innerHTML = data.sort((a, b) => b.id - a.id).map(v => `
+        const data = read(), vehicles = data.vehicles;
+        $('count').textContent = `${vehicles.length} total`;
+        $('rows').innerHTML = vehicles.slice().sort((a, b) => b.id - a.id).map(v => {
+          const rental = data.rentals.find(r => r.vehicleId === v.id && r.status === 'active');
+          const statusCell = rental
+            ? '<span class="status-pill">Rented</span>'
+            : `<select class="status-select ${esc(v.status)}" data-status="${v.id}" aria-label="Availability">${['available','maintenance'].map(s => `<option value="${s}" ${s===v.status?'selected':''}>${s[0].toUpperCase()+s.slice(1)}</option>`).join('')}</select>`;
+          const timerCell = rental ? `<span class="rental-timer" data-due="${rental.dueAt}"></span>` : (v.status === 'rented' ? '<span class="results-count">No rental deadline</span>' : '<span class="results-count">—</span>');
+          return `
           <tr>
             <td><strong>${esc(v.name)}</strong><br><span class="results-count">#${v.id}</span></td>
             <td>${esc(v.type)}<br><span class="results-count">${esc(v.location)}</span></td>
             <td>${Number(v.price).toFixed(2)} TND</td>
-            <td><select class="status-select ${esc(v.status)}" data-status="${v.id}" aria-label="Availability">${['available','rented','maintenance'].map(s => `<option value="${s}" ${s===v.status?'selected':''}>${s[0].toUpperCase()+s.slice(1)}</option>`).join('')}</select></td>
+            <td>${statusCell}</td><td>${timerCell}</td>
             <td><div class="table-actions"><button class="button secondary" data-edit="${v.id}">Edit</button><button class="button danger" data-delete="${v.id}">Delete</button></div></td>
-          </tr>`).join('') || '<tr><td colspan="5">No vehicles added yet.</td></tr>';
+          </tr>`;
+        }).join('') || '<tr><td colspan="6">No vehicles added yet.</td></tr>';
+        const activeRentals = data.rentals.filter(r => r.status === 'active');
+        $('rental-count').textContent = `${activeRentals.length} active`;
+        $('rental-rows').innerHTML = activeRentals.map(r => {
+          const v = vehicles.find(item => item.id === r.vehicleId); if (!v) return '';
+          return `<tr><td><strong>${esc(v.name)}</strong><br><span class="results-count">${esc(v.type)} · ${esc(v.location)}</span></td><td>${esc(r.renter || 'Demo renter')}</td><td>${new Date(r.dueAt).toLocaleString()}</td><td>${esc(r.paymentReference || 'D17-DEMO')}<br><strong>${Number(r.amountPaid || 0).toFixed(2)} TND</strong></td><td><span class="rental-timer" data-due="${r.dueAt}"></span></td><td><button class="button secondary" data-return="${r.id}">Mark returned</button></td></tr>`;
+        }).join('') || '<tr><td colspan="6">There are no active rentals.</td></tr>';
         $('rows').querySelectorAll('[data-edit]').forEach(btn => btn.onclick = () => edit(Number(btn.dataset.edit)));
         $('rows').querySelectorAll('[data-delete]').forEach(btn => btn.onclick = () => del(Number(btn.dataset.delete)));
-        $('rows').querySelectorAll('[data-status]').forEach(sel => sel.onchange = () => { const d = read(); const v = d.find(x => x.id === Number(sel.dataset.status)); v.status = sel.value; write(d); notify('Availability updated.'); });
+        $('rows').querySelectorAll('[data-status]').forEach(sel => sel.onchange = () => { const d = read(); const v = d.vehicles.find(x => x.id === Number(sel.dataset.status)); v.status = sel.value; write(d); notify('Availability updated.'); });
+        document.querySelectorAll('[data-return]').forEach(btn => btn.onclick = () => returnRental(Number(btn.dataset.return)));
+        updateTimers();
       }
       function edit(id) {
-        const v = read().find(x => x.id === id); if (!v) return;
+        const v = read().vehicles.find(x => x.id === id); if (!v) return;
         $('id').value = v.id; $('name').value = v.name; $('type').value = v.type; $('location').value = v.location;
         $('price').value = v.price; $('status').value = v.status; $('details').value = v.details || '';
         $('title').textContent = 'Edit vehicle'; $('save').textContent = 'Save changes'; $('cancel').hidden = false;
         $('vehicle-form').scrollIntoView({ behavior: 'smooth' });
       }
       function reset() { form.reset(); $('id').value = ''; $('title').textContent = 'Add a vehicle'; $('save').textContent = 'Add vehicle'; $('cancel').hidden = true; }
-      function del(id) { const v = read().find(x => x.id === id); if (v && confirm(`Delete ${v.name}?`)) { write(read().filter(x => x.id !== id)); notify('Vehicle deleted.'); } }
+      function del(id) {
+        const data = read(), v = data.vehicles.find(x => x.id === id);
+        if (data.rentals.some(r => r.vehicleId === id && r.status === 'active')) { notify('Return this vehicle before deleting it.'); return; }
+        if (v && confirm(`Delete ${v.name}?`)) { data.vehicles = data.vehicles.filter(x => x.id !== id); data.rentals = data.rentals.filter(r => r.vehicleId !== id); write(data); notify('Vehicle deleted.'); }
+      }
+      function returnRental(id) {
+        const data = read(), rental = data.rentals.find(r => r.id === id && r.status === 'active'); if (!rental) return;
+        rental.status = 'returned'; rental.returnedAt = Date.now(); const vehicle = data.vehicles.find(v => v.id === rental.vehicleId); if (vehicle) vehicle.status = 'available';
+        write(data); notify('Rental closed and vehicle is available again.');
+      }
+      function updateTimers() {
+        document.querySelectorAll('.rental-timer').forEach(timer => {
+          const left = Number(timer.dataset.due) - Date.now();
+          if (left <= 0) { timer.textContent = 'Overdue'; timer.classList.add('overdue'); return; }
+          const d = Math.floor(left / 86400000), h = Math.floor(left % 86400000 / 3600000), m = Math.floor(left % 3600000 / 60000), s = Math.floor(left % 60000 / 1000);
+          timer.textContent = `${d}d ${h}h ${m}m ${s}s`;
+        });
+      }
       form.onsubmit = e => {
         e.preventDefault(); const d = read(); const id = Number($('id').value);
         const v = { id: id || Date.now(), name: $('name').value.trim(), type: $('type').value, location: $('location').value.trim(), price: Number($('price').value), status: $('status').value, details: $('details').value.trim() };
-        if (id) { const i = d.findIndex(x => x.id === id); if (i >= 0) d[i] = v; } else d.push(v);
+        const hasActiveRental = d.rentals.some(r => r.vehicleId === id && r.status === 'active');
+        if (v.status === 'rented' && !hasActiveRental) { notify('Create the rental from the front office to start a return timer.'); return; }
+        if (hasActiveRental && v.status !== 'rented') { notify('Mark this rental returned before changing its availability.'); return; }
+        if (id) { const i = d.vehicles.findIndex(x => x.id === id); if (i >= 0) d.vehicles[i] = v; } else d.vehicles.push(v);
         write(d); reset(); notify(id ? 'Vehicle updated.' : 'Vehicle added.');
       };
       $('cancel').onclick = reset;
       window.addEventListener('storage', render);
+      window.setInterval(updateTimers, 1000);
       render();
     })();
   </script>

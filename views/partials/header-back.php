@@ -81,7 +81,7 @@ function langLinkBack($code) {
     </nav>
 
     <div class="admin-sidebar-foot">
-      <div class="admin-whoami"><?= t('signed_in_as') ?><br><strong><?= htmlspecialchars($_SESSION['admin_username'] ?? 'admin') ?></strong></div>
+      <div class="admin-whoami"><?= t('signed_in_as') ?><br><strong><?= htmlspecialchars($_SESSION['admin_username'] ?? $_SESSION['username'] ?? 'admin') ?></strong></div>
       <a class="btn btn-outline btn-block" href="logout.php"><?= t('log_out') ?></a>
       <a class="backlink" href="../frontoffice/Smart_Vet.html">&larr; <?= t('open_front_office') ?></a>
     </div>

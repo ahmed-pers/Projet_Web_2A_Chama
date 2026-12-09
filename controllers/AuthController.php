@@ -19,14 +19,16 @@ class AuthController
     public static function isLoggedIn(): bool
     {
         self::startSession();
-        return !empty($_SESSION['admin_id']);
+        return !empty($_SESSION['admin_id'])
+            || (!empty($_SESSION['user_id']) && ($_SESSION['role'] ?? '') === 'admin');
     }
 
     /** call this at the very top of every protected backoffice page */
     public static function requireLogin(): void
     {
         self::startSession();
-        if (empty($_SESSION['admin_id'])) {
+        if (empty($_SESSION['admin_id'])
+            && (empty($_SESSION['user_id']) || ($_SESSION['role'] ?? '') !== 'admin')) {
             header('Location: login.php');
             exit;
         }
