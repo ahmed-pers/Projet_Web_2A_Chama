@@ -20,6 +20,8 @@ class SettingsModel
         'color_gold' => '#c0a050',
         'font_heading' => 'Poppins',
         'font_body' => 'Inter',
+        'site_logo' => 'assets/img/smart-vet.png',
+        'hero_photo' => 'assets/img/smart-vet.png',
     ];
 
     /** fonts the admin is allowed to pick from (kept to a short, reliable Google Fonts list) */
@@ -56,7 +58,9 @@ class SettingsModel
                     color_accent = :color_accent,
                     color_gold = :color_gold,
                     font_heading = :font_heading,
-                    font_body = :font_body
+                    font_body = :font_body,
+                    site_logo = :site_logo,
+                    hero_photo = :hero_photo
                 WHERE id_setting = 1';
         $stmt = $this->pdo->prepare($sql);
         $stmt->execute([
@@ -68,6 +72,8 @@ class SettingsModel
             'color_gold' => $d['color_gold'],
             'font_heading' => $d['font_heading'],
             'font_body' => $d['font_body'],
+            'site_logo' => $d['site_logo'],
+            'hero_photo' => $d['hero_photo'],
         ]);
     }
 }

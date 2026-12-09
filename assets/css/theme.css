@@ -610,6 +610,18 @@ body.office-back { background-image: none; background-color: var(--bg); }
 .settings-form h3 { margin: 22px 0 10px; font-size: 15px; color: #8a6d2f; }
 .settings-form h3:first-child { margin-top: 0; }
 input[type="color"] { width: 54px; height: 38px; padding: 3px; cursor: pointer; }
+.settings-form input[type="file"] {
+  width: 100%;
+  padding: 9px;
+  border: 1px dashed var(--line-strong);
+  border-radius: 10px;
+  background: var(--panel-strong);
+  color: var(--muted);
+  font-size: 13px;
+  cursor: pointer;
+}
+.settings-form .current-photo { margin-top: 8px; }
+.field-hint { color: var(--muted); font-size: 12.5px; margin: 4px 0 0; }
 
 /* ---------- small top-right utility buttons ---------- */
 .topbar-utility { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }

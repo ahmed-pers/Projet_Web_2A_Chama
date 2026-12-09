@@ -1,6 +1,10 @@
 <?php
 declare(strict_types=1);
 
+if (session_status() !== PHP_SESSION_ACTIVE) {
+    session_start();
+}
+
 $services = [
     ['name' => 'FixMyCity', 'description' => 'Report local problems and follow their progress.', 'category' => 'Community', 'url' => 'FixMyCity/index.php?action=report_form', 'mark' => 'FC'],
     ['name' => 'Lost & Found', 'description' => 'Share lost or found items and contact their owners.', 'category' => 'Community', 'url' => 'lost-and-found/index.php?action=dashboard', 'mark' => 'LF'],
@@ -22,14 +26,13 @@ $services = [
 <body>
   <header class="portal-topbar">
     <a class="portal-brand" href="services.php"><span class="portal-mark">C</span><span><strong>Chama</strong><small>Community services</small></span></a>
-<<<<<<< Updated upstream
     <nav aria-label="Main navigation"><a class="active" href="services.php">All services</a><a href="FixMyCity/index.php?action=logout">Sign out</a></nav>
-=======
     <nav class="service-tabs" aria-label="Services">
       <a href="frontoffice/transport.php">Transport</a>
       <a href="lost-and-found/index.php?action=dashboard">Lost &amp; Found</a>
       <a href="FixMyCity/index.php?action=report_form">FixMyCity</a>
       <a href="frontoffice/smart-queue.html">Smart Queue</a>
+      <a href="smart-queue/index.php">Smart Queue</a>
       <a href="frontoffice/Smart_Vet.html">Smart Vet</a>
       <a href="frontoffice/smart-sport.html">Smart Sport</a>
     </nav>
@@ -41,7 +44,6 @@ $services = [
         <a href="FixMyCity/index.php?action=auth">Sign in</a>
       <?php endif; ?>
     </div>
->>>>>>> Stashed changes
   </header>
   <main class="portal-main">
     <section class="portal-hero"><div><span class="eyebrow">YOUR SERVICE PORTAL</span><h1>What would you like to do?</h1><p>Choose a service. You can come back here at any time to switch to another one.</p></div><span class="hero-orbit" aria-hidden="true">✦</span></section>
@@ -57,6 +59,16 @@ $services = [
         </a>
       <?php endforeach; ?>
     </section>
+    <?php if (($_SESSION['role'] ?? '') === 'admin'): ?>
+      <section class="admin-services" aria-label="Administrator workspaces">
+        <div class="section-heading"><div><span class="eyebrow">ADMIN</span><h2>Management workspaces</h2></div></div>
+        <div class="admin-service-links">
+          <a href="backoffice/transport.php">Transport administration <span>Manage vehicles and rentals →</span></a>
+          <a href="FixMyCity/index.php?action=admin_reports">FixMyCity administration <span>Review community reports →</span></a>
+          <a href="backoffice/dashboard.php">Smart Vet administration <span>Manage pets, vets, appointments and messages →</span></a>
+        </div>
+      </section>
+    <?php endif; ?>
   </main>
   <footer class="portal-footer">Chama · Services portal</footer>
 </body>
