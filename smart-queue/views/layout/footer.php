@@ -17,5 +17,6 @@
 window.SQ_I18N = <?= json_encode(js_translations(), JSON_UNESCAPED_UNICODE) ?>;
 </script>
 <script src="<?= BASE_URL ?>/assets/js/validate.js?v=4"></script>
+<script src="<?= BASE_URL ?>/assets/js/theme.js?v=1"></script>
 </body>
 </html>
