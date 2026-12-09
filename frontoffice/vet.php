@@ -1,4 +1,5 @@
 <?php
 declare(strict_types=1);
 
-require __DIR__ . '/vet.html';
+header('Location: ../smart-vet/frontoffice/vet.php', true, 301);
+exit;

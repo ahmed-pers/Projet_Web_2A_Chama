@@ -1,4 +1,5 @@
 <?php
 declare(strict_types=1);
 
-require __DIR__ . '/owner.html';
+header('Location: ../smart-vet/frontoffice/owner.php', true, 301);
+exit;

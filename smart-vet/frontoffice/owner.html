@@ -1,0 +1,123 @@
+<?php
+$pageTitle = null;
+$activePage = 'home';
+$hidePageHead = true;
+include __DIR__ . '/../views/partials/header.php';
+?>
+
+  <div class="page-head">
+    <span class="eyebrow"><?= t('owner_eyebrow') ?></span>
+    <h1><?= t('owner_h1') ?></h1>
+    <p class="lead"><?= t('owner_lead') ?></p>
+  </div>
+  <p><a class="backlink" href="smart-vet.php">&larr; <?= t('back_change_role') ?></a></p>
+
+  <section id="my-pets">
+    <h3>1. <?= t('sec_my_pets') ?></h3>
+    <p><?= t('my_pets_desc') ?></p>
+    <p><a class="btn btn-light" href="pets.php"><?= t('open_my_pets') ?> &rarr;</a></p>
+  </section>
+
+  <hr>
+
+  <section id="adopt">
+    <h3>2. <?= t('sec_adopt') ?></h3>
+    <form method="get" action="">
+      <?= t('search_label') ?>: <input type="search" name="q">
+      <?= t('type_label') ?>:
+      <select name="type">
+        <option value=""><?= t('all_types') ?></option>
+        <option>Dog</option>
+        <option>Cat</option>
+        <option>Bird</option>
+        <option>Rabbit</option>
+        <option>Reptile</option>
+        <option>Other</option>
+      </select>
+      <?= t('city_label') ?>:
+      <select name="city">
+        <option value=""><?= t('all_cities') ?></option>
+        <option>Tunis</option>
+        <option>Ariana</option>
+        <option>Sfax</option>
+        <option>Sousse</option>
+        <option>Nabeul</option>
+        <option>Bizerte</option>
+        <option>Monastir</option>
+        <option>Gabes</option>
+      </select>
+      <button type="submit"><?= t('filter_btn') ?></button>
+    </form>
+
+    <p class="data-empty"><?= t('nothing_yet') ?></p>
+  </section>
+
+  <hr>
+
+  <section id="vets">
+    <h3>3. <?= t('sec_find_vet') ?></h3>
+    <form method="get" action="">
+      <?= t('search_label') ?>: <input type="search" name="q">
+      <?= t('city_label') ?>:
+      <select name="city">
+        <option value=""><?= t('all_cities') ?></option>
+        <option>Tunis</option>
+        <option>Ariana</option>
+        <option>Sfax</option>
+        <option>Sousse</option>
+        <option>Nabeul</option>
+        <option>Bizerte</option>
+        <option>Monastir</option>
+        <option>Gabes</option>
+      </select>
+      <?= t('specialty_label') ?>:
+      <select name="specialty">
+        <option value=""><?= t('all_specialties') ?></option>
+        <option>Small animals</option>
+        <option>Surgery</option>
+        <option>Exotic pets</option>
+        <option>Dermatology</option>
+        <option>Cardiology</option>
+        <option>Dentistry</option>
+        <option>Large animals</option>
+      </select>
+      <button type="submit"><?= t('filter_btn') ?></button>
+    </form>
+
+    <p class="data-empty"><?= t('nothing_yet') ?></p>
+  </section>
+
+  <hr>
+
+  <section id="stores">
+    <h3>4. <?= t('sec_stores') ?></h3>
+    <form method="get" action="">
+      <?= t('search_label') ?>: <input type="search" name="q">
+      <?= t('city_label') ?>:
+      <select name="city">
+        <option value=""><?= t('all_cities') ?></option>
+        <option>Tunis</option>
+        <option>Ariana</option>
+        <option>Sfax</option>
+        <option>Sousse</option>
+        <option>Nabeul</option>
+        <option>Bizerte</option>
+        <option>Monastir</option>
+        <option>Gabes</option>
+      </select>
+      <?= t('category_label') ?>: <input type="text" name="category">
+      <button type="submit"><?= t('filter_btn') ?></button>
+    </form>
+
+    <p class="data-empty"><?= t('nothing_yet') ?></p>
+  </section>
+
+  <hr>
+
+  <section id="owner-appointments">
+    <h3>5. <?= t('sec_owner_appts') ?></h3>
+    <p><?= t('owner_appts_desc') ?></p>
+    <p><a class="btn btn-light" href="appointments.php"><?= t('open_appointments') ?> &rarr;</a></p>
+  </section>
+
+<?php include __DIR__ . '/../views/partials/footer.php'; ?>

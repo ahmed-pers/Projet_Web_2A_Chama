@@ -10,7 +10,7 @@ $services = [
     ['name' => 'Lost & Found', 'description' => 'Share lost or found items and contact their owners.', 'category' => 'Community', 'url' => 'frontoffice/lost-and-found.html', 'mark' => 'LF'],
     ['name' => 'Smart Queue', 'description' => 'Browse public services and reserve a queue ticket.', 'category' => 'City services', 'url' => 'frontoffice/smart-queue.html', 'mark' => 'SQ'],
     ['name' => 'Smart Sport', 'description' => 'Explore the Smart Sport service module.', 'category' => 'Lifestyle', 'url' => 'frontoffice/smart-sport.html', 'mark' => 'SS'],
-    ['name' => 'Smart Vet', 'description' => 'Explore the Smart Vet service module.', 'category' => 'Lifestyle', 'url' => 'frontoffice/smart-vet.php', 'mark' => 'SV'],
+    ['name' => 'Smart Vet', 'description' => 'Explore the Smart Vet service module.', 'category' => 'Lifestyle', 'url' => 'smart-vet/frontoffice/smart-vet.php', 'mark' => 'SV'],
     ['name' => 'Transport', 'description' => 'Open the transport service and vehicle module.', 'category' => 'City services', 'url' => 'transport/index.html', 'mark' => 'TR'],
     ['name' => 'MyBledi', 'description' => 'Manage your MyBledi account and community profile.', 'category' => 'Account', 'url' => 'mybledi/Views/login.php', 'mark' => 'MB'],
 ];
@@ -31,7 +31,7 @@ $services = [
       <a href="frontoffice/lost-and-found.html">Lost &amp; Found</a>
       <a href="FixMyCity/index.php?action=report_form">FixMyCity</a>
       <a href="frontoffice/smart-queue.html">Smart Queue</a>
-      <a href="frontoffice/smart-vet.php">Smart Vet</a>
+      <a href="smart-vet/frontoffice/smart-vet.php">Smart Vet</a>
       <a href="frontoffice/smart-sport.html">Smart Sport</a>
     </nav>
     <div class="portal-account">
@@ -63,7 +63,7 @@ $services = [
         <div class="admin-service-links">
           <a href="backoffice/transport.php">Transport administration <span>Manage vehicles and rentals →</span></a>
           <a href="FixMyCity/index.php?action=admin_reports">FixMyCity administration <span>Review community reports →</span></a>
-          <a href="backoffice/dashboard.php">Smart Vet administration <span>Manage pets, vets, appointments and messages →</span></a>
+          <a href="smart-vet/backoffice/dashboard.php">Smart Vet administration <span>Manage pets, vets, appointments and messages →</span></a>
         </div>
       </section>
     <?php endif; ?>
