@@ -55,7 +55,8 @@ class Uploader
         }
 
         // delete the old photo, if this is a replacement
-        if ($existing) {
+        // (only files we uploaded ourselves - never the bundled assets)
+        if ($existing && str_starts_with($existing, 'uploads/')) {
             $oldPath = $root . '/' . $existing;
             if (is_file($oldPath)) {
                 @unlink($oldPath);

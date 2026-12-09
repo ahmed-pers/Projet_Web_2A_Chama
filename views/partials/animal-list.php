@@ -22,7 +22,7 @@ $typeIcon = [
           <?php if (!empty($a['photo'])): ?>
             <img class="data-card-photo" src="../<?= htmlspecialchars($a['photo']) ?>" alt="<?= htmlspecialchars($a['nom']) ?>">
           <?php else: ?>
-            <span class="data-card-photo data-card-photo-placeholder"><img src="../assets/img/smart-vet.png" alt="<?= htmlspecialchars($a['type']) ?>"></span>
+            <span class="data-card-photo data-card-photo-placeholder"><img src="../<?= htmlspecialchars($settings['site_logo'] ?? 'assets/img/smart-vet.png') ?>" alt="<?= htmlspecialchars($a['type']) ?>"></span>
           <?php endif; ?>
           <div style="flex:1">
             <div class="data-card-title">

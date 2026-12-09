@@ -203,15 +203,19 @@ CREATE TABLE site_settings (
   color_accent   VARCHAR2(20),
   color_gold     VARCHAR2(20),
   font_heading   VARCHAR2(50),
-  font_body      VARCHAR2(50)
+  font_body      VARCHAR2(50),
+  site_logo      VARCHAR2(255),
+  hero_photo     VARCHAR2(255)
 );
 
 INSERT INTO site_settings (
   id_setting, site_tagline, support_email, support_phone,
-  color_primary, color_accent, color_gold, font_heading, font_body
+  color_primary, color_accent, color_gold, font_heading, font_body,
+  site_logo, hero_photo
 ) VALUES (
   1, 'Pet care in one place: your animals, veterinarians, adoption and stores.',
   'support@smartvet.tn', '+216 70 123 456',
-  '#0e2a5c', '#1a7fb4', '#c9a24b', 'Poppins', 'Inter'
+  '#0e2a5c', '#1a7fb4', '#c9a24b', 'Poppins', 'Inter',
+  'assets/img/smart-vet.png', 'assets/img/smart-vet.png'
 );
 COMMIT;

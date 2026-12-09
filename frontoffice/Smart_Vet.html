@@ -22,7 +22,7 @@ include __DIR__ . '/../views/partials/header.php';
       </div>
       <div class="hero-visual">
         <div class="hero-photo-card">
-          <img src="../assets/img/smart-vet.png" alt="Smart Vet">
+          <img src="../<?= htmlspecialchars($settings['hero_photo'] ?? 'assets/img/smart-vet.png') ?>" alt="Smart Vet">
         </div>
         <span class="chip a">🩺 <?= t('chip_find_vet') ?></span>
         <span class="chip b">🐶 <?= t('chip_adopt') ?></span>
