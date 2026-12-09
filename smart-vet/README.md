@@ -7,8 +7,8 @@ without touching any code.
 
 Everything for Smart Vet lives in this `smart-vet/` folder of the group repository, so it
 does not mix with the other modules. The shared portal (`services.php`) and the other
-modules' navigation link to `frontoffice/smart-vet.php`, which opens
-`smart-vet/frontoffice/smart-vet.php`.
+modules' navigation link straight to `smart-vet/frontoffice/smart-vet.php`; the old
+`frontoffice/smart-vet.php`, `owner.php` and `vet.php` addresses redirect there.
 
 ## Folder structure
 

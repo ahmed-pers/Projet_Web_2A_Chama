@@ -12,7 +12,7 @@
       <li><a href="../FixMyCity/index.php?action=report_form">FixMyCity</a></li>
       <li><a href="../smart-queue/index.php">Smart Queue</a></li>
       <li><a href="../frontoffice/smart-sport.html">Smart Sport</a></li>
-      <li><a href="../frontoffice/Smart_Vet.html">Smart Vet</a></li>
+      <li><a href="../smart-vet/frontoffice/smart-vet.php">Smart Vet</a></li>
       <li><a href="../frontoffice/transport.php">Transport</a></li>
     </ul>
   </nav>

@@ -19,7 +19,7 @@
           <a href="../lost-and-found/index.php?action=dashboard">Lost &amp; Found</a>
           <a href="../FixMyCity/index.php?action=report_form">FixMyCity</a>
           <a href="../smart-queue/index.php">Smart Queue</a>
-          <a href="Smart_Vet.html">Smart Vet</a>
+          <a href="../smart-vet/frontoffice/smart-vet.php">Smart Vet</a>
           <a href="smart-sport.html">Smart Sport</a>
           <a href="../services.php">All services</a>
           <a href="#my-rentals">My rentals</a>
