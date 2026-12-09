@@ -1,12 +1,8 @@
 <?php
 
 require_once __DIR__ . '/../models/AdminModel.php';
+require_once __DIR__ . '/../helpers/Validator.php';
 
-/**
- * Handles the admin login session.
- * Every backoffice page starts by calling AuthController::requireLogin(),
- * which sends the visitor to login.php if they are not signed in.
- */
 class AuthController
 {
     private static function startSession(): void
@@ -23,35 +19,37 @@ class AuthController
             || (!empty($_SESSION['user_id']) && ($_SESSION['role'] ?? '') === 'admin');
     }
 
-    /** call this at the very top of every protected backoffice page */
     public static function requireLogin(): void
     {
-        self::startSession();
-        if (empty($_SESSION['admin_id'])
-            && (empty($_SESSION['user_id']) || ($_SESSION['role'] ?? '') !== 'admin')) {
+        if (!self::isLoggedIn()) {
             header('Location: login.php');
             exit;
         }
     }
 
-    /** @return string empty string on success, an error message on failure */
-    public static function attemptLogin(PDO $pdo, string $username, string $password): string
+    public static function attemptLogin(PDO $pdo, string $username, string $password): array
     {
         self::startSession();
 
-        if ($username === '' || $password === '') {
-            return 'Please enter your username and password.';
+        $validator = (new Validator(['username' => $username, 'password' => $password]))
+            ->required('username')->length('username', 3, 50)
+            ->required('password');
+
+        if (!$validator->passes()) {
+            return $validator->errors();
         }
 
         $admin = (new AdminModel($pdo))->findByUsername($username);
 
         if ($admin === null || !password_verify($password, $admin['password_hash'])) {
-            return 'Wrong username or password.';
+            return ['form' => Translator::get('err_login')];
         }
 
+        session_regenerate_id(true);
         $_SESSION['admin_id'] = (int) $admin['id_admin'];
         $_SESSION['admin_username'] = $admin['username'];
-        return '';
+
+        return [];
     }
 
     public static function logout(): void

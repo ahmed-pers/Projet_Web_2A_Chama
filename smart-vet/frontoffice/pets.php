@@ -1,23 +1,23 @@
 <?php
-// ----- CONTROLLER PART -----
 require_once __DIR__ . '/../config/Database.php';
-require_once __DIR__ . '/../controllers/AnimalController.php';
 require_once __DIR__ . '/../helpers/Translator.php';
+require_once __DIR__ . '/../controllers/AnimalController.php';
 
 Translator::init();
 
 $pdo = Database::getConnection();
-$controller = new AnimalController($pdo, 'front');
+$controller = new AnimalController($pdo);
 $animals = $controller->handle();
 
 $message = $controller->message;
 $error = $controller->error;
+$errors = $controller->errors;
+$old = $controller->old;
 $editing = $controller->editing;
-$office = 'front';
+
 $pageTitle = traw('nav_pets');
 $activePage = 'pets';
 
-// ----- VIEW PART -----
 include __DIR__ . '/../views/partials/header.php';
 ?>
 <p><?= t('pets_front_intro') ?></p>

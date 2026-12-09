@@ -1,25 +1,25 @@
 <?php
-// ----- CONTROLLER PART -----
 require_once __DIR__ . '/../config/Database.php';
-require_once __DIR__ . '/../controllers/AuthController.php';
-AuthController::requireLogin();
-require_once __DIR__ . '/../controllers/AnimalController.php';
 require_once __DIR__ . '/../helpers/Translator.php';
+require_once __DIR__ . '/../controllers/AuthController.php';
+require_once __DIR__ . '/../controllers/AnimalController.php';
 
+AuthController::requireLogin();
 Translator::init();
 
 $pdo = Database::getConnection();
-$controller = new AnimalController($pdo, 'back');
+$controller = new AnimalController($pdo);
 $animals = $controller->handle();
 
 $message = $controller->message;
 $error = $controller->error;
+$errors = $controller->errors;
+$old = $controller->old;
 $editing = $controller->editing;
-$office = 'back';
+
 $pageTitle = traw('pets_title');
 $activePage = 'pets';
 
-// ----- VIEW PART -----
 include __DIR__ . '/../views/partials/header-back.php';
 ?>
 <p><?= t('pets_back_intro') ?></p>

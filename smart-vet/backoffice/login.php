@@ -1,12 +1,11 @@
 <?php
 require_once __DIR__ . '/../config/Database.php';
-require_once __DIR__ . '/../controllers/AuthController.php';
-require_once __DIR__ . '/../models/SettingsModel.php';
 require_once __DIR__ . '/../helpers/Translator.php';
+require_once __DIR__ . '/../models/SettingsModel.php';
+require_once __DIR__ . '/../controllers/AuthController.php';
 
 Translator::init();
 
-// already signed in? skip the login form
 if (AuthController::isLoggedIn()) {
     header('Location: dashboard.php');
     exit;
@@ -15,16 +14,17 @@ if (AuthController::isLoggedIn()) {
 $pdo = Database::getConnection();
 $settings = (new SettingsModel($pdo))->get();
 
-$error = '';
+$errors = [];
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
-    $error = AuthController::attemptLogin($pdo, trim($_POST['username'] ?? ''), $_POST['password'] ?? '');
-    if ($error === '') {
+    $errors = AuthController::attemptLogin($pdo, trim($_POST['username'] ?? ''), $_POST['password'] ?? '');
+    if ($errors === []) {
         header('Location: dashboard.php');
         exit;
     }
 }
 
-function langLinkLogin($code) {
+function langLinkLogin(string $code): string
+{
     $q = $_GET;
     $q['lang'] = $code;
     return '?' . http_build_query($q);
@@ -70,19 +70,21 @@ function langLinkLogin($code) {
     <h1><?= t('admin_title') ?></h1>
     <p class="lead"><?= t('admin_subtitle') ?></p>
 
-    <?php if ($error): ?><div class="alert alert-error"><?= htmlspecialchars($error) ?></div><?php endif; ?>
+    <?php if (isset($errors['form'])): ?><div class="alert alert-error"><?= htmlspecialchars($errors['form']) ?></div><?php endif; ?>
 
-    <form method="post">
-      <label><?= t('field_username') ?>
-        <input type="text" name="username" required autofocus value="<?= htmlspecialchars($_POST['username'] ?? '') ?>">
+    <form method="post" novalidate>
+      <label<?= fieldClass($errors, 'username') ?>><?= t('field_username') ?>
+        <input type="text" name="username" autofocus value="<?= htmlspecialchars($_POST['username'] ?? '') ?>">
+        <?= fieldError($errors, 'username') ?>
       </label>
-      <label><?= t('field_password') ?>
-        <input type="password" name="password" required>
+      <label<?= fieldClass($errors, 'password') ?>><?= t('field_password') ?>
+        <input type="password" name="password">
+        <?= fieldError($errors, 'password') ?>
       </label>
       <button type="submit" class="btn btn-light login-submit"><?= t('sign_in') ?></button>
     </form>
 
-    <p class="backlink" style="text-align:center; margin-top:18px;"><a href="../frontoffice/Smart_Vet.html">&larr; <?= t('back_to_site') ?></a></p>
+    <p class="backlink login-back"><a href="../frontoffice/smart-vet.php">&larr; <?= t('back_to_site') ?></a></p>
   </div>
 </div>
 <script src="../assets/js/theme.js"></script>

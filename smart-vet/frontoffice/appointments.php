@@ -1,8 +1,7 @@
 <?php
-// ----- CONTROLLER PART -----
 require_once __DIR__ . '/../config/Database.php';
-require_once __DIR__ . '/../controllers/RendezVousController.php';
 require_once __DIR__ . '/../helpers/Translator.php';
+require_once __DIR__ . '/../controllers/RendezVousController.php';
 
 Translator::init();
 
@@ -12,14 +11,15 @@ $appointments = $controller->handle();
 
 $message = $controller->message;
 $error = $controller->error;
+$errors = $controller->errors;
+$old = $controller->old;
 $editing = $controller->editing;
 $animalList = $controller->animals();
 $vetList = $controller->veterinaires();
-$office = 'front';
+
 $pageTitle = traw('nav_appointments');
 $activePage = 'appointments';
 
-// ----- VIEW PART -----
 include __DIR__ . '/../views/partials/header.php';
 ?>
 <p><?= t('appts_front_intro') ?></p>

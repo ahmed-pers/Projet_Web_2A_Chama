@@ -1,28 +1,15 @@
-/* ===================================================================
-   MyBledi - shared theme
-   Used by: frontoffice/*.php|*.html (Smart Vet), backoffice/*.php,
-   backoffice/login.php. Teammates' standalone pages do NOT link this.
-
-   Look: light, calm, premium - off-white canvas, deep petrol-navy
-   sidebars, warm gold accents and cream panels. Dark mode is still
-   available through the theme toggle (data-theme="dark").
-   =================================================================== */
-
 :root {
-  /* brand colors (overridden per-page by an inline <style> from
-     site_settings - see views/partials/header.php) */
-  --mb-navy: #103040;        /* deep petrol navy */
+  --mb-navy: #103040;
   --mb-navy-deep: #0a1f28;
-  --mb-teal: #2f7d8c;        /* muted blue/teal accent */
+  --mb-teal: #2f7d8c;
   --mb-teal-light: #3f97a6;
-  --mb-gold: #c0a050;        /* warm gold */
+  --mb-gold: #c0a050;
   --mb-gold-light: #d9bd78;
   --mb-cream: #f6f1e4;
 
-  /* surfaces + text (light theme is the default) */
   --bg: #f4f6f6;
   --surface: #ffffff;
-  --surface-2: #f7f2e6;                       /* cream panel */
+  --surface-2: #f7f2e6;
   --surface-grad: linear-gradient(160deg, #ffffff, #faf6ec);
   --panel: #ffffff;
   --panel-strong: #f2ede2;
@@ -51,7 +38,6 @@ body {
   -webkit-font-smoothing: antialiased;
 }
 
-/* soft warm/cool glow behind the white canvas - subtle, never busy */
 body {
   background-image:
     radial-gradient(720px 460px at 100% 0%, rgba(192, 160, 80, 0.10), transparent 62%),
@@ -65,7 +51,6 @@ h1, h2, h3 { color: var(--text); font-family: var(--font-heading); letter-spacin
 h2 { font-size: 22px; }
 hr { border: none; border-top: 1px solid var(--line); margin: 30px 0; }
 
-/* ---------- top navigation (kept for older pages) ---------- */
 .topnav {
   display: flex;
   flex-wrap: wrap;
@@ -118,7 +103,6 @@ hr { border: none; border-top: 1px solid var(--line); margin: 30px 0; }
 
 main { max-width: 1180px; margin: 0 auto; padding: 0 4vw 60px; }
 
-/* ---------- hero ---------- */
 .hero {
   display: grid;
   grid-template-columns: 1.15fr 0.85fr;
@@ -176,7 +160,6 @@ button, input[type="submit"] {
 button:hover, input[type="submit"]:hover { background: var(--mb-navy-deep); border-color: var(--mb-navy-deep); }
 button:disabled { opacity: .55; cursor: not-allowed; }
 
-/* right side of the hero: one visual card */
 .hero-visual { position: relative; display: grid; place-items: center; min-height: 230px; }
 .hero-card {
   width: 190px;
@@ -218,7 +201,6 @@ button:disabled { opacity: .55; cursor: not-allowed; }
 .chip.b { bottom: 18px; right: -10px; }
 .chip.c { top: 46%; right: -26px; }
 
-/* ---------- stat cards row ---------- */
 .stat-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 16px; margin: 22px 0 8px; }
 .stat-card {
   border: 1px solid var(--line);
@@ -231,7 +213,6 @@ button:disabled { opacity: .55; cursor: not-allowed; }
 .stat-card .label { color: var(--muted); font-size: 13px; }
 .stat-note { color: var(--muted); font-size: 12.5px; margin: 4px 0 30px; }
 
-/* ---------- content sections, tables and forms ---------- */
 section { margin-top: 10px; }
 .table-wrap {
   overflow-x: auto;
@@ -291,22 +272,18 @@ footer, .pagefoot { color: var(--muted); font-size: 13px; padding: 20px 4vw 40px
   .hero-visual { min-height: 200px; }
 }
 
-/* ---------- small page header for the CRUD pages ---------- */
 .page-head { margin: 26px 0 6px; }
 .page-head h1 { font-size: 26px; margin: 0 0 6px; }
 .page-head p { color: var(--muted); margin: 0; }
 
-/* ---------- messages after a form submit ---------- */
 .alert { border-radius: 12px; padding: 12px 16px; margin: 14px 0; font-size: 14px; }
 .alert-ok { background: rgba(47, 125, 140, 0.12); border: 1px solid var(--mb-teal); color: #1c5964; }
 .alert-error { background: rgba(190, 60, 60, 0.10); border: 1px solid #c75c5c; color: #9d2f2f; }
 
-/* ---------- inline form row ---------- */
 .form-row { display: flex; flex-wrap: wrap; gap: 10px; align-items: end; }
 .form-row label { display: flex; flex-direction: column; gap: 4px; font-size: 12.5px; color: var(--muted); }
 .form-row .actions-inline { display: flex; gap: 8px; }
 
-/* ---------- role choice cards on the home page ---------- */
 .role-grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
@@ -342,7 +319,6 @@ footer, .pagefoot { color: var(--muted); font-size: 13px; padding: 20px 4vw 40px
 .role-card p { margin: 0; color: var(--muted); font-size: 14px; }
 .role-card .role-go { display: inline-block; margin-top: 16px; color: var(--mb-gold); font-weight: bold; font-size: 13.5px; }
 
-/* ---------- data shown as cards ---------- */
 .data-grid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
@@ -392,7 +368,6 @@ footer, .pagefoot { color: var(--muted); font-size: 13px; padding: 20px 4vw 40px
 .badge-done      { background: rgba(76, 175, 124, 0.15); color: #2c7a52; border-color: rgba(76, 175, 124, 0.5); }
 .badge-cancelled { background: rgba(190, 60, 60, 0.12); color: #9d2f2f; border-color: rgba(190, 60, 60, 0.45); }
 
-/* ---------- photo thumbnails ---------- */
 .data-card-photo {
   width: 52px;
   height: 52px;
@@ -428,7 +403,6 @@ footer, .pagefoot { color: var(--muted); font-size: 13px; padding: 20px 4vw 40px
   object-fit: cover;
 }
 
-/* ---------- support page ---------- */
 .support-contact {
   display: flex;
   flex-wrap: wrap;
@@ -447,7 +421,6 @@ footer, .pagefoot { color: var(--muted); font-size: 13px; padding: 20px 4vw 40px
 }
 .radio-label input { accent-color: var(--mb-teal); width: 16px; height: 16px; }
 
-/* ---------- admin-access icon in the footer ---------- */
 .admin-access-icon {
   float: right;
   text-decoration: none;
@@ -457,9 +430,6 @@ footer, .pagefoot { color: var(--muted); font-size: 13px; padding: 20px 4vw 40px
 }
 .admin-access-icon:hover { opacity: 0.9; }
 
-/* =========================================================================
-   BACK OFFICE: dark petrol-navy sidebar on a light canvas.
-   ========================================================================= */
 body.office-back { background-image: none; background-color: var(--bg); }
 
 .admin-shell { display: flex; min-height: 100vh; align-items: stretch; }
@@ -537,7 +507,6 @@ body.office-back { background-image: none; background-color: var(--bg); }
   .admin-sidebar-foot { flex-direction: row; align-items: center; border-top: none; }
 }
 
-/* ---------- quick-link cards on the admin dashboard ---------- */
 .quick-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 16px; margin: 24px 0; }
 .quick-card {
   display: flex;
@@ -557,7 +526,6 @@ body.office-back { background-image: none; background-color: var(--bg); }
 .quick-card strong { display: flex; align-items: center; gap: 8px; }
 .quick-card p { margin: 4px 0 0; color: var(--muted); font-size: 13px; }
 
-/* ---------- login page ---------- */
 .login-shell {
   min-height: 100vh;
   display: grid;
@@ -587,7 +555,6 @@ body.office-back { background-image: none; background-color: var(--bg); }
 .login-submit { width: 100%; margin-top: 4px; }
 .login-card .backlink { display: block; margin-top: 18px; }
 
-/* ---------- filter tabs ---------- */
 .filter-tabs { display: flex; gap: 8px; margin: 6px 0 18px; }
 .filter-tabs a {
   padding: 7px 14px;
@@ -601,12 +568,10 @@ body.office-back { background-image: none; background-color: var(--bg); }
 .filter-tabs a:hover { border-color: var(--mb-teal); color: var(--text); }
 .filter-tabs a.active { background: var(--mb-navy); border-color: var(--mb-navy); color: #fff; }
 
-/* ---------- message cards ---------- */
 .data-grid-wide { grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); }
 .message-card .reply-form { margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--line); display: flex; flex-direction: column; gap: 8px; }
 .message-card textarea { width: 100%; resize: vertical; }
 
-/* ---------- settings form ---------- */
 .settings-form h3 { margin: 22px 0 10px; font-size: 15px; color: #8a6d2f; }
 .settings-form h3:first-child { margin-top: 0; }
 input[type="color"] { width: 54px; height: 38px; padding: 3px; cursor: pointer; }
@@ -623,7 +588,6 @@ input[type="color"] { width: 54px; height: 38px; padding: 3px; cursor: pointer; 
 .settings-form .current-photo { margin-top: 8px; }
 .field-hint { color: var(--muted); font-size: 12.5px; margin: 4px 0 0; }
 
-/* ---------- small top-right utility buttons ---------- */
 .topbar-utility { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
 .icon-btn {
   width: 38px;
@@ -672,7 +636,6 @@ input[type="color"] { width: 54px; height: 38px; padding: 3px; cursor: pointer; 
 .lang-dropdown-list a:hover { background: var(--panel-strong); }
 .lang-dropdown-list a.active { background: var(--mb-navy); color: #fff; }
 
-/* thin bar across the top of the main content */
 .site-topbar, .admin-topbar {
   display: flex;
   align-items: center;
@@ -718,9 +681,6 @@ input[type="color"] { width: 54px; height: 38px; padding: 3px; cursor: pointer; 
   .site-topbar { flex-wrap: wrap; }
 }
 
-/* =========================================================================
-   FRONT OFFICE: light cream sidebar with navy text and gold accents.
-   ========================================================================= */
 .site-shell { display: flex; min-height: 100vh; align-items: stretch; }
 
 .site-sidebar {
@@ -775,10 +735,6 @@ input[type="color"] { width: 54px; height: 38px; padding: 3px; cursor: pointer; 
   .site-sidebar { width: auto; height: auto; position: relative; }
 }
 
-/* =========================================================================
-   DARK THEME - opt-in through the toggle (data-theme="dark" on <html>).
-   The layout stays the same; only surfaces and text values swap.
-   ========================================================================= */
 :root[data-theme="dark"] {
   --bg: #05070d;
   --surface: rgba(255, 255, 255, 0.05);
@@ -826,6 +782,13 @@ input[type="color"] { width: 54px; height: 38px; padding: 3px; cursor: pointer; 
 }
 :root[data-theme="dark"] .alert-ok { color: var(--text); }
 :root[data-theme="dark"] .alert-error { color: #ffd9d9; }
+.field-error { display: block; color: #b33a3a; font-size: 12px; font-weight: 500; margin-top: 2px; }
+.has-error input, .has-error select, .has-error textarea { border-color: #c75c5c; box-shadow: 0 0 0 2px rgba(199, 92, 92, 0.15); }
+.form-row .field-full { flex: 1 1 100%; }
+.form-row .field-wide { flex: 1 1 300px; }
+.data-card-main { flex: 1; }
+.login-back { text-align: center; margin-top: 18px; }
+:root[data-theme="dark"] .field-error { color: #ff9b9b; }
 :root[data-theme="dark"] .badge-pending { color: var(--mb-gold-light); }
 :root[data-theme="dark"] .badge-confirmed { color: var(--mb-teal-light); }
 :root[data-theme="dark"] .badge-done { color: #7fe0ad; }
@@ -837,10 +800,6 @@ input[type="color"] { width: 54px; height: 38px; padding: 3px; cursor: pointer; 
 :root[data-theme="dark"] .lang-dropdown-list a.active { background: var(--mb-teal); color: #fff; }
 :root[data-theme="dark"] .icon-btn { background: var(--panel); }
 
-/* =========================================================================
-   RIGHT-TO-LEFT (Arabic): flip the sidebar to the right and mirror the
-   absolutely-positioned / floated elements.
-   ========================================================================= */
 html[dir="rtl"] { text-align: right; }
 html[dir="rtl"] .site-sidebar,
 html[dir="rtl"] .admin-sidebar {

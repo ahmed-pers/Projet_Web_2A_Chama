@@ -2,71 +2,46 @@
 
 require_once __DIR__ . '/../models/AnimalModel.php';
 require_once __DIR__ . '/../helpers/Uploader.php';
+require_once __DIR__ . '/../helpers/Validator.php';
 
-/**
- * Controller = decides what to do with the request (add/edit/delete/list),
- * checks the data is correct, then hands everything to the view (the HTML file).
- * The SAME controller is used by both the frontoffice and backoffice pets page,
- * only the "$office" text changes a few labels/links.
- */
 class AnimalController
 {
     private AnimalModel $model;
-    private string $office; // 'front' or 'back'
     public string $message = '';
     public string $error = '';
-    public ?array $editing = null; // animal being edited, or null
+    public array $errors = [];
+    public array $old = [];
+    public ?array $editing = null;
 
-    public function __construct(PDO $pdo, string $office)
+    public function __construct(PDO $pdo)
     {
         $this->model = new AnimalModel($pdo);
-        $this->office = $office;
     }
 
-    /** reads the form, checks it, does the action, then returns the list to display */
     public function handle(): array
     {
-        // ----- delete -----
         if (isset($_GET['delete'])) {
             $this->model->delete((int) $_GET['delete']);
-            $this->message = 'Pet deleted.';
+            $this->message = Translator::get('msg_pet_deleted');
         }
 
-        // ----- add or edit (same form, both send a POST) -----
         if ($_SERVER['REQUEST_METHOD'] === 'POST') {
-            $data = $this->readAndValidate();
-
-            if ($this->error === '') {
-                $existingId = !empty($_POST['id']) ? (int) $_POST['id'] : null;
-                $existingPhoto = $existingId !== null ? ($this->model->find($existingId)['photo'] ?? null) : null;
-
-                $uploadError = null;
-                $data['photo'] = Uploader::handle('photo', 'animals', $existingPhoto, $uploadError);
-
-                if ($uploadError) {
-                    $this->error = $uploadError;
-                } elseif ($existingId !== null) {
-                    $this->model->update($existingId, $data);
-                    $this->message = 'Pet updated.';
-                } else {
-                    $this->model->create($data);
-                    $this->message = 'Pet added.';
-                }
-            }
+            $this->save();
         }
 
-        // ----- open the edit form -----
-        if (isset($_GET['edit'])) {
+        if (isset($_GET['edit']) && $this->editing === null) {
             $this->editing = $this->model->find((int) $_GET['edit']);
         }
 
         return $this->model->all();
     }
 
-    /** simple business rules (required fields, allowed values, number range, email format) */
-    private function readAndValidate(): array
+    private function save(): void
     {
-        $d = [
+        $id = !empty($_POST['id']) ? (int) $_POST['id'] : null;
+        $existing = $id !== null ? $this->model->find($id) : null;
+
+        $data = [
             'nom' => trim($_POST['nom'] ?? ''),
             'type' => trim($_POST['type'] ?? ''),
             'race' => trim($_POST['race'] ?? ''),
@@ -77,18 +52,40 @@ class AnimalController
             'telephone_proprietaire' => trim($_POST['telephone_proprietaire'] ?? ''),
         ];
 
-        if ($d['nom'] === '' || $d['nom_proprietaire'] === '') {
-            $this->error = 'The pet name and the owner name are required.';
-        } elseif (!in_array($d['type'], AnimalModel::TYPES, true)) {
-            $this->error = 'Please choose a valid pet type.';
-        } elseif ($d['age'] !== '' && (!is_numeric($d['age']) || $d['age'] < 0 || $d['age'] > 60)) {
-            $this->error = 'Age must be a number between 0 and 60.';
-        } elseif ($d['email_proprietaire'] !== '' && !filter_var($d['email_proprietaire'], FILTER_VALIDATE_EMAIL)) {
-            $this->error = 'Please enter a valid email address.';
+        $validator = (new Validator($data))
+            ->required('nom')->name('nom')
+            ->required('type')->in('type', AnimalModel::TYPES)
+            ->name('race')
+            ->integerBetween('age', 0, 60)
+            ->required('nom_proprietaire')->name('nom_proprietaire')
+            ->email('email_proprietaire')
+            ->phone('telephone_proprietaire')
+            ->length('notes', 0, 500);
+
+        if ($validator->passes()) {
+            $uploadError = null;
+            $data['photo'] = Uploader::handle('photo', 'animals', $existing['photo'] ?? null, $uploadError);
+            if ($uploadError !== null) {
+                $validator->addError('photo', $uploadError);
+            }
         }
 
-        $d['age'] = $d['age'] === '' ? null : (int) $d['age'];
+        if (!$validator->passes()) {
+            $this->errors = $validator->errors();
+            $this->old = $data + ['id' => $id];
+            $this->editing = $existing;
+            $this->error = Translator::get('err_fix_form');
+            return;
+        }
 
-        return $d;
+        $data['age'] = $data['age'] === '' ? null : (int) $data['age'];
+
+        if ($existing !== null) {
+            $this->model->update($id, $data);
+            $this->message = Translator::get('msg_pet_updated');
+        } else {
+            $this->model->create($data);
+            $this->message = Translator::get('msg_pet_added');
+        }
     }
 }

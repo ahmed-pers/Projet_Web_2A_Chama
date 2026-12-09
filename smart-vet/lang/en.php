@@ -1,8 +1,5 @@
 <?php
-// English - the reference dictionary. Every key used anywhere in the site
-// must exist here (French/Arabic fall back to this if a key is missing).
 return [
-    // ----- shared chrome (sidebar, both offices) -----
     'smart_vet' => 'Smart Vet',
     'nav_home' => 'Home',
     'nav_pets' => 'My pets',
@@ -18,7 +15,6 @@ return [
     'toggle_theme' => 'Light / dark',
     'language_label' => 'Language',
     'language' => 'Language',
-    // ----- home page (Smart_Vet.html) -----
     'home_eyebrow' => 'MYBLEDI - SMART VET',
     'home_h1_line1' => 'Smarter care,',
     'home_h1_line2' => 'for every pet.',
@@ -38,7 +34,6 @@ return [
     'support_lead' => 'Questions about a pet, an appointment or anything else? Reach our team by email or by phone.',
     'open_support' => 'Open "Support"',
 
-    // ----- owner.html -----
     'owner_eyebrow' => 'PET OWNER / ADOPTER',
     'owner_h1' => 'Your pet owner space',
     'owner_lead' => 'Manage your animals, adopt a pet, find a vet or a store, and book appointments.',
@@ -63,7 +58,6 @@ return [
     'filter_btn' => 'Filter',
     'nothing_yet' => 'Nothing here yet.',
 
-    // ----- vet.html -----
     'vet_eyebrow' => 'VETERINARIAN',
     'vet_h1' => 'Your veterinarian space',
     'vet_lead' => 'See your patients and organize your appointments.',
@@ -72,7 +66,6 @@ return [
     'sec_vet_appts' => 'My appointments',
     'vet_appts_desc' => 'See and organize every appointment booked with the clinic.',
 
-    // ----- pets.php (front + back) -----
     'pets_title' => 'Pets',
     'pets_front_intro' => 'Add your animals here, and keep their information up to date. This list is shared by every pet owner for now (there is no login system in this project).',
     'pets_back_intro' => 'Every pet registered by every owner, with edit and delete.',
@@ -103,7 +96,6 @@ return [
     'back_to_smartvet_home' => 'Back to Smart Vet home',
     'years_old' => 'yo',
 
-    // ----- appointments.php -----
     'appts_title' => 'Appointments',
     'appts_front_intro' => 'Book an appointment for one of your pets with one of our veterinarians.',
     'appts_back_intro' => 'All bookings, joined with the pet and the veterinarian.',
@@ -121,14 +113,12 @@ return [
     'status_done' => 'Done',
     'status_cancelled' => 'Cancelled',
 
-    // ----- vets.php (back office) -----
     'vets_title' => 'Veterinarians',
     'vets_back_intro' => 'The clinic team, with city, specialty and photo.',
     'add_new_vet' => 'Add a new veterinarian',
     'edit_vet' => 'Edit this veterinarian',
     'confirm_delete_vet' => 'Delete this veterinarian?',
 
-    // ----- support.php -----
     'support_page_intro' => "Have a question or a problem with an appointment? Send us a message below and tell us whether you'd rather be answered by email or by phone.",
     'your_name' => 'Your name',
     'subject_label' => 'Subject',
@@ -148,7 +138,6 @@ return [
     'faq_q4' => 'I am a veterinarian, where are my patients?',
     'faq_a4' => 'Open the veterinarian space, part "My patients".',
 
-    // ----- backoffice: login -----
     'admin_title' => 'Smart Vet admin',
     'admin_subtitle' => 'Sign in to manage pets, veterinarians, appointments and support messages.',
     'field_username' => 'Username',
@@ -156,7 +145,6 @@ return [
     'sign_in' => 'Sign in',
     'back_to_site' => 'Back to the site',
 
-    // ----- backoffice: shell -----
     'nav_dashboard' => 'Dashboard',
     'nav_messages' => 'Messages',
     'nav_settings' => 'Settings',
@@ -164,7 +152,6 @@ return [
     'log_out' => 'Log out',
     'open_front_office' => 'Open the front office',
 
-    // ----- backoffice: dashboard -----
     'dash_title' => 'Dashboard',
     'dash_intro' => 'Everything you need to run Smart Vet day to day: pets, appointments, veterinarians, and the messages visitors send from the support page.',
     'stat_registered_pets' => 'Registered pets',
@@ -176,7 +163,6 @@ return [
     'card_messages_desc' => 'Support messages, reply by email or SMS.',
     'card_settings_desc' => 'Colors, fonts, support email and phone number.',
 
-    // ----- backoffice: messages -----
     'messages_title' => 'Support messages',
     'messages_intro' => 'Messages sent from the "Support" page on the front office. Each one came in either by email or by phone - reply the same way the visitor asked for.',
     'filter_all' => 'All',
@@ -186,7 +172,6 @@ return [
     'send_email_reply' => 'Send email reply',
     'send_sms_reply' => 'Send SMS reply',
 
-    // ----- backoffice: settings -----
     'settings_title' => 'Settings',
     'settings_intro' => 'This controls the whole site: the front office pages read these values too, so changing a color or a font here updates everything, everywhere - no code to touch.',
     'branding_heading' => 'Branding',
@@ -210,4 +195,41 @@ return [
     'heading_font_label' => 'Heading font',
     'body_font_label' => 'Body font',
     'save_settings' => 'Save settings',
+    'err_fix_form' => 'Please correct the highlighted fields.',
+    'err_required' => 'This field is required.',
+    'err_letters_only' => 'Use letters, spaces, apostrophes or hyphens only.',
+    'err_too_short' => 'This value is too short.',
+    'err_too_long' => 'This value is too long.',
+    'err_email' => 'Please enter a valid email address.',
+    'err_phone' => 'Please enter a valid phone number (8 to 15 digits).',
+    'err_age_range' => 'Age must be a whole number between 0 and 60.',
+    'err_choice' => 'Please choose a value from the list.',
+    'err_date' => 'Please enter a valid date.',
+    'err_date_past' => 'The date cannot be in the past.',
+    'err_time' => 'Please enter a valid time (HH:MM).',
+    'err_color' => 'Colors must be a hex code like #1a7fb4.',
+    'err_vet_busy' => 'This veterinarian already has an appointment at that date and time.',
+    'err_animal_booked' => 'This animal already has an appointment that day.',
+    'err_login' => 'Wrong username or password.',
+    'err_ticket_missing' => 'That message could not be found.',
+    'err_upload' => 'The photo could not be uploaded.',
+    'err_upload_size' => 'The photo is too big (max 3 MB).',
+    'err_upload_type' => 'Please upload a JPG, PNG, WEBP or GIF image.',
+    'err_upload_save' => 'The photo could not be saved on the server.',
+    'msg_pet_added' => 'Pet added.',
+    'msg_pet_updated' => 'Pet updated.',
+    'msg_pet_deleted' => 'Pet deleted.',
+    'msg_vet_added' => 'Veterinarian added.',
+    'msg_vet_updated' => 'Veterinarian updated.',
+    'msg_vet_deleted' => 'Veterinarian deleted.',
+    'msg_appt_booked' => 'Appointment booked.',
+    'msg_appt_updated' => 'Appointment updated.',
+    'msg_appt_deleted' => 'Appointment deleted.',
+    'msg_settings_saved' => 'Settings saved. Reload the front office to see the changes.',
+    'msg_support_sent_email' => 'Thanks, your message has been sent. We will answer by email as soon as possible.',
+    'msg_support_sent_sms' => 'Thanks, your message has been sent. We will answer by SMS as soon as possible.',
+    'msg_reply_emailed' => 'Reply saved and emailed to %s.',
+    'msg_reply_email_failed' => 'Reply saved, but the email could not be sent automatically. You can copy it and send it yourself.',
+    'msg_reply_texted' => 'Reply saved and texted to %s.',
+    'msg_reply_sms_manual' => 'Reply saved. No SMS gateway is connected yet, so copy it and send it from your phone to %s.',
 ];

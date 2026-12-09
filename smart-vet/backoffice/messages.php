@@ -1,26 +1,24 @@
 <?php
-// ----- CONTROLLER PART -----
 require_once __DIR__ . '/../config/Database.php';
-require_once __DIR__ . '/../controllers/AuthController.php';
-AuthController::requireLogin();
-require_once __DIR__ . '/../controllers/SupportController.php';
 require_once __DIR__ . '/../helpers/Translator.php';
+require_once __DIR__ . '/../controllers/AuthController.php';
+require_once __DIR__ . '/../controllers/SupportController.php';
 
+AuthController::requireLogin();
 Translator::init();
 
 $pdo = Database::getConnection();
 $controller = new SupportController($pdo);
-
-// a reply was submitted
 $replyResult = $controller->handleReply();
-
-$tickets = $controller->list();
-$statusFilter = $_GET['status'] ?? '';
+$statusFilter = in_array($_GET['status'] ?? '', ['open', 'closed'], true) ? $_GET['status'] : '';
+$tickets = $controller->all();
+if ($statusFilter !== '') {
+    $tickets = array_filter($tickets, fn ($ticket) => $ticket['statut'] === $statusFilter);
+}
 
 $pageTitle = traw('messages_title');
 $activePage = 'messages';
 
-// ----- VIEW PART -----
 include __DIR__ . '/../views/partials/header-back.php';
 ?>
 <p class="admin-lede"><?= t('messages_intro') ?></p>
@@ -40,31 +38,35 @@ include __DIR__ . '/../views/partials/header-back.php';
 <?php else: ?>
   <div class="data-grid data-grid-wide">
     <?php foreach ($tickets as $ticket): ?>
+      <?php
+      $isEmail = $ticket['contact_method'] === 'email';
+      $replyFailed = $replyResult && !$replyResult['ok'] && $replyResult['id'] === (int) $ticket['id_ticket'];
+      ?>
       <div class="data-card message-card">
         <div class="data-card-head">
-          <div style="flex:1">
-            <div class="data-card-title">
-              <?= $ticket['contact_method'] === 'email' ? '📧' : '📱' ?>
-              <?= htmlspecialchars($ticket['nom']) ?>
-            </div>
+          <div class="data-card-main">
+            <div class="data-card-title"><?= $isEmail ? '📧' : '📱' ?> <?= htmlspecialchars($ticket['nom']) ?></div>
             <div class="data-card-sub">
-              <?= htmlspecialchars($ticket['contact_method'] === 'email' ? $ticket['email'] : $ticket['telephone']) ?>
+              <?= htmlspecialchars($isEmail ? $ticket['email'] : $ticket['telephone']) ?>
               &middot; <?= htmlspecialchars($ticket['date_ticket']) ?>
             </div>
           </div>
           <span class="badge badge-<?= $ticket['statut'] === 'open' ? 'pending' : 'done' ?>"><?= $ticket['statut'] === 'open' ? t('filter_open') : t('status_done') ?></span>
         </div>
         <div class="data-card-body">
-          <?php if ($ticket['sujet']): ?><div class="row"><span class="k"><?= t('subject_label') ?></span><span><?= htmlspecialchars($ticket['sujet']) ?></span></div><?php endif; ?>
+          <?php if ($ticket['sujet']): ?>
+            <div class="row"><span class="k"><?= t('subject_label') ?></span><span><?= htmlspecialchars($ticket['sujet']) ?></span></div>
+          <?php endif; ?>
           <div class="row"><span class="k"><?= t('message_label') ?></span><span><?= nl2br(htmlspecialchars($ticket['message'])) ?></span></div>
           <?php if ($ticket['reponse']): ?>
             <div class="row"><span class="k"><?= t('your_reply') ?></span><span><?= nl2br(htmlspecialchars($ticket['reponse'])) ?> <em>(<?= htmlspecialchars($ticket['date_reponse']) ?>)</em></span></div>
           <?php endif; ?>
         </div>
-        <form method="post" class="reply-form">
+        <form method="post" class="reply-form<?= $replyFailed ? ' has-error' : '' ?>" novalidate>
           <input type="hidden" name="reply_to" value="<?= (int) $ticket['id_ticket'] ?>">
-          <textarea name="reponse" rows="2" placeholder="<?= $ticket['contact_method'] === 'email' ? t('reply_email') : t('reply_phone') ?>"><?= htmlspecialchars($ticket['reponse'] ?? '') ?></textarea>
-          <button type="submit" class="btn btn-light btn-sm"><?= $ticket['contact_method'] === 'email' ? t('send_email_reply') : t('send_sms_reply') ?></button>
+          <textarea name="reponse" rows="2" placeholder="<?= $isEmail ? t('reply_email') : t('reply_phone') ?>"><?= htmlspecialchars($replyFailed ? ($_POST['reponse'] ?? '') : ($ticket['reponse'] ?? '')) ?></textarea>
+          <?php if ($replyFailed): ?><span class="field-error"><?= htmlspecialchars($replyResult['note']) ?></span><?php endif; ?>
+          <button type="submit" class="btn btn-light btn-sm"><?= $isEmail ? t('send_email_reply') : t('send_sms_reply') ?></button>
         </form>
       </div>
     <?php endforeach; ?>

@@ -3,14 +3,8 @@
 require_once __DIR__ . '/../models/RendezVousModel.php';
 require_once __DIR__ . '/../models/AnimalModel.php';
 require_once __DIR__ . '/../models/VeterinaireModel.php';
+require_once __DIR__ . '/../helpers/Validator.php';
 
-/**
- * Controller for appointments. This is the entity linked to Animal AND
- * Veterinaire by a JOIN (see RendezVousModel::allWithDetails()), and it's
- * also where the two "business rules avancees" are enforced:
- *  - a vet can't have 2 appointments at the same date+time
- *  - the same animal can't be booked twice the same day
- */
 class RendezVousController
 {
     private RendezVousModel $model;
@@ -18,6 +12,8 @@ class RendezVousController
     private VeterinaireModel $vetModel;
     public string $message = '';
     public string $error = '';
+    public array $errors = [];
+    public array $old = [];
     public ?array $editing = null;
 
     public function __construct(PDO $pdo)
@@ -31,62 +27,18 @@ class RendezVousController
     {
         if (isset($_GET['delete'])) {
             $this->model->delete((int) $_GET['delete']);
-            $this->message = 'Appointment deleted.';
+            $this->message = Translator::get('msg_appt_deleted');
         }
 
         if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             $this->save();
         }
 
-        if (isset($_GET['edit'])) {
+        if (isset($_GET['edit']) && $this->editing === null) {
             $this->editing = $this->model->find((int) $_GET['edit']);
         }
 
         return $this->model->allWithDetails();
-    }
-
-    private function save(): void
-    {
-        $id = !empty($_POST['id']) ? (int) $_POST['id'] : null;
-
-        $d = [
-            'id_animal' => $_POST['id_animal'] ?? '',
-            'id_veterinaire' => $_POST['id_veterinaire'] ?? '',
-            'date_rdv' => trim($_POST['date_rdv'] ?? ''),
-            'heure' => trim($_POST['heure'] ?? ''),
-            'motif' => trim($_POST['motif'] ?? ''),
-            'statut' => $_POST['statut'] ?? 'pending',
-        ];
-
-        // ----- simple business rules -----
-        if ($d['id_animal'] === '' || $d['id_veterinaire'] === '' || $d['date_rdv'] === '' || $d['heure'] === '' || $d['motif'] === '') {
-            $this->error = 'All fields are required.';
-        } elseif ($d['date_rdv'] < date('Y-m-d')) {
-            $this->error = 'The appointment date cannot be in the past.';
-        } elseif (!in_array($d['statut'], RendezVousModel::STATUTS, true)) {
-            $this->error = 'Invalid status.';
-        }
-
-        $d['id_animal'] = (int) $d['id_animal'];
-        $d['id_veterinaire'] = (int) $d['id_veterinaire'];
-
-        // ----- advanced business rules -----
-        if ($this->error === '' && $this->model->hasConflict($d['id_veterinaire'], $d['date_rdv'], $d['heure'], $id)) {
-            $this->error = 'This veterinarian already has an appointment at that date and time.';
-        }
-        if ($this->error === '' && $this->model->animalAlreadyBookedThatDay($d['id_animal'], $d['date_rdv'], $id)) {
-            $this->error = 'This animal already has an appointment that day.';
-        }
-
-        if ($this->error === '') {
-            if ($id !== null) {
-                $this->model->update($id, $d);
-                $this->message = 'Appointment updated.';
-            } else {
-                $this->model->create($d);
-                $this->message = 'Appointment booked.';
-            }
-        }
     }
 
     public function animals(): array
@@ -97,5 +49,60 @@ class RendezVousController
     public function veterinaires(): array
     {
         return $this->vetModel->all();
+    }
+
+    private function save(): void
+    {
+        $id = !empty($_POST['id']) ? (int) $_POST['id'] : null;
+        $existing = $id !== null ? $this->model->find($id) : null;
+
+        $data = [
+            'id_animal' => trim($_POST['id_animal'] ?? ''),
+            'id_veterinaire' => trim($_POST['id_veterinaire'] ?? ''),
+            'date_rdv' => trim($_POST['date_rdv'] ?? ''),
+            'heure' => trim($_POST['heure'] ?? ''),
+            'motif' => trim($_POST['motif'] ?? ''),
+            'statut' => trim($_POST['statut'] ?? 'pending'),
+        ];
+
+        $animalIds = array_map(fn ($animal) => (string) $animal['id_animal'], $this->animalModel->all());
+        $vetIds = array_map(fn ($vet) => (string) $vet['id_veterinaire'], $this->vetModel->all());
+
+        $validator = (new Validator($data))
+            ->required('id_animal')->in('id_animal', $animalIds)
+            ->required('id_veterinaire')->in('id_veterinaire', $vetIds)
+            ->required('date_rdv')->date('date_rdv')
+            ->required('heure')->time('heure')
+            ->required('motif')->length('motif', 3, 255)
+            ->in('statut', RendezVousModel::STATUTS);
+
+        if ($validator->passes()) {
+            $data['id_animal'] = (int) $data['id_animal'];
+            $data['id_veterinaire'] = (int) $data['id_veterinaire'];
+            $data['heure'] = substr($data['heure'], 0, 5);
+
+            if ($this->model->hasConflict($data['id_veterinaire'], $data['date_rdv'], $data['heure'], $id)) {
+                $validator->addError('heure', 'err_vet_busy');
+            }
+            if ($this->model->animalAlreadyBookedThatDay($data['id_animal'], $data['date_rdv'], $id)) {
+                $validator->addError('date_rdv', 'err_animal_booked');
+            }
+        }
+
+        if (!$validator->passes()) {
+            $this->errors = $validator->errors();
+            $this->old = $data + ['id' => $id];
+            $this->editing = $existing;
+            $this->error = Translator::get('err_fix_form');
+            return;
+        }
+
+        if ($existing !== null) {
+            $this->model->update($id, $data);
+            $this->message = Translator::get('msg_appt_updated');
+        } else {
+            $this->model->create($data);
+            $this->message = Translator::get('msg_appt_booked');
+        }
     }
 }

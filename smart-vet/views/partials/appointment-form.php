@@ -1,59 +1,60 @@
 <?php
-/** $editing = null (new appointment) or an array (edit), $animalList, $vetList */
-$r = $editing ?? [];
 $isEdit = $editing !== null;
+$r = array_merge($editing ?? [], $old ?? []);
 ?>
-<details<?= $isEdit ? ' open' : '' ?>>
+<details<?= $isEdit || !empty($errors) ? ' open' : '' ?>>
   <summary><?= $isEdit ? t('edit_appt') : t('add_new_appt') ?></summary>
-  <form method="post" data-validate>
+  <form method="post" novalidate>
     <?php if ($isEdit): ?>
-      <input type="hidden" name="id" value="<?= (int) $r['id_rdv'] ?>">
+      <input type="hidden" name="id" value="<?= (int) $editing['id_rdv'] ?>">
     <?php endif; ?>
 
     <div class="form-row">
-      <label><?= t('field_pet') ?>
-        <select name="id_animal" required>
+      <label<?= fieldClass($errors, 'id_animal') ?>><?= t('field_pet') ?>
+        <select name="id_animal">
           <option value=""><?= t('choose_option') ?></option>
-          <?php foreach ($animalList as $a): ?>
-            <option value="<?= (int) $a['id_animal'] ?>" <?= (int) ($r['id_animal'] ?? 0) === (int) $a['id_animal'] ? 'selected' : '' ?>>
-              <?= htmlspecialchars($a['nom']) ?> (<?= htmlspecialchars($a['nom_proprietaire']) ?>)
-            </option>
+          <?php foreach ($animalList as $animal): ?>
+            <option value="<?= (int) $animal['id_animal'] ?>"<?= (string) ($r['id_animal'] ?? '') === (string) $animal['id_animal'] ? ' selected' : '' ?>><?= htmlspecialchars($animal['nom']) ?> (<?= htmlspecialchars($animal['nom_proprietaire']) ?>)</option>
           <?php endforeach; ?>
         </select>
+        <?= fieldError($errors, 'id_animal') ?>
       </label>
 
-      <label><?= t('field_vet') ?>
-        <select name="id_veterinaire" required>
+      <label<?= fieldClass($errors, 'id_veterinaire') ?>><?= t('field_vet') ?>
+        <select name="id_veterinaire">
           <option value=""><?= t('choose_option') ?></option>
-          <?php foreach ($vetList as $v): ?>
-            <option value="<?= (int) $v['id_veterinaire'] ?>" <?= (int) ($r['id_veterinaire'] ?? 0) === (int) $v['id_veterinaire'] ? 'selected' : '' ?>>
-              <?= htmlspecialchars($v['nom']) ?> - <?= htmlspecialchars($v['specialite']) ?>
-            </option>
+          <?php foreach ($vetList as $vet): ?>
+            <option value="<?= (int) $vet['id_veterinaire'] ?>"<?= (string) ($r['id_veterinaire'] ?? '') === (string) $vet['id_veterinaire'] ? ' selected' : '' ?>><?= htmlspecialchars($vet['nom']) ?> - <?= htmlspecialchars($vet['specialite']) ?></option>
           <?php endforeach; ?>
         </select>
+        <?= fieldError($errors, 'id_veterinaire') ?>
       </label>
 
-      <label><?= t('field_date') ?>
-        <input type="date" name="date_rdv" required value="<?= htmlspecialchars($r['date_rdv'] ?? '') ?>">
+      <label<?= fieldClass($errors, 'date_rdv') ?>><?= t('field_date') ?>
+        <input type="date" name="date_rdv" value="<?= htmlspecialchars((string) ($r['date_rdv'] ?? '')) ?>">
+        <?= fieldError($errors, 'date_rdv') ?>
       </label>
 
-      <label><?= t('field_time') ?>
-        <input type="time" name="heure" required value="<?= htmlspecialchars($r['heure'] ?? '') ?>">
+      <label<?= fieldClass($errors, 'heure') ?>><?= t('field_time') ?>
+        <input type="time" name="heure" value="<?= htmlspecialchars((string) ($r['heure'] ?? '')) ?>">
+        <?= fieldError($errors, 'heure') ?>
       </label>
     </div>
 
     <div class="form-row">
-      <label style="flex:1 1 300px"><?= t('field_reason') ?>
-        <input type="text" name="motif" required value="<?= htmlspecialchars($r['motif'] ?? '') ?>">
+      <label class="field-wide<?= isset($errors['motif']) ? ' has-error' : '' ?>"><?= t('field_reason') ?>
+        <input type="text" name="motif" value="<?= htmlspecialchars((string) ($r['motif'] ?? '')) ?>">
+        <?= fieldError($errors, 'motif') ?>
       </label>
 
       <?php if ($isEdit): ?>
-        <label><?= t('field_status') ?>
+        <label<?= fieldClass($errors, 'statut') ?>><?= t('field_status') ?>
           <select name="statut">
-            <?php foreach (RendezVousModel::STATUTS as $s): ?>
-              <option value="<?= $s ?>" <?= ($r['statut'] ?? '') === $s ? 'selected' : '' ?>><?= $s ?></option>
+            <?php foreach (RendezVousModel::STATUTS as $statut): ?>
+              <option value="<?= $statut ?>"<?= ($r['statut'] ?? '') === $statut ? ' selected' : '' ?>><?= t('status_' . $statut) ?></option>
             <?php endforeach; ?>
           </select>
+          <?= fieldError($errors, 'statut') ?>
         </label>
       <?php endif; ?>
     </div>

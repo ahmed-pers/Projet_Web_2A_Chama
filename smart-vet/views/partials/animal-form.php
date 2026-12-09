@@ -1,67 +1,73 @@
 <?php
-/**
- * $editing = null (add a new pet) or an array (edit that pet)
- */
-$a = $editing ?? [];
 $isEdit = $editing !== null;
+$a = array_merge($editing ?? [], $old ?? []);
 ?>
-<details<?= $isEdit ? ' open' : '' ?>>
+<details<?= $isEdit || !empty($errors) ? ' open' : '' ?>>
   <summary><?= $isEdit ? t('edit_pet') : t('add_new_pet') ?></summary>
-  <form method="post" data-validate enctype="multipart/form-data">
+  <form method="post" enctype="multipart/form-data" novalidate>
     <?php if ($isEdit): ?>
-      <input type="hidden" name="id" value="<?= (int) $a['id_animal'] ?>">
+      <input type="hidden" name="id" value="<?= (int) $editing['id_animal'] ?>">
     <?php endif; ?>
 
     <div class="form-row">
-      <label><?= t('field_name') ?>
-        <input type="text" name="nom" required value="<?= htmlspecialchars($a['nom'] ?? '') ?>">
+      <label<?= fieldClass($errors, 'nom') ?>><?= t('field_name') ?>
+        <input type="text" name="nom" value="<?= htmlspecialchars((string) ($a['nom'] ?? '')) ?>">
+        <?= fieldError($errors, 'nom') ?>
       </label>
 
-      <label><?= t('type_label') ?>
-        <select name="type" required>
+      <label<?= fieldClass($errors, 'type') ?>><?= t('type_label') ?>
+        <select name="type">
           <option value=""><?= t('choose_option') ?></option>
-          <?php foreach (AnimalModel::TYPES as $t): ?>
-            <option value="<?= $t ?>" <?= ($a['type'] ?? '') === $t ? 'selected' : '' ?>><?= $t ?></option>
+          <?php foreach (AnimalModel::TYPES as $type): ?>
+            <option value="<?= $type ?>"<?= ($a['type'] ?? '') === $type ? ' selected' : '' ?>><?= $type ?></option>
           <?php endforeach; ?>
         </select>
+        <?= fieldError($errors, 'type') ?>
       </label>
 
-      <label><?= t('field_breed') ?>
-        <input type="text" name="race" value="<?= htmlspecialchars($a['race'] ?? '') ?>">
+      <label<?= fieldClass($errors, 'race') ?>><?= t('field_breed') ?>
+        <input type="text" name="race" value="<?= htmlspecialchars((string) ($a['race'] ?? '')) ?>">
+        <?= fieldError($errors, 'race') ?>
       </label>
 
-      <label><?= t('field_age') ?>
-        <input type="number" name="age" min="0" max="60" value="<?= htmlspecialchars((string) ($a['age'] ?? '')) ?>">
+      <label<?= fieldClass($errors, 'age') ?>><?= t('field_age') ?>
+        <input type="text" name="age" value="<?= htmlspecialchars((string) ($a['age'] ?? '')) ?>">
+        <?= fieldError($errors, 'age') ?>
       </label>
     </div>
 
     <div class="form-row">
-      <label><?= t('field_owner_name') ?>
-        <input type="text" name="nom_proprietaire" required value="<?= htmlspecialchars($a['nom_proprietaire'] ?? '') ?>">
+      <label<?= fieldClass($errors, 'nom_proprietaire') ?>><?= t('field_owner_name') ?>
+        <input type="text" name="nom_proprietaire" value="<?= htmlspecialchars((string) ($a['nom_proprietaire'] ?? '')) ?>">
+        <?= fieldError($errors, 'nom_proprietaire') ?>
       </label>
 
-      <label><?= t('field_owner_email') ?>
-        <input type="email" name="email_proprietaire" value="<?= htmlspecialchars($a['email_proprietaire'] ?? '') ?>">
+      <label<?= fieldClass($errors, 'email_proprietaire') ?>><?= t('field_owner_email') ?>
+        <input type="text" name="email_proprietaire" value="<?= htmlspecialchars((string) ($a['email_proprietaire'] ?? '')) ?>">
+        <?= fieldError($errors, 'email_proprietaire') ?>
       </label>
 
-      <label><?= t('field_owner_phone') ?>
-        <input type="text" name="telephone_proprietaire" value="<?= htmlspecialchars($a['telephone_proprietaire'] ?? '') ?>">
+      <label<?= fieldClass($errors, 'telephone_proprietaire') ?>><?= t('field_owner_phone') ?>
+        <input type="text" name="telephone_proprietaire" value="<?= htmlspecialchars((string) ($a['telephone_proprietaire'] ?? '')) ?>">
+        <?= fieldError($errors, 'telephone_proprietaire') ?>
       </label>
     </div>
 
     <div class="form-row">
-      <label style="flex:1 1 100%"><?= t('notes_label') ?>
-        <textarea name="notes" rows="2"><?= htmlspecialchars($a['notes'] ?? '') ?></textarea>
+      <label class="field-full<?= isset($errors['notes']) ? ' has-error' : '' ?>"><?= t('notes_label') ?>
+        <textarea name="notes" rows="2"><?= htmlspecialchars((string) ($a['notes'] ?? '')) ?></textarea>
+        <?= fieldError($errors, 'notes') ?>
       </label>
     </div>
 
     <div class="form-row">
-      <label><?= t('field_photo') ?> <small><?= t('photo_hint') ?></small>
-        <input type="file" name="photo" accept="image/jpeg,image/png,image/webp,image/gif">
+      <label<?= fieldClass($errors, 'photo') ?>><?= t('field_photo') ?> <small><?= t('photo_hint') ?></small>
+        <input type="file" name="photo">
+        <?= fieldError($errors, 'photo') ?>
       </label>
-      <?php if (!empty($a['photo'])): ?>
+      <?php if (!empty($editing['photo'])): ?>
         <div class="current-photo">
-          <img src="../<?= htmlspecialchars($a['photo']) ?>" alt="<?= htmlspecialchars($a['nom'] ?? '') ?>">
+          <img src="../<?= htmlspecialchars($editing['photo']) ?>" alt="<?= htmlspecialchars($editing['nom']) ?>">
           <span><?= t('current_photo_hint') ?></span>
         </div>
       <?php endif; ?>
