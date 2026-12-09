@@ -26,6 +26,6 @@ include __DIR__ . '/../views/partials/header.php';
 
 <?php include __DIR__ . '/../views/partials/appointment-list.php'; ?>
 
-<a class="backlink" href="Smart_Vet.html">&larr; <?= t('back_to_smartvet_home') ?></a>
+<a class="backlink" href="smart-vet.php">&larr; <?= t('back_to_smartvet_home') ?></a>
 
 <?php include __DIR__ . '/../views/partials/footer.php'; ?>

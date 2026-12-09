@@ -34,8 +34,14 @@ class SettingsModel
 
     public function get(): array
     {
-        $stmt = $this->pdo->query('SELECT * FROM site_settings WHERE id_setting = 1');
-        $row = $stmt->fetch();
+        try {
+            $stmt = $this->pdo->query('SELECT * FROM site_settings WHERE id_setting = 1');
+            $row = $stmt->fetch();
+        } catch (PDOException $e) {
+            // The public service pages still render on databases that have not
+            // had the optional Smart Vet settings table installed yet.
+            return self::DEFAULTS;
+        }
         if ($row === false) {
             return self::DEFAULTS;
         }

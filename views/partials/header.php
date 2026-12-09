@@ -69,7 +69,7 @@ function langLink($code) {
     </div>
 
     <nav class="site-nav">
-      <a href="Smart_Vet.html"<?= navCurrent('home', $activePage) ?>>🏠 <?= t('nav_home') ?></a>
+      <a href="smart-vet.php"<?= navCurrent('home', $activePage) ?>>🏠 <?= t('nav_home') ?></a>
       <a href="pets.php"<?= navCurrent('pets', $activePage) ?>>🐾 <?= t('nav_pets') ?></a>
       <a href="appointments.php"<?= navCurrent('appointments', $activePage) ?>>📅 <?= t('nav_appointments') ?></a>
       <a href="support.php"<?= navCurrent('support', $activePage) ?>>✉️ <?= t('nav_support') ?></a>

@@ -24,6 +24,6 @@ include __DIR__ . '/../views/partials/header.php';
 
 <?php include __DIR__ . '/../views/partials/animal-list.php'; ?>
 
-<a class="backlink" href="owner.html">&larr; <?= t('back_to_owner_space') ?></a>
+<a class="backlink" href="owner.php">&larr; <?= t('back_to_owner_space') ?></a>
 
 <?php include __DIR__ . '/../views/partials/footer.php'; ?>

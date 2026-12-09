@@ -7,11 +7,11 @@ if (session_status() !== PHP_SESSION_ACTIVE) {
 
 $services = [
     ['name' => 'FixMyCity', 'description' => 'Report local problems and follow their progress.', 'category' => 'Community', 'url' => 'FixMyCity/index.php?action=report_form', 'mark' => 'FC'],
-    ['name' => 'Lost & Found', 'description' => 'Share lost or found items and contact their owners.', 'category' => 'Community', 'url' => 'lost-and-found/index.php?action=dashboard', 'mark' => 'LF'],
+    ['name' => 'Lost & Found', 'description' => 'Share lost or found items and contact their owners.', 'category' => 'Community', 'url' => 'frontoffice/lost-and-found.html', 'mark' => 'LF'],
     ['name' => 'Smart Queue', 'description' => 'Browse public services and reserve a queue ticket.', 'category' => 'City services', 'url' => 'frontoffice/smart-queue.html', 'mark' => 'SQ'],
     ['name' => 'Smart Sport', 'description' => 'Explore the Smart Sport service module.', 'category' => 'Lifestyle', 'url' => 'frontoffice/smart-sport.html', 'mark' => 'SS'],
-    ['name' => 'Smart Vet', 'description' => 'Explore the Smart Vet service module.', 'category' => 'Lifestyle', 'url' => 'frontoffice/Smart_Vet.html', 'mark' => 'SV'],
-    ['name' => 'Transport', 'description' => 'Open the transport service and vehicle module.', 'category' => 'City services', 'url' => 'frontoffice/transport.php', 'mark' => 'TR'],
+    ['name' => 'Smart Vet', 'description' => 'Explore the Smart Vet service module.', 'category' => 'Lifestyle', 'url' => 'frontoffice/smart-vet.php', 'mark' => 'SV'],
+    ['name' => 'Transport', 'description' => 'Open the transport service and vehicle module.', 'category' => 'City services', 'url' => 'transport/index.html', 'mark' => 'TR'],
     ['name' => 'MyBledi', 'description' => 'Manage your MyBledi account and community profile.', 'category' => 'Account', 'url' => 'mybledi/Views/login.php', 'mark' => 'MB'],
 ];
 ?>
@@ -26,14 +26,12 @@ $services = [
 <body>
   <header class="portal-topbar">
     <a class="portal-brand" href="services.php"><span class="portal-mark">C</span><span><strong>Chama</strong><small>Community services</small></span></a>
-    <nav aria-label="Main navigation"><a class="active" href="services.php">All services</a><a href="FixMyCity/index.php?action=logout">Sign out</a></nav>
     <nav class="service-tabs" aria-label="Services">
-      <a href="frontoffice/transport.php">Transport</a>
-      <a href="lost-and-found/index.php?action=dashboard">Lost &amp; Found</a>
+      <a href="transport/index.html">Transport</a>
+      <a href="frontoffice/lost-and-found.html">Lost &amp; Found</a>
       <a href="FixMyCity/index.php?action=report_form">FixMyCity</a>
       <a href="frontoffice/smart-queue.html">Smart Queue</a>
-      <a href="smart-queue/index.php">Smart Queue</a>
-      <a href="frontoffice/Smart_Vet.html">Smart Vet</a>
+      <a href="frontoffice/smart-vet.php">Smart Vet</a>
       <a href="frontoffice/smart-sport.html">Smart Sport</a>
     </nav>
     <div class="portal-account">
