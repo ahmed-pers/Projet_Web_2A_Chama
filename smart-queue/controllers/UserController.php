@@ -1,0 +1,161 @@
+<?php
+/**
+ * Contrôleur des comptes utilisateurs (inscription, connexion, profil).
+ */
+class UserController extends Controller
+{
+    private $userModel;
+    private $ticketModel;
+
+    public function __construct()
+    {
+        $this->userModel = new User();
+        $this->ticketModel = new Ticket();
+    }
+
+    public function register()
+    {
+        if ($this->isLoggedIn()) {
+            $this->redirect('user/profile');
+        }
+
+        $this->view('user/register', ['errors' => [], 'old' => []]);
+    }
+
+    public function store()
+    {
+        if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
+            $this->redirect('user/register');
+        }
+
+        if ($this->isLoggedIn()) {
+            $this->redirect('user/profile');
+        }
+
+        $old = [
+            'name'  => trim($_POST['name'] ?? ''),
+            'email' => strtolower(trim($_POST['email'] ?? '')),
+            'phone' => trim($_POST['phone'] ?? ''),
+        ];
+
+        $validator = new Validator($_POST);
+        $validator
+            ->required('name', t('field.name'))
+            ->min('name', 3, t('field.name'))
+            ->max('name', 100, t('field.name'))
+            ->required('email', t('field.email'))
+            ->email('email', t('field.email'))
+            ->max('email', 150, t('field.email'))
+            ->required('password', t('field.password'))
+            ->min('password', 6, t('field.password'))
+            ->max('password', 100, t('field.password'))
+            ->required('password_confirm', t('field.confirm'))
+            ->same('password_confirm', 'password', t('field.confirm'));
+
+        if ($old['phone'] !== '') {
+            $validator->phone('phone', t('field.phone'));
+        }
+
+        if (!$validator->passes()) {
+            $this->view('user/register', ['errors' => $validator->errors(), 'old' => $old]);
+            return;
+        }
+
+        $result = $this->userModel->create([
+            'name'     => $old['name'],
+            'email'    => $old['email'],
+            'password' => $_POST['password'] ?? '',
+            'phone'    => $old['phone'],
+        ]);
+
+        if (!$result['success']) {
+            $this->view('user/register', [
+                'errors' => ['global' => implode(' ', $result['errors'])],
+                'old'    => $old,
+            ]);
+            return;
+        }
+
+        $user = $this->userModel->findSafe($result['id']);
+        session_regenerate_id(true);
+        $_SESSION['user'] = $user;
+        $this->flash('success', t('flash.accountCreated'));
+        $this->redirect('user/profile');
+    }
+
+    public function login()
+    {
+        if ($this->isLoggedIn()) {
+            $this->redirect($this->isAdmin() ? 'admin/dashboard' : 'user/profile');
+        }
+
+        $this->view('user/login', ['error' => '', 'email' => '']);
+    }
+
+    public function auth()
+    {
+        if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
+            $this->redirect('user/login');
+        }
+
+        if ($this->isLoggedIn()) {
+            $this->redirect($this->isAdmin() ? 'admin/dashboard' : 'user/profile');
+        }
+
+        $email = strtolower(trim($_POST['email'] ?? ''));
+        $password = $_POST['password'] ?? '';
+        $key = 'login_' . sha1($email . '|' . ($_SERVER['REMOTE_ADDR'] ?? 'local'));
+
+        if ($this->loginLocked($key)) {
+            $this->view('user/login', [
+                'error' => t('flash.tooMany'),
+                'email' => $email,
+            ]);
+            return;
+        }
+
+        $user = $this->userModel->attemptLogin($email, $password);
+
+        if (!$user) {
+            $this->failedLogin($key);
+            $this->view('user/login', [
+                'error' => t('flash.badCredentials'),
+                'email' => $email,
+            ]);
+            return;
+        }
+
+        $this->clearLoginAttempts($key);
+        session_regenerate_id(true);
+        $_SESSION['user'] = $user;
+
+        if ($user['role'] === 'admin') {
+            $this->flash('success', t('flash.welcomeAdmin'));
+            $this->redirect('admin/dashboard');
+        }
+
+        $this->flash('success', t('flash.loginOk'));
+        $this->redirect('user/profile');
+    }
+
+    public function profile()
+    {
+        $this->requireLogin();
+
+        $user = $this->currentUser();
+        $tickets = $this->ticketModel->findByUser((int) $user['id']);
+
+        $this->view('user/profile', [
+            'user'    => $user,
+            'tickets' => $tickets,
+        ]);
+    }
+
+    public function logout()
+    {
+        unset($_SESSION['user']);
+        session_regenerate_id(true);
+        $this->flash('success', t('flash.loggedOut'));
+        $this->redirect('home');
+    }
+}
