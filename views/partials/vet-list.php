@@ -17,7 +17,7 @@
           <?php if (!empty($v['photo'])): ?>
             <img class="data-card-photo" src="../<?= htmlspecialchars($v['photo']) ?>" alt="<?= htmlspecialchars($v['nom']) ?>">
           <?php else: ?>
-            <span class="data-card-photo data-card-photo-placeholder"><img src="../assets/img/smart-vet.png" alt=""></span>
+            <span class="data-card-photo data-card-photo-placeholder"><img src="../<?= htmlspecialchars($settings['site_logo'] ?? 'assets/img/smart-vet.png') ?>" alt=""></span>
           <?php endif; ?>
           <div style="flex:1">
             <div class="data-card-title"><?= htmlspecialchars($v['nom']) ?></div>

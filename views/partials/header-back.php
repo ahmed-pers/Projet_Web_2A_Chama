@@ -44,7 +44,7 @@ function langLinkBack($code) {
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=<?= urlencode($settings['font_heading']) ?>:wght@600;700&family=<?= urlencode($settings['font_body']) ?>:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="icon" type="image/png" href="../assets/img/smart-vet.png">
+<link rel="icon" href="../<?= htmlspecialchars($settings['site_logo'] ?? 'assets/img/smart-vet.png') ?>">
 <link rel="stylesheet" href="../assets/css/theme.css">
 <style>
 :root {
@@ -64,7 +64,7 @@ function langLinkBack($code) {
 <div class="admin-shell">
   <aside class="admin-sidebar">
     <div class="admin-brand">
-      <img class="brand-logo" src="../assets/img/smart-vet.png" alt="Smart Vet">
+      <img class="brand-logo" src="../<?= htmlspecialchars($settings['site_logo'] ?? 'assets/img/smart-vet.png') ?>" alt="Smart Vet">
       <div><strong>MyBledi</strong><small><?= t('smart_vet') ?> admin</small></div>
     </div>
 

@@ -24,13 +24,32 @@ include __DIR__ . '/../views/partials/header-back.php';
 <?php if ($controller->message): ?><div class="alert alert-ok"><?= htmlspecialchars($controller->message) ?></div><?php endif; ?>
 <?php if ($controller->error): ?><div class="alert alert-error"><?= htmlspecialchars($controller->error) ?></div><?php endif; ?>
 
-<form method="post" class="settings-form">
+<form method="post" enctype="multipart/form-data" class="settings-form">
   <h3><?= t('branding_heading') ?></h3>
   <div class="form-row">
     <label style="flex:1 1 100%"><?= t('tagline_label') ?> <small>(<?= t('tagline_hint') ?>)</small>
       <input type="text" name="site_tagline" value="<?= htmlspecialchars($settings['site_tagline']) ?>">
     </label>
   </div>
+
+  <h3><?= t('photos_heading') ?></h3>
+  <div class="form-row">
+    <label><?= t('logo_label') ?> <small>(<?= t('logo_hint') ?>)</small>
+      <input type="file" name="site_logo" accept="image/jpeg,image/png,image/webp,image/gif">
+      <span class="current-photo">
+        <img src="../<?= htmlspecialchars($settings['site_logo']) ?>" alt="">
+        <?= t('current_photo') ?>
+      </span>
+    </label>
+    <label><?= t('hero_label') ?> <small>(<?= t('hero_hint') ?>)</small>
+      <input type="file" name="hero_photo" accept="image/jpeg,image/png,image/webp,image/gif">
+      <span class="current-photo">
+        <img src="../<?= htmlspecialchars($settings['hero_photo']) ?>" alt="">
+        <?= t('current_photo') ?>
+      </span>
+    </label>
+  </div>
+  <p class="field-hint"><?= t('photo_format_hint') ?></p>
 
   <h3><?= t('support_contact_heading') ?></h3>
   <div class="form-row">
