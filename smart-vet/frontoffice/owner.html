@@ -12,7 +12,6 @@ include __DIR__ . '/../views/partials/header.php';
   </div>
   <p><a class="backlink" href="smart-vet.php">&larr; <?= t('back_change_role') ?></a></p>
 
-  <!-- my pets: this part now really works, it's a PHP page with a database -->
   <section id="my-pets">
     <h3>1. <?= t('sec_my_pets') ?></h3>
     <p><?= t('my_pets_desc') ?></p>
@@ -21,10 +20,8 @@ include __DIR__ . '/../views/partials/header.php';
 
   <hr>
 
-  <!-- adopt a pet: search and filter the animals -->
   <section id="adopt">
     <h3>2. <?= t('sec_adopt') ?></h3>
-    <!-- filters: i choose something and click on Filter -->
     <form method="get" action="">
       <?= t('search_label') ?>: <input type="search" name="q">
       <?= t('type_label') ?>:
@@ -52,16 +49,13 @@ include __DIR__ . '/../views/partials/header.php';
       <button type="submit"><?= t('filter_btn') ?></button>
     </form>
 
-    <!-- the data is empty, the backend will put it here -->
     <p class="data-empty"><?= t('nothing_yet') ?></p>
   </section>
 
   <hr>
 
-  <!-- find a veterinarian: filter by city and specialty -->
   <section id="vets">
     <h3>3. <?= t('sec_find_vet') ?></h3>
-    <!-- filters: i choose something and click on Filter -->
     <form method="get" action="">
       <?= t('search_label') ?>: <input type="search" name="q">
       <?= t('city_label') ?>:
@@ -90,16 +84,13 @@ include __DIR__ . '/../views/partials/header.php';
       <button type="submit"><?= t('filter_btn') ?></button>
     </form>
 
-    <!-- the data is empty, the backend will put it here -->
     <p class="data-empty"><?= t('nothing_yet') ?></p>
   </section>
 
   <hr>
 
-  <!-- stores: find a store -->
   <section id="stores">
     <h3>4. <?= t('sec_stores') ?></h3>
-    <!-- filters: i choose something and click on Filter -->
     <form method="get" action="">
       <?= t('search_label') ?>: <input type="search" name="q">
       <?= t('city_label') ?>:
@@ -118,13 +109,11 @@ include __DIR__ . '/../views/partials/header.php';
       <button type="submit"><?= t('filter_btn') ?></button>
     </form>
 
-    <!-- the data is empty, the backend will put it here -->
     <p class="data-empty"><?= t('nothing_yet') ?></p>
   </section>
 
   <hr>
 
-  <!-- my appointments: this part now really works, it's a PHP page with a database -->
   <section id="owner-appointments">
     <h3>5. <?= t('sec_owner_appts') ?></h3>
     <p><?= t('owner_appts_desc') ?></p>

@@ -1,8 +1,5 @@
 <?php
 
-/**
- * Model for the "admin_user" table - the accounts allowed into the back office.
- */
 class AdminModel
 {
     private PDO $pdo;

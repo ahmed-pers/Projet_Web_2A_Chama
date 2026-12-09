@@ -1,10 +1,5 @@
 <?php
 
-/**
- * Model for the "rendez_vous" table.
- * This is the entity that is LINKED to the two others with a JOIN:
- * one appointment points to one animal (id_animal) and one veterinarian (id_veterinaire).
- */
 class RendezVousModel
 {
     private PDO $pdo;
@@ -16,10 +11,6 @@ class RendezVousModel
         $this->pdo = $pdo;
     }
 
-    /**
-     * The JOIN asked by the teacher: this single query reads from 3 tables
-     * (rendez_vous + animal + veterinaire) to show one readable line per appointment.
-     */
     public function allWithDetails(): array
     {
         $sql = 'SELECT r.*,
@@ -42,15 +33,8 @@ class RendezVousModel
         return $row === false ? null : $row;
     }
 
-    /**
-     * Business rule (advanced): a veterinarian cannot have two appointments
-     * at the exact same date and time. Returns true if that slot is already taken.
-     * $excludeId is used when editing, so the appointment does not conflict with itself.
-     */
     public function hasConflict(int $id_veterinaire, string $date_rdv, string $heure, ?int $excludeId = null): bool
     {
-        // NOTE: Oracle uses single quotes for text ('cancelled'), double quotes
-        // are reserved for column/table names there, so this must stay single-quoted.
         $sql = "SELECT COUNT(*) FROM rendez_vous
                 WHERE id_veterinaire = :vet AND date_rdv = :date AND heure = :heure
                   AND statut != 'cancelled'";
@@ -64,10 +48,6 @@ class RendezVousModel
         return (int) $stmt->fetchColumn() > 0;
     }
 
-    /**
-     * Business rule (advanced, value added for a vet clinic): the same animal
-     * should not be booked twice on the same day, it's almost always a mistake.
-     */
     public function animalAlreadyBookedThatDay(int $id_animal, string $date_rdv, ?int $excludeId = null): bool
     {
         $sql = "SELECT COUNT(*) FROM rendez_vous
@@ -84,8 +64,6 @@ class RendezVousModel
 
     public function create(array $d): int
     {
-        // Oracle note: there is no lastInsertId() like in MySQL, so we ask Oracle
-        // to hand the new id straight back with "RETURNING ... INTO :new_id".
         $sql = 'INSERT INTO rendez_vous (date_rdv, heure, motif, statut, id_animal, id_veterinaire)
                 VALUES (:date_rdv, :heure, :motif, :statut, :id_animal, :id_veterinaire)
                 RETURNING id_rdv INTO :new_id';

@@ -1,5 +1,4 @@
 <?php
-/** Variables expected: $veterinaires, $message, $error, $editing, $villes */
 ?>
 
 <?php if ($message): ?><div class="alert alert-ok"><?= htmlspecialchars($message) ?></div><?php endif; ?>
@@ -19,7 +18,7 @@
           <?php else: ?>
             <span class="data-card-photo data-card-photo-placeholder"><img src="../<?= htmlspecialchars($settings['site_logo'] ?? 'assets/img/smart-vet.png') ?>" alt=""></span>
           <?php endif; ?>
-          <div style="flex:1">
+          <div class="data-card-main">
             <div class="data-card-title"><?= htmlspecialchars($v['nom']) ?></div>
             <div class="data-card-sub"><?= htmlspecialchars($v['specialite']) ?> &middot; <?= htmlspecialchars($v['nom_ville']) ?></div>
           </div>

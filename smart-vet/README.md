@@ -5,13 +5,10 @@ appointments, veterinarians get managed from a real, login-protected admin back 
 and the whole site (colors, fonts, support contact) can be restyled from that back office
 without touching any code.
 
-Files go directly into `frontoffice/` and `backoffice/`, next to the rest of the team's
-pages, because that's the project's shared convention (same filename in both folders,
-as seen in the team's `services.php` which links to `frontoffice/Smart_Vet.html`).
-Nothing in this module renames or touches the team's own files (`index.php`,
-`services.php`, the other modules' folders) - it only adds to `frontoffice/`,
-`backoffice/` and a few project-root folders of its own (`config/`, `models/`,
-`controllers/`, `views/`, `helpers/`, `assets/`, `uploads/`).
+Everything for Smart Vet lives in this `smart-vet/` folder of the group repository, so it
+does not mix with the other modules. The shared portal (`services.php`) and the other
+modules' navigation link to `frontoffice/smart-vet.php`, which opens
+`smart-vet/frontoffice/smart-vet.php`.
 
 ## Folder structure
 
@@ -68,27 +65,27 @@ php -m | findstr oci
 **Recommended: XAMPP (this is what makes colors/fonts/support info editable on the home,
 owner and veterinarian pages, through `frontoffice/.htaccess`):**
 
-1. Copy the whole `MyBledi` folder into `C:\xampp\htdocs\`.
+1. Copy the whole repository folder into `C:\xampp\htdocs\` (for example `C:\xampp\htdocs\Projet_Web_2A_Chama`).
 2. Start **Apache** from the XAMPP Control Panel.
-3. Open `http://localhost/MyBledi/frontoffice/Smart_Vet.html`.
+3. Open `http://localhost/Projet_Web_2A_Chama/smart-vet/frontoffice/smart-vet.php`.
 
 **Alternative: PHP's built-in server (`php -S`)**
 
 PHP's built-in server ignores `.htaccess` files completely, so without extra help it would send
 `Smart_Vet.html` / `owner.html` / `vet.html` to the browser as raw, un-run PHP source instead of
-a web page. `router.php` (at the project root) fixes exactly that - always launch the server
+a web page. `smart-vet/router.php` fixes exactly that - launch the server from the repository root
 with it:
 ```bash
-cd MyBledi
-php -S localhost:8000 router.php
+cd Projet_Web_2A_Chama
+php -S localhost:8000 smart-vet/router.php
 ```
-then open `http://localhost:8000/frontoffice/Smart_Vet.html`. (Launching `php -S` *without*
+then open `http://localhost:8000/smart-vet/frontoffice/smart-vet.php`. (Launching `php -S` *without*
 `router.php` only works correctly for the `.php` pages, not the 3 `.html` ones - always include it.)
 
 ## Signing in to the back office
 
 The back office is no longer open to anyone who finds the URL. A small ⚙️ icon in the
-footer of the home page (`frontoffice/Smart_Vet.html`) links to `backoffice/login.php`.
+footer of the home page (`smart-vet/frontoffice/Smart_Vet.html`) links to `backoffice/login.php`.
 
 **Default admin account** (created by `smart_vet_oracle.sql`):
 - **Username:** `admin`

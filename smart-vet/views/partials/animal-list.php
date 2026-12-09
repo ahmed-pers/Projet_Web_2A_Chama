@@ -1,7 +1,4 @@
 <?php
-/**
- * Variables expected: $animals, $message, $error, $editing, $office
- */
 $typeIcon = [
     'Dog' => '🐶', 'Cat' => '🐱', 'Bird' => '🐦', 'Rabbit' => '🐰', 'Reptile' => '🦎', 'Other' => '🐾',
 ];
@@ -24,7 +21,7 @@ $typeIcon = [
           <?php else: ?>
             <span class="data-card-photo data-card-photo-placeholder"><img src="../<?= htmlspecialchars($settings['site_logo'] ?? 'assets/img/smart-vet.png') ?>" alt="<?= htmlspecialchars($a['type']) ?>"></span>
           <?php endif; ?>
-          <div style="flex:1">
+          <div class="data-card-main">
             <div class="data-card-title">
               <?= htmlspecialchars($a['nom']) ?>
             </div>

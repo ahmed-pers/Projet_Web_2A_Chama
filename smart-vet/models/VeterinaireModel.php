@@ -2,10 +2,6 @@
 
 require_once __DIR__ . '/../helpers/Uploader.php';
 
-/**
- * Model for the "veterinaire" table.
- * Kept simple: we mainly need it to fill the <select> in the appointment form.
- */
 class VeterinaireModel
 {
     private PDO $pdo;
@@ -41,8 +37,6 @@ class VeterinaireModel
 
     public function create(array $d): int
     {
-        // Oracle note: there is no lastInsertId() like in MySQL, so we ask Oracle
-        // to hand the new id straight back with "RETURNING ... INTO :new_id".
         $stmt = $this->pdo->prepare(
             'INSERT INTO veterinaire (nom, specialite, telephone, email, photo, id_ville)
              VALUES (:nom, :specialite, :telephone, :email, :photo, :id_ville)
@@ -80,7 +74,6 @@ class VeterinaireModel
         }
     }
 
-    /** all the cities, used for the <select> when adding a veterinarian */
     public function villes(): array
     {
         return $this->pdo->query('SELECT * FROM ville ORDER BY nom_ville')->fetchAll();

@@ -1,21 +1,4 @@
 <?php
-/**
- * Shared top of every FRONT OFFICE page (the 3 role pages + pets.php,
- * appointments.php, support.php all include this - or, for the 3 .html
- * pages, are processed as PHP via frontoffice/.htaccess / router.php so
- * they can include it too).
- *
- * Variables expected before this file is included:
- *   $pageTitle     (string) e.g. "My pets"
- *   $activePage    (string) which nav link to highlight
- *   $hidePageHead  (bool, optional) true to skip the automatic <h1> (the
- *                  home page builds its own hero instead)
- *
- * Pulls the site settings (colors, fonts, support email/phone) from the
- * database so the whole front office reacts instantly to whatever the
- * admin saves from backoffice/settings.php, and sets up the chosen
- * language (English / French / Arabic) for this request.
- */
 require_once __DIR__ . '/../../config/Database.php';
 require_once __DIR__ . '/../../models/SettingsModel.php';
 require_once __DIR__ . '/../../helpers/Translator.php';
@@ -27,10 +10,14 @@ $settings = (new SettingsModel($pdo))->get();
 
 $activePage = $activePage ?? '';
 $hidePageHead = $hidePageHead ?? false;
-function navCurrent($name, $activePage) { return $name === $activePage ? ' class="active"' : ''; }
 
-/** builds "?lang=xx" while keeping any other query string params (edit=, delete=...) on the current page */
-function langLink($code) {
+function navCurrent(string $name, string $activePage): string
+{
+    return $name === $activePage ? ' class="active"' : '';
+}
+
+function langLink(string $code): string
+{
     $q = $_GET;
     $q['lang'] = $code;
     return '?' . http_build_query($q);

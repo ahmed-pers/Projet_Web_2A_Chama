@@ -1,8 +1,4 @@
 <?php
-/**
- * Variables expected: $appointments (joined with animal + vet), $message, $error,
- * $editing, $animalList, $vetList, $office
- */
 ?>
 
 <?php if ($message): ?><div class="alert alert-ok"><?= htmlspecialchars($message) ?></div><?php endif; ?>

@@ -2,15 +2,10 @@
 
 require_once __DIR__ . '/../helpers/Uploader.php';
 
-/**
- * Model = the only class allowed to talk to the "animal" table.
- * It never prints HTML, it only gives/receives arrays.
- */
 class AnimalModel
 {
     private PDO $pdo;
 
-    /** the list of values allowed in the "type" column (same as the HTML <select>) */
     public const TYPES = ['Dog', 'Cat', 'Bird', 'Rabbit', 'Reptile', 'Other'];
 
     public function __construct(PDO $pdo)
@@ -18,14 +13,12 @@ class AnimalModel
         $this->pdo = $pdo;
     }
 
-    /** all the animals, newest first */
     public function all(): array
     {
         $stmt = $this->pdo->query('SELECT * FROM animal ORDER BY id_animal DESC');
         return $stmt->fetchAll();
     }
 
-    /** one animal, or null if the id does not exist */
     public function find(int $id): ?array
     {
         $stmt = $this->pdo->prepare('SELECT * FROM animal WHERE id_animal = :id');
@@ -34,11 +27,8 @@ class AnimalModel
         return $row === false ? null : $row;
     }
 
-    /** INSERT a new animal, returns the new id */
     public function create(array $d): int
     {
-        // Oracle note: there is no lastInsertId() like in MySQL, so we ask Oracle
-        // to hand the new id straight back with "RETURNING ... INTO :new_id".
         $sql = 'INSERT INTO animal
                     (nom, type, race, age, notes, photo, nom_proprietaire, email_proprietaire, telephone_proprietaire)
                 VALUES
@@ -59,7 +49,6 @@ class AnimalModel
         return (int) $newId;
     }
 
-    /** UPDATE an existing animal */
     public function update(int $id, array $d): void
     {
         $sql = 'UPDATE animal SET
@@ -83,7 +72,6 @@ class AnimalModel
         ]);
     }
 
-    /** DELETE an animal (its appointments are deleted too, see smart_vet.sql "ON DELETE CASCADE") */
     public function delete(int $id): void
     {
         $existing = $this->find($id);

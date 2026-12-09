@@ -1,5 +1,4 @@
 <?php
-// ----- CONTROLLER PART -----
 require_once __DIR__ . '/../config/Database.php';
 require_once __DIR__ . '/../controllers/AuthController.php';
 AuthController::requireLogin();
@@ -22,7 +21,6 @@ $openMessages = (new SupportModel($pdo))->countOpen();
 $pageTitle = traw('dash_title');
 $activePage = 'dashboard';
 
-// ----- VIEW PART -----
 include __DIR__ . '/../views/partials/header-back.php';
 ?>
 <p class="admin-lede"><?= t('dash_intro') ?></p>

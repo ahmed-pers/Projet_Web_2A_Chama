@@ -1,16 +1,9 @@
 <?php
 
-/**
- * Model for the "site_settings" table.
- * There is always exactly ONE row (id_setting = 1): the admin edits it
- * from backoffice/settings.php, and every page reads it to pick its
- * colors, its fonts, and the real support email/phone to display.
- */
 class SettingsModel
 {
     private PDO $pdo;
 
-    /** used if the database row is somehow missing, so the site never crashes */
     private const DEFAULTS = [
         'site_tagline' => 'Pet care in one place: your animals, veterinarians, adoption and stores.',
         'support_email' => 'support@smartvet.tn',
@@ -24,7 +17,6 @@ class SettingsModel
         'hero_photo' => 'assets/img/smart-vet.png',
     ];
 
-    /** fonts the admin is allowed to pick from (kept to a short, reliable Google Fonts list) */
     public const FONT_CHOICES = ['Inter', 'Poppins', 'Nunito', 'Work Sans', 'Rubik', 'Source Sans 3'];
 
     public function __construct(PDO $pdo)
@@ -38,14 +30,11 @@ class SettingsModel
             $stmt = $this->pdo->query('SELECT * FROM site_settings WHERE id_setting = 1');
             $row = $stmt->fetch();
         } catch (PDOException $e) {
-            // The public service pages still render on databases that have not
-            // had the optional Smart Vet settings table installed yet.
             return self::DEFAULTS;
         }
         if ($row === false) {
             return self::DEFAULTS;
         }
-        // fill in any column that might be empty with the default, so the page never prints "null"
         foreach (self::DEFAULTS as $key => $default) {
             if (empty($row[$key])) {
                 $row[$key] = $default;

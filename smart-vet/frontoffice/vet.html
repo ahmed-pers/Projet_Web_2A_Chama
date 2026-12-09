@@ -12,10 +12,8 @@ include __DIR__ . '/../views/partials/header.php';
   </div>
   <p><a class="backlink" href="smart-vet.php">&larr; <?= t('back_change_role') ?></a></p>
 
-  <!-- patients: own animals and the animals of my clients -->
   <section id="patients">
     <h3>1. <?= t('sec_patients') ?></h3>
-    <!-- filters: i choose something and click on Filter -->
     <form method="get" action="">
       <?= t('patients_search') ?>: <input type="search" name="q">
       <?= t('type_label') ?>:
@@ -31,13 +29,11 @@ include __DIR__ . '/../views/partials/header.php';
       <button type="submit"><?= t('filter_btn') ?></button>
     </form>
 
-    <!-- the data is empty, the backend will put it here -->
     <p class="data-empty"><?= t('nothing_yet') ?></p>
   </section>
 
   <hr>
 
-  <!-- my appointments: this part now really works, it's a PHP page with a database -->
   <section id="vet-appointments">
     <h3>2. <?= t('sec_vet_appts') ?></h3>
     <p><?= t('vet_appts_desc') ?></p>

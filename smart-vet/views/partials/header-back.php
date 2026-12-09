@@ -1,17 +1,4 @@
 <?php
-/**
- * Shared top of every BACK OFFICE page (dashboard, pets, appointments, vets,
- * messages, settings). Deliberately looks nothing like the front office:
- * a dark sidebar instead of a top navbar, so the admin always knows which
- * side of the site they are on.
- *
- * Variables expected before this file is included:
- *   $pageTitle   (string) e.g. "Pets"
- *   $activePage  (string) 'dashboard'|'pets'|'appointments'|'vets'|'messages'|'settings'
- *
- * This file ALSO enforces the login: every back office page becomes
- * protected just by including this file.
- */
 require_once __DIR__ . '/../../config/Database.php';
 require_once __DIR__ . '/../../controllers/AuthController.php';
 require_once __DIR__ . '/../../models/SettingsModel.php';
@@ -26,11 +13,14 @@ $settings = (new SettingsModel($pdo))->get();
 $openMessages = (new SupportModel($pdo))->countOpen();
 
 $activePage = $activePage ?? '';
-function navBack($name, $activePage)
+
+function navBack(string $name, string $activePage): string
 {
     return $name === $activePage ? ' class="active"' : '';
 }
-function langLinkBack($code) {
+
+function langLinkBack(string $code): string
+{
     $q = $_GET;
     $q['lang'] = $code;
     return '?' . http_build_query($q);

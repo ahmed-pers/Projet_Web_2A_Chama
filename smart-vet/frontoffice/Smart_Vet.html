@@ -1,18 +1,10 @@
 <?php
-/**
- * This file is still named "Smart_Vet.html" on purpose (teammates already
- * link to "frontoffice/Smart_Vet.html" from the shared services.php portal),
- * but it is processed as PHP so it can read the site-wide settings saved
- * from backoffice/settings.php (colors, fonts, support contact info).
- * This needs Apache's AddHandler for .html files, see .htaccess next to this file.
- */
 $pageTitle = null;
 $activePage = 'home';
 $hidePageHead = true;
 include __DIR__ . '/../views/partials/header.php';
 ?>
 
-  <!-- home: the user chooses who he is -->
   <section id="home">
     <div class="hero">
       <div>
@@ -30,7 +22,6 @@ include __DIR__ . '/../views/partials/header.php';
       </div>
     </div>
 
-    <!-- the two spaces, as two big cards instead of a text link -->
     <div class="role-grid">
       <a class="role-card" href="owner.php">
         <div class="role-icon">🐶</div>
@@ -49,7 +40,6 @@ include __DIR__ . '/../views/partials/header.php';
 
   <hr>
 
-  <!-- support: a short teaser, the real form with real sending lives on support.php -->
   <section id="support">
     <h2><?= t('support_title') ?></h2>
     <p><?= t('support_lead') ?></p>

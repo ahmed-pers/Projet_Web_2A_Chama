@@ -1,9 +1,5 @@
 <?php
 
-/**
- * Model for the "ticket_support" table: the real support messages sent
- * from frontoffice/support.php and answered from backoffice/messages.php.
- */
 class SupportModel
 {
     private PDO $pdo;
@@ -13,7 +9,6 @@ class SupportModel
         $this->pdo = $pdo;
     }
 
-    /** newest messages first */
     public function all(): array
     {
         $stmt = $this->pdo->query('SELECT * FROM ticket_support ORDER BY id_ticket DESC');
@@ -45,7 +40,6 @@ class SupportModel
         return (int) $newId;
     }
 
-    /** saves the admin's reply and marks the ticket closed */
     public function reply(int $id, string $reponse): void
     {
         $stmt = $this->pdo->prepare(
