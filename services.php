@@ -4,7 +4,7 @@ declare(strict_types=1);
 $services = [
     ['name' => 'FixMyCity', 'description' => 'Report local problems and follow their progress.', 'category' => 'Community', 'url' => 'FixMyCity/index.php?action=report_form', 'mark' => 'FC'],
     ['name' => 'Lost & Found', 'description' => 'Share lost or found items and contact their owners.', 'category' => 'Community', 'url' => 'lost-and-found/index.php?action=dashboard', 'mark' => 'LF'],
-    ['name' => 'Smart Queue', 'description' => 'Browse public services and reserve a queue ticket.', 'category' => 'City services', 'url' => 'smart-queue/index.php', 'mark' => 'SQ'],
+    ['name' => 'Smart Queue', 'description' => 'Browse public services and reserve a queue ticket.', 'category' => 'City services', 'url' => 'frontoffice/smart-queue.html', 'mark' => 'SQ'],
     ['name' => 'Smart Sport', 'description' => 'Explore the Smart Sport service module.', 'category' => 'Lifestyle', 'url' => 'frontoffice/smart-sport.html', 'mark' => 'SS'],
     ['name' => 'Smart Vet', 'description' => 'Explore the Smart Vet service module.', 'category' => 'Lifestyle', 'url' => 'frontoffice/Smart_Vet.html', 'mark' => 'SV'],
     ['name' => 'Transport', 'description' => 'Open the transport service and vehicle module.', 'category' => 'City services', 'url' => 'frontoffice/transport.php', 'mark' => 'TR'],
@@ -22,7 +22,26 @@ $services = [
 <body>
   <header class="portal-topbar">
     <a class="portal-brand" href="services.php"><span class="portal-mark">C</span><span><strong>Chama</strong><small>Community services</small></span></a>
+<<<<<<< Updated upstream
     <nav aria-label="Main navigation"><a class="active" href="services.php">All services</a><a href="FixMyCity/index.php?action=logout">Sign out</a></nav>
+=======
+    <nav class="service-tabs" aria-label="Services">
+      <a href="frontoffice/transport.php">Transport</a>
+      <a href="lost-and-found/index.php?action=dashboard">Lost &amp; Found</a>
+      <a href="FixMyCity/index.php?action=report_form">FixMyCity</a>
+      <a href="frontoffice/smart-queue.html">Smart Queue</a>
+      <a href="frontoffice/Smart_Vet.html">Smart Vet</a>
+      <a href="frontoffice/smart-sport.html">Smart Sport</a>
+    </nav>
+    <div class="portal-account">
+      <?php if (!empty($_SESSION['user_id'])): ?>
+        <span><?= htmlspecialchars((string) ($_SESSION['username'] ?? 'Account'), ENT_QUOTES, 'UTF-8') ?> · <?= htmlspecialchars((string) ($_SESSION['role'] ?? 'user'), ENT_QUOTES, 'UTF-8') ?></span>
+        <a href="FixMyCity/index.php?action=logout">Sign out</a>
+      <?php else: ?>
+        <a href="FixMyCity/index.php?action=auth">Sign in</a>
+      <?php endif; ?>
+    </div>
+>>>>>>> Stashed changes
   </header>
   <main class="portal-main">
     <section class="portal-hero"><div><span class="eyebrow">YOUR SERVICE PORTAL</span><h1>What would you like to do?</h1><p>Choose a service. You can come back here at any time to switch to another one.</p></div><span class="hero-orbit" aria-hidden="true">✦</span></section>
