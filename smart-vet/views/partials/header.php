@@ -49,39 +49,18 @@ function langLink(string $code): string
 <body>
 
 <div class="site-shell">
-  <aside class="site-sidebar">
-    <div class="site-brand">
-      <img class="brand-logo" src="../<?= htmlspecialchars($settings['site_logo'] ?? 'assets/img/smart-vet.png') ?>" alt="Smart Vet">
-      <div><strong>MyBledi</strong><small><?= t('smart_vet') ?></small></div>
-    </div>
-
-    <nav class="site-nav">
-      <a href="smart-vet.php"<?= navCurrent('home', $activePage) ?>>🏠 <?= t('nav_home') ?></a>
-      <a href="pets.php"<?= navCurrent('pets', $activePage) ?>>🐾 <?= t('nav_pets') ?></a>
-      <a href="appointments.php"<?= navCurrent('appointments', $activePage) ?>>📅 <?= t('nav_appointments') ?></a>
-      <a href="support.php"<?= navCurrent('support', $activePage) ?>>✉️ <?= t('nav_support') ?></a>
-    </nav>
-
-    <div class="site-sidebar-foot">
-      <a class="backlink" href="../backoffice/dashboard.php">🛠 <?= t('nav_admin') ?></a>
-    </div>
-  </aside>
-
   <main class="site-main">
     <div class="site-topbar">
-      <nav class="site-topbar-services" aria-label="<?= t('other_services') ?>">
-        <span class="site-topbar-label"><?= t('other_services') ?></span>
-        <div class="site-topbar-scroll">
-          <a href="../../frontoffice/indexFIXMYCITY.html">🏙️ <?= t('svc_fixmycity') ?></a>
-          <a href="../../frontoffice/lost-and-found.html">🔎 <?= t('svc_lostfound') ?></a>
-          <a href="../../frontoffice/smart-queue.html">🎫 <?= t('svc_queue') ?></a>
-          <a href="../../frontoffice/smart-sport.html">🏅 <?= t('svc_sport') ?></a>
-          <a href="../../frontoffice/transport.html">🚌 <?= t('svc_transport') ?></a>
+      <div class="site-brand-inline">
+        <img class="brand-logo" src="../<?= htmlspecialchars($settings['site_logo'] ?? 'assets/img/smart-vet.png') ?>" alt="Smart Vet">
+        <div class="site-brand-text">
+          <strong>MyBledi</strong>
+          <small><?= t('smart_vet') ?></small>
         </div>
-      </nav>
+      </div>
 
       <div class="topbar-utility">
-        <button type="button" class="icon-btn" onclick="mbToggleTheme()" title="<?= t('toggle_theme') ?>" aria-label="<?= t('toggle_theme') ?>">🌓</button>
+        <button type="button" class="icon-btn" onclick="mbToggleTheme()" title="<?= t('toggle_theme') ?>" aria-label="<?= t('toggle_theme') ?>">◐</button>
         <div class="lang-dropdown">
           <button type="button" id="langBtn" class="icon-btn" onclick="mbToggleLangMenu(event)" title="<?= t('language_label') ?>" aria-label="<?= t('language_label') ?>">🌐</button>
           <div id="langMenu" class="lang-dropdown-list">
@@ -92,6 +71,24 @@ function langLink(string $code): string
         </div>
       </div>
     </div>
+
+    <nav class="site-topbar-services" aria-label="<?= t('other_services') ?>">
+      <span class="site-topbar-label"><?= t('other_services') ?></span>
+      <div class="site-topbar-scroll">
+        <a href="../../frontoffice/indexFIXMYCITY.html">🏙️ <?= t('svc_fixmycity') ?></a>
+        <a href="../../frontoffice/lost-and-found.html">🔎 <?= t('svc_lostfound') ?></a>
+        <a href="../../frontoffice/smart-queue.html">🎫 <?= t('svc_queue') ?></a>
+        <a href="../../frontoffice/smart-sport.html">🏅 <?= t('svc_sport') ?></a>
+        <a href="../../frontoffice/transport.html">🚌 <?= t('svc_transport') ?></a>
+      </div>
+    </nav>
+
+    <nav class="site-service-nav" aria-label="<?= t('smart_vet') ?>">
+      <a href="smart-vet.php"<?= navCurrent('home', $activePage) ?>>🏠 <?= t('nav_home') ?></a>
+      <a href="pets.php"<?= navCurrent('pets', $activePage) ?>>🐾 <?= t('nav_pets') ?></a>
+      <a href="appointments.php"<?= navCurrent('appointments', $activePage) ?>>📅 <?= t('nav_appointments') ?></a>
+      <a href="support.php"<?= navCurrent('support', $activePage) ?>>✉️ <?= t('nav_support') ?></a>
+    </nav>
 <?php if (!$hidePageHead): ?>
 <div class="page-head"><h1><?= htmlspecialchars($pageTitle ?? '') ?></h1></div>
 <?php endif; ?>
