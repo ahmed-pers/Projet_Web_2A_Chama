@@ -7,6 +7,7 @@ return [
     'nav_support' => 'الدعم',
     'nav_admin' => 'الإدارة',
     'other_services' => 'خدمات مايبليدي الأخرى',
+    'all_services' => 'كل الخدمات',
     'svc_fixmycity' => 'أصلح مدينتي',
     'svc_lostfound' => 'المفقودات والموجودات',
     'svc_queue' => 'الطابور الذكي',

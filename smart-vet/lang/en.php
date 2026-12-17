@@ -7,6 +7,7 @@ return [
     'nav_support' => 'Support',
     'nav_admin' => 'Admin',
     'other_services' => 'Other MyBledi services',
+    'all_services' => 'All services',
     'svc_fixmycity' => 'Fix My City',
     'svc_lostfound' => 'Lost and Found',
     'svc_queue' => 'Smart Queue',
