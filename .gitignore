@@ -1,0 +1,7 @@
+# report photos uploaded by users (keep the folder, its .gitkeep and its .htaccess)
+uploads/*
+!uploads/.gitkeep
+!uploads/.htaccess
+
+# local DB password: if you put it in a separate file, ignore it here
+config/database.local.php
