@@ -14,7 +14,6 @@
         <div class="nav-label">Transport</div>
         <nav class="side-nav">
           <a href="transport.php" aria-current="page">Browse vehicles</a>
-          <a href="../backoffice/transport.php">Manage vehicles</a>
           <a href="../services.php">All services</a>
         </nav>
       </div>
@@ -24,7 +23,6 @@
     <main class="workspace">
       <div class="topbar">
         <span class="breadcrumb">City Services / Transport</span>
-        <a class="topbar-label" href="../backoffice/transport.php">Open vehicle admin &rarr;</a>
       </div>
 
       <section class="hero">
@@ -161,6 +159,8 @@
   </script>
 </body>
 </html>
+
+
 
 
 
