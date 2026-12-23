@@ -39,18 +39,17 @@ class VeterinaireModel
     {
         $stmt = $this->pdo->prepare(
             'INSERT INTO veterinaire (nom, specialite, telephone, email, photo, id_ville)
-             VALUES (:nom, :specialite, :telephone, :email, :photo, :id_ville)
-             RETURNING id_veterinaire INTO :new_id'
+             VALUES (:nom, :specialite, :telephone, :email, :photo, :id_ville)'
         );
-        $stmt->bindValue('nom', $d['nom']);
-        $stmt->bindValue('specialite', $d['specialite']);
-        $stmt->bindValue('telephone', $d['telephone']);
-        $stmt->bindValue('email', $d['email']);
-        $stmt->bindValue('photo', $d['photo']);
-        $stmt->bindValue('id_ville', $d['id_ville']);
-        $stmt->bindParam('new_id', $newId, PDO::PARAM_INT, 10);
-        $stmt->execute();
-        return (int) $newId;
+        $stmt->execute([
+            'nom' => $d['nom'],
+            'specialite' => $d['specialite'],
+            'telephone' => $d['telephone'],
+            'email' => $d['email'],
+            'photo' => $d['photo'] ?? null,
+            'id_ville' => $d['id_ville'],
+        ]);
+        return (int) $this->pdo->lastInsertId();
     }
 
     public function update(int $id, array $d): void

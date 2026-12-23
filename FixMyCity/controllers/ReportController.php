@@ -85,7 +85,7 @@ class ReportController
     /** CREATE - form */
     public function showReportForm(array $errors = [], array $old = []): void
     {
-        AuthController::requireAuth();
+        // Public: login required on submit.
         $this->render('frontoffice/report_form', [
             'categories' => $this->fetchCategories(),
             'errors'     => $errors,
@@ -146,7 +146,7 @@ class ReportController
     /** READ - "All reports" (default) or "My reports" (?mine=1), with the category -> department join */
     public function showReports(): void
     {
-        AuthController::requireAuth();
+        // Public: browsing allowed without login.
 
         $mine = !empty($_GET['mine']);
         $reports = $mine
@@ -462,6 +462,10 @@ class ReportController
         $lat     = trim((string) ($post['latitude'] ?? ''));
         $lng     = trim((string) ($post['longitude'] ?? ''));
 
+        if (mb_strlen($address) > 255) {
+            $errors['location'] = 'The address is too long (255 characters maximum).';
+        }
+
         if ($lat !== '' || $lng !== '') {
             if (!is_numeric($lat) || !is_numeric($lng)
                 || (float) $lat < -90 || (float) $lat > 90 || (float) $lng < -180 || (float) $lng > 180) {
@@ -469,12 +473,13 @@ class ReportController
             } else {
                 $clean['latitude']  = round((float) $lat, 6);
                 $clean['longitude'] = round((float) $lng, 6);
+                if ($address !== '' && !isset($errors['location'])) {
+                    $clean['address'] = $address;
+                }
             }
         } elseif ($address === '') {
             $errors['location'] = 'Please give an address or coordinates.';
-        } elseif (mb_strlen($address) > 255) {
-            $errors['location'] = 'The address is too long (255 characters maximum).';
-        } else {
+        } elseif (!isset($errors['location'])) {
             $clean['address'] = $address;
         }
 

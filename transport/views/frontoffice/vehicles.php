@@ -1,38 +1,48 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Transport | City Services</title>
+  <title>Transport | Chama</title>
+  <link rel="stylesheet" href="../smart-queue/assets/css/style.css?v=15">
   <link rel="stylesheet" href="../transport/assets/css/transport.css">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css">
+  <style>
+    .transport-hero-meta{display:flex;gap:16px;flex-wrap:wrap;margin-top:18px}
+    .transport-hero-meta .hero-stat{padding-left:14px;border-left:1px solid rgba(220,194,124,.55);color:#e8f0f5;font-size:.82rem}
+    .transport-hero-meta .hero-stat strong{display:block;color:#dcc27c;font-size:1.1rem}
+    html[data-theme="dark"] .transport-hero-meta .hero-stat{color:#e8f0f5}
+  </style>
 </head>
-<body class="friendly-transport">
-  <div class="app-shell">
-    <aside class="sidebar">
-      <a class="brand" href="../services.php"><span class="brand-mark">&#9670;</span> City Services</a>
-      <div>
-        <div class="nav-label">Transport</div>
-        <nav class="side-nav">
-          <a href="transport.php" aria-current="page">Transport</a>
-          <a href="#store-locator">Choose a store</a>
-          <a href="../lost-and-found/index.php?action=dashboard">Lost &amp; Found</a>
-          <a href="../FixMyCity/index.php?action=report_form">FixMyCity</a>
-          <a href="../smart-queue/index.php">Smart Queue</a>
-          <a href="../smart-vet/frontoffice/smart-vet.php">Smart Vet</a>
-          <a href="smart-sport.html">Smart Sport</a>
-          <a href="../services.php">All services</a>
-          <a href="#my-rentals">My rentals</a>
-        </nav>
-      </div>
-      <div class="sidebar-note"><strong>Here to help you get moving</strong>Choose a ride, set your rental period, and keep an eye on your return timer.</div>
-    </aside>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="../services.php">
+        <img class="brand-logo" src="../assets/img/mybledi.png" alt="MyBledi" style="width:38px;height:38px;object-fit:contain;border-radius:10px">
+        MyBledi
+      </a>
+      <nav class="main-nav">
+        <a href="transport.php" aria-current="page">Transport</a>
+        <a href="#store-locator">Choose a store</a>
+        <a href="#my-rentals">My rentals</a>
+        <details class="services-menu">
+          <summary>Other services</summary>
+          <div class="services-menu-list">
+            <a href="../FixMyCity/index.php?action=report_form">FixMyCity</a>
+            <a href="../lost-and-found/index.php?action=dashboard">Lost &amp; Found</a>
+            <a href="../smart-queue/index.php">Smart Queue</a>
+            <a href="../frontoffice/smart-sport.php">Smart Sport</a>
+            <a href="../smart-vet/frontoffice/smart-vet.php">Smart Vet</a>
+            <a href="../services.php">All services</a>
+          </div>
+        </details>
+        <a class="nav-admin" href="../backoffice/transport.php">Manage vehicles</a>
+      </nav>
+      <?php $toolsBase = '../'; include dirname(__DIR__, 3) . '/assets/partials/header-tools.php'; ?>
+    </div>
+  </header>
 
-    <main class="workspace">
-      <div class="topbar">
-        <span class="breadcrumb">City Services / Transport</span>
-        <a class="topbar-label" href="../backoffice/transport.php">Manage vehicles &rarr;</a>
-      </div>
+  <main class="container page">
 
       <section class="hero">
         <span class="eyebrow">Let&rsquo;s get you moving</span>
@@ -40,6 +50,7 @@
         <p>Find a comfy car, a nimble scooter, or a bicycle for a sunny day out. Browse local rides and choose what feels right.</p>
         <div class="hero-stats">
           <div class="hero-stat"><strong id="total"><?= count($vehicles) ?></strong>friendly rides</div>
+          <div class="hero-stat"><strong><?= count($mapStores) ?></strong>local shops</div>
           <div class="hero-stat"><strong>6</strong>vehicle types</div>
           <div class="hero-stat"><strong>TND</strong>local pricing</div>
         </div>
@@ -76,13 +87,22 @@
         <?php endif; ?>
       </section>
 
-      <section id="vehicle-selection" hidden>
-      <div class="section-heading selected-store-heading"><div><span class="eyebrow">STORE SELECTED</span><h2 id="selected-store-name"></h2></div><button id="change-store" class="button secondary" type="button">Choose another store</button></div>
+      <section id="vehicle-selection">
+      <div class="section-heading selected-store-heading"><div><span class="eyebrow">FLEET CATALOG</span><h2 id="selected-store-name">All shops</h2></div><button id="change-store" class="button secondary" type="button" style="display:none">Choose another store</button></div>
       <section class="panel filter-panel">
         <div class="filter-grid">
           <div class="field search-field">
             <label for="search">What are you looking for?</label>
             <input id="search" type="search" placeholder="Name, location or details">
+          </div>
+          <div class="field">
+            <label for="shop-filter">Shop</label>
+            <select id="shop-filter">
+              <option value="">All shops</option>
+              <?php foreach ($mapStores as $store): ?>
+                <option value="<?= VehicleController::escape(mb_strtolower($store['name'])) ?>"><?= VehicleController::escape($store['name']) ?></option>
+              <?php endforeach; ?>
+            </select>
           </div>
           <div class="field">
             <label for="type">Vehicle type</label>
@@ -106,7 +126,7 @@
           <span id="count" class="results-count"></span>
           &nbsp;
           <label class="results-count" for="sort">Sort:</label>
-          <select id="sort" style="border:0;background:transparent;color:#b8872f;font-weight:700">
+          <select id="sort" style="border:0;background:transparent;color:var(--gold-ink,#7d6428);font-weight:700">
             <option value="newest">Newest</option>
             <option value="low">Price: low to high</option>
             <option value="high">Price: high to low</option>
@@ -170,14 +190,21 @@
 
       <p class="notice">Select a rental period from 1 to 30 days. Your return deadline and live countdown will appear under My rented vehicles. Prices are per day in TND.</p>
       </section>
-    </main>
-  </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <a class="brand brand-small" href="../services.php"><img class="brand-logo" src="../assets/img/mybledi.png" alt="MyBledi" style="width:28px;height:28px">MyBledi</a>
+      <p><?= date('Y') ?></p>
+    </div>
+  </footer>
 
   <script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js"></script>
   <script>
     (() => {
       const cards = Array.from(document.querySelectorAll('.vehicle-card'));
       const search = document.getElementById('search');
+      const shopFilter = document.getElementById('shop-filter');
       const type = document.getElementById('type');
       const price = document.getElementById('price');
       const sort = document.getElementById('sort');
@@ -185,13 +212,24 @@
       const noMatch = document.getElementById('no-match');
       const storeData = JSON.parse(document.getElementById('store-map-data').textContent || '[]');
       const vehicleSelection = document.getElementById('vehicle-selection');
+      const changeStoreButton = document.getElementById('change-store');
       let selectedStore = '';
-      function chooseStore(name) {
+      function chooseStore(name, scroll) {
         selectedStore = name.toLowerCase();
         document.getElementById('selected-store-name').textContent = name;
-        vehicleSelection.hidden = false;
+        for (const option of shopFilter.options) {
+          if (option.value === selectedStore) { shopFilter.value = selectedStore; break; }
+        }
+        changeStoreButton.style.display = '';
         show();
-        vehicleSelection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        if (scroll !== false) vehicleSelection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+      function showAllShops() {
+        selectedStore = '';
+        shopFilter.value = '';
+        document.getElementById('selected-store-name').textContent = 'All shops';
+        changeStoreButton.style.display = 'none';
+        show();
       }
       const storeChoices = document.getElementById('store-choices');
       storeData.forEach(store => {
@@ -210,7 +248,7 @@
         const hasCoordinates = store => store.lat !== null && store.lng !== null && Number.isFinite(Number(store.lat)) && Number.isFinite(Number(store.lng));
         const markers = [], unmapped = storeData.filter(store => !hasCoordinates(store));
         storeData.filter(hasCoordinates).forEach(store => {
-          const marker = L.circleMarker([Number(store.lat), Number(store.lng)], { radius: 9, color: '#fff', weight: 2, fillColor: '#4f5fe0', fillOpacity: .96 }).addTo(storeMap);
+          const marker = L.circleMarker([Number(store.lat), Number(store.lng)], { radius: 9, color: '#10394f', weight: 2, fillColor: '#c4a555', fillOpacity: .96 }).addTo(storeMap);
           const popup = document.createElement('div');
           const title = document.createElement('strong'); title.textContent = store.name; popup.appendChild(title);
           const available = document.createElement('div'); available.textContent = `${store.available} vehicles available`; popup.appendChild(available);
@@ -227,7 +265,7 @@
         const max = Number(price.value) || Infinity;
         const visible = cards.filter(card => {
           const hay = card.dataset.name + ' ' + card.dataset.type.toLowerCase() + ' ' + card.dataset.location + ' ' + card.dataset.details;
-          const ok = card.dataset.location === selectedStore && (!q || hay.includes(q)) && (!t || card.dataset.type === t) && Number(card.dataset.price) <= max;
+          const ok = (!selectedStore || card.dataset.location === selectedStore) && (!q || hay.includes(q)) && (!t || card.dataset.type === t) && Number(card.dataset.price) <= max;
           card.style.display = ok ? '' : 'none';
           return ok;
         });
@@ -243,8 +281,12 @@
         noMatch.style.display = cards.length > 0 && visible.length === 0 ? '' : 'none';
       }
       [search, type, price, sort].forEach(el => el.addEventListener('input', show));
-      document.getElementById('reset').addEventListener('click', () => { search.value = ''; type.value = ''; price.value = ''; sort.value = 'newest'; show(); });
-      document.getElementById('change-store').addEventListener('click', () => { selectedStore = ''; vehicleSelection.hidden = true; document.getElementById('store-locator').scrollIntoView({ behavior: 'smooth' }); });
+      shopFilter.addEventListener('change', () => {
+        if (shopFilter.value === '') showAllShops();
+        else chooseStore(shopFilter.options[shopFilter.selectedIndex].text, false);
+      });
+      document.getElementById('reset').addEventListener('click', () => { search.value = ''; type.value = ''; price.value = ''; sort.value = 'newest'; showAllShops(); });
+      changeStoreButton.addEventListener('click', () => { showAllShops(); document.getElementById('store-locator').scrollIntoView({ behavior: 'smooth' }); });
       function updateRentalTimers() {
         document.querySelectorAll('.rental-timer').forEach(timer => {
           const remaining = Number(timer.dataset.due) - Date.now();
@@ -263,6 +305,7 @@
   </script>
 </body>
 </html>
+
 
 
 

@@ -13,7 +13,7 @@ $hidePageHead = $hidePageHead ?? false;
 
 function navCurrent(string $name, string $activePage): string
 {
-    return $name === $activePage ? ' class="active"' : '';
+    return $name === $activePage ? ' aria-current="page"' : '';
 }
 
 function langLink(string $code): string
@@ -48,50 +48,41 @@ function langLink(string $code): string
 </head>
 <body>
 
-<div class="site-shell">
-  <aside class="site-sidebar">
-    <div class="site-brand">
-      <img class="brand-logo" src="../<?= htmlspecialchars($settings['site_logo'] ?? 'assets/img/smart-vet.png') ?>" alt="Smart Vet">
-      <div><strong>MyBledi</strong><small><?= t('smart_vet') ?></small></div>
-    </div>
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="../../services.php">
+      <img class="brand-logo" src="../../assets/img/mybledi.png" alt="MyBledi" style="width:38px;height:38px;object-fit:contain;border-radius:10px;">
+      MyBledi
+    </a>
 
-    <nav class="site-nav">
-      <a href="smart-vet.php"<?= navCurrent('home', $activePage) ?>>🏠 <?= t('nav_home') ?></a>
-      <a href="pets.php"<?= navCurrent('pets', $activePage) ?>>🐾 <?= t('nav_pets') ?></a>
-      <a href="appointments.php"<?= navCurrent('appointments', $activePage) ?>>📅 <?= t('nav_appointments') ?></a>
-      <a href="support.php"<?= navCurrent('support', $activePage) ?>>✉️ <?= t('nav_support') ?></a>
+    <nav class="main-nav">
+      <a href="smart-vet.php"<?= navCurrent('home', $activePage) ?>><?= t('nav_home') ?></a>
+      <a href="pets.php"<?= navCurrent('pets', $activePage) ?>><?= t('nav_pets') ?></a>
+      <a href="appointments.php"<?= navCurrent('appointments', $activePage) ?>><?= t('nav_appointments') ?></a>
+      <a href="support.php"<?= navCurrent('support', $activePage) ?>><?= t('nav_support') ?></a>
+      <details class="services-menu">
+        <summary><?= t('other_services') ?></summary>
+        <div class="services-menu-list">
+          <a href="../../FixMyCity/index.php?action=report_form"><?= t('svc_fixmycity') ?></a>
+          <a href="../../lost-and-found/index.php?action=dashboard"><?= t('svc_lostfound') ?></a>
+          <a href="../../smart-queue/index.php"><?= t('svc_queue') ?></a>
+          <a href="../../frontoffice/smart-sport.php"><?= t('svc_sport') ?></a>
+          <a href="../../frontoffice/transport.php"><?= t('svc_transport') ?></a>
+          <a href="../../services.php">All services</a>
+        </div>
+      </details>
+      <a href="../backoffice/dashboard.php" class="nav-admin"><?= t('nav_admin') ?></a>
+      <span class="lang-switch" aria-label="<?= t('language_label') ?>">
+        <a class="lang-link <?= Translator::lang() === 'en' ? 'active' : '' ?>" href="<?= langLink('en') ?>">EN</a>
+        <a class="lang-link <?= Translator::lang() === 'fr' ? 'active' : '' ?>" href="<?= langLink('fr') ?>">FR</a>
+        <a class="lang-link <?= Translator::lang() === 'ar' ? 'active' : '' ?>" href="<?= langLink('ar') ?>">AR</a>
+      </span>
+      <button type="button" class="theme-toggle" onclick="mbToggleTheme()" aria-label="<?= t('toggle_theme') ?>">Theme</button>
     </nav>
+  </div>
+</header>
 
-    <div class="site-sidebar-foot">
-      <a class="backlink" href="../backoffice/dashboard.php">🛠 <?= t('nav_admin') ?></a>
-    </div>
-  </aside>
-
-  <main class="site-main">
-    <div class="site-topbar">
-      <nav class="site-topbar-services" aria-label="<?= t('other_services') ?>">
-        <span class="site-topbar-label"><?= t('other_services') ?></span>
-        <div class="site-topbar-scroll">
-          <a href="../../frontoffice/indexFIXMYCITY.html">🏙️ <?= t('svc_fixmycity') ?></a>
-          <a href="../../frontoffice/lost-and-found.html">🔎 <?= t('svc_lostfound') ?></a>
-          <a href="../../frontoffice/smart-queue.html">🎫 <?= t('svc_queue') ?></a>
-          <a href="../../frontoffice/smart-sport.html">🏅 <?= t('svc_sport') ?></a>
-          <a href="../../frontoffice/transport.html">🚌 <?= t('svc_transport') ?></a>
-        </div>
-      </nav>
-
-      <div class="topbar-utility">
-        <button type="button" class="icon-btn" onclick="mbToggleTheme()" title="<?= t('toggle_theme') ?>" aria-label="<?= t('toggle_theme') ?>">🌓</button>
-        <div class="lang-dropdown">
-          <button type="button" id="langBtn" class="icon-btn" onclick="mbToggleLangMenu(event)" title="<?= t('language_label') ?>" aria-label="<?= t('language_label') ?>">🌐</button>
-          <div id="langMenu" class="lang-dropdown-list">
-            <a href="<?= langLink('en') ?>" class="<?= Translator::lang() === 'en' ? 'active' : '' ?>">🇬🇧 English</a>
-            <a href="<?= langLink('fr') ?>" class="<?= Translator::lang() === 'fr' ? 'active' : '' ?>">🇫🇷 Français</a>
-            <a href="<?= langLink('ar') ?>" class="<?= Translator::lang() === 'ar' ? 'active' : '' ?>">🇹🇳 العربية</a>
-          </div>
-        </div>
-      </div>
-    </div>
+<main class="container page">
 <?php if (!$hidePageHead): ?>
 <div class="page-head"><h1><?= htmlspecialchars($pageTitle ?? '') ?></h1></div>
 <?php endif; ?>

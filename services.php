@@ -7,67 +7,153 @@ if (session_status() !== PHP_SESSION_ACTIVE) {
 
 $services = [
     ['name' => 'FixMyCity', 'description' => 'Report local problems and follow their progress.', 'category' => 'Community', 'url' => 'FixMyCity/index.php?action=report_form', 'mark' => 'FC'],
-    ['name' => 'Lost & Found', 'description' => 'Share lost or found items and contact their owners.', 'category' => 'Community', 'url' => 'frontoffice/lost-and-found.html', 'mark' => 'LF'],
-    ['name' => 'Smart Queue', 'description' => 'Browse public services and reserve a queue ticket.', 'category' => 'City services', 'url' => 'frontoffice/smart-queue.html', 'mark' => 'SQ'],
-    ['name' => 'Smart Sport', 'description' => 'Explore the Smart Sport service module.', 'category' => 'Lifestyle', 'url' => 'frontoffice/smart-sport.html', 'mark' => 'SS'],
+    ['name' => 'Lost & Found', 'description' => 'Share lost or found items and contact their owners.', 'category' => 'Community', 'url' => 'lost-and-found/index.php?action=dashboard', 'mark' => 'LF'],
+    ['name' => 'Smart Queue', 'description' => 'Browse public services and reserve a queue ticket.', 'category' => 'City services', 'url' => 'smart-queue/index.php', 'mark' => 'SQ'],
+    ['name' => 'Smart Sport', 'description' => 'Explore the Smart Sport service module.', 'category' => 'Lifestyle', 'url' => 'frontoffice/smart-sport.php', 'mark' => 'SS'],
     ['name' => 'Smart Vet', 'description' => 'Explore the Smart Vet service module.', 'category' => 'Lifestyle', 'url' => 'smart-vet/frontoffice/smart-vet.php', 'mark' => 'SV'],
-    ['name' => 'Transport', 'description' => 'Open the transport service and vehicle module.', 'category' => 'City services', 'url' => 'transport/index.html', 'mark' => 'TR'],
-    ['name' => 'MyBledi', 'description' => 'Manage your MyBledi account and community profile.', 'category' => 'Account', 'url' => 'mybledi/Views/login.php', 'mark' => 'MB'],
+    ['name' => 'Transport', 'description' => 'Open the transport service and vehicle module.', 'category' => 'City services', 'url' => 'frontoffice/transport.php', 'mark' => 'TR'],
 ];
+$username = (string) ($_SESSION['username'] ?? '');
+$role = (string) ($_SESSION['role'] ?? '');
 ?>
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Services | Chama</title>
-  <link rel="stylesheet" href="assets/css/portal.css">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>MyBledi - Services</title>
+    <link rel="stylesheet" href="smart-queue/assets/css/style.css?v=15">
+    <style>
+      .hero-copy .portal-kicker{margin-top:10px}
+      .service-category-tag{display:block;color:var(--muted);font-size:.64rem;font-weight:700;letter-spacing:.09em;text-transform:uppercase;margin-top:4px}
+      .portal-admin-links{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+      .portal-admin-links a{display:flex;flex-direction:column;gap:5px;padding:18px 20px;border:1px solid var(--line);border-left:3px solid var(--gold);border-radius:14px;background:var(--surface);color:var(--ink);font-weight:700}
+      .portal-admin-links a span{color:var(--muted);font-size:.82rem;font-weight:500}
+      .portal-admin-links a:hover{border-color:var(--line-strong);border-left-color:var(--gold-dark)}
+      .admin-block{padding-top:8px}
+      .brand-logo{width:38px;height:38px;object-fit:contain;border-radius:10px}
+      .services-menu{position:relative}
+      .services-menu > summary{list-style:none;cursor:pointer;padding:8px 14px;border:1px solid var(--line-strong);border-radius:8px;background:var(--surface);color:var(--ink);font-size:.86rem;font-weight:700}
+      .services-menu > summary::-webkit-details-marker{display:none}
+      .services-menu[open] > summary{background:var(--accent-soft);border-color:var(--accent)}
+      .services-menu-list{position:absolute;top:calc(100% + 8px);right:0;min-width:220px;padding:8px;border:1px solid var(--line);border-radius:12px;background:var(--surface);box-shadow:var(--shadow);display:grid;gap:2px;z-index:30}
+      .services-menu-list a{padding:9px 10px;border-radius:8px;color:var(--ink-soft);font-size:.86rem;font-weight:600;text-decoration:none}
+      .services-menu-list a:hover{background:var(--accent-soft);color:var(--ink)}
+      @media(max-width:700px){.portal-admin-links{grid-template-columns:1fr}.services-menu-list{right:auto;left:0}}
+    </style>
 </head>
 <body>
-  <header class="portal-topbar">
-    <a class="portal-brand" href="services.php"><span class="portal-mark">C</span><span><strong>Chama</strong><small>Community services</small></span></a>
-    <nav class="service-tabs" aria-label="Services">
-      <a href="transport/index.html">Transport</a>
-      <a href="frontoffice/lost-and-found.html">Lost &amp; Found</a>
-      <a href="FixMyCity/index.php?action=report_form">FixMyCity</a>
-      <a href="frontoffice/smart-queue.html">Smart Queue</a>
-      <a href="smart-vet/frontoffice/smart-vet.php">Smart Vet</a>
-      <a href="frontoffice/smart-sport.html">Smart Sport</a>
-    </nav>
-    <div class="portal-account">
-      <?php if (!empty($_SESSION['user_id'])): ?>
-        <span><?= htmlspecialchars((string) ($_SESSION['username'] ?? 'Account'), ENT_QUOTES, 'UTF-8') ?> · <?= htmlspecialchars((string) ($_SESSION['role'] ?? 'user'), ENT_QUOTES, 'UTF-8') ?></span>
-        <a href="FixMyCity/index.php?action=logout">Sign out</a>
-      <?php else: ?>
-        <a href="FixMyCity/index.php?action=auth">Sign in</a>
-      <?php endif; ?>
-    </div>
-  </header>
-  <main class="portal-main">
-    <section class="portal-hero"><div><span class="eyebrow">YOUR SERVICE PORTAL</span><h1>What would you like to do?</h1><p>Choose a service. You can come back here at any time to switch to another one.</p></div><span class="hero-orbit" aria-hidden="true">✦</span></section>
-    <div class="section-heading"><div><span class="eyebrow">EXPLORE</span><h2>All services</h2></div><span class="service-count"><?= count($services) ?> services</span></div>
-    <section class="service-grid" aria-label="Available services">
-      <?php foreach ($services as $service): ?>
-        <a class="service-card" href="<?= htmlspecialchars($service['url'], ENT_QUOTES, 'UTF-8') ?>">
-          <span class="service-icon"><?= htmlspecialchars($service['mark'], ENT_QUOTES, 'UTF-8') ?></span>
-          <span class="service-category"><?= htmlspecialchars($service['category'], ENT_QUOTES, 'UTF-8') ?></span>
-          <h3><?= htmlspecialchars($service['name'], ENT_QUOTES, 'UTF-8') ?></h3>
-          <p><?= htmlspecialchars($service['description'], ENT_QUOTES, 'UTF-8') ?></p>
-          <span class="service-open">Open service <span aria-hidden="true">→</span></span>
-        </a>
-      <?php endforeach; ?>
-    </section>
-    <?php if (($_SESSION['role'] ?? '') === 'admin'): ?>
-      <section class="admin-services" aria-label="Administrator workspaces">
-        <div class="section-heading"><div><span class="eyebrow">ADMIN</span><h2>Management workspaces</h2></div></div>
-        <div class="admin-service-links">
-          <a href="backoffice/transport.php">Transport administration <span>Manage vehicles and rentals →</span></a>
-          <a href="FixMyCity/index.php?action=admin_reports">FixMyCity administration <span>Review community reports →</span></a>
-          <a href="smart-vet/backoffice/dashboard.php">Smart Vet administration <span>Manage pets, vets, appointments and messages →</span></a>
+    <header class="site-header">
+        <div class="container header-inner">
+            <a class="brand" href="services.php">
+                <img class="brand-logo" src="assets/img/mybledi.png" alt="MyBledi">
+                MyBledi
+            </a>
+
+            <nav class="main-nav">
+                <a href="services.php" aria-current="page">All services</a>
+                <details class="services-menu">
+                    <summary>Other services</summary>
+                    <div class="services-menu-list">
+                        <?php foreach ($services as $service): ?>
+                            <a href="<?= htmlspecialchars($service['url'], ENT_QUOTES, 'UTF-8') ?>"><?= htmlspecialchars($service['name'], ENT_QUOTES, 'UTF-8') ?></a>
+                        <?php endforeach; ?>
+                    </div>
+                </details>
+                <?php if ($role === 'admin'): ?>
+                    <a class="nav-admin" href="#admin">Administration</a>
+                <?php endif; ?>
+            </nav>
+            <?php $toolsBase = './'; include __DIR__ . '/assets/partials/header-tools.php'; ?>
         </div>
-      </section>
-    <?php endif; ?>
-  </main>
-  <footer class="portal-footer">Chama · Services portal</footer>
+    </header>
+
+    <main class="container page">
+        <section class="hero">
+            <div class="hero-copy">
+                <span class="eyebrow">YOUR SERVICE PORTAL</span>
+                <h1>What would you like <br><span>to do?</span></h1>
+                <p class="hero-sub">Choose a service. You can come back here at any time to switch to another one.</p>
+
+                <div class="hero-actions">
+                    <a class="btn btn-primary btn-lg" href="#services">Browse services</a>
+                </div>
+
+                <p class="hero-note">All city services in one place.</p>
+            </div>
+
+            <aside class="live-panel">
+                <div class="live-head">
+                    <span class="live-dot"></span>
+                    AVAILABLE SERVICES
+                    <span class="live-date"><?= count($services) ?> total</span>
+                </div>
+
+                <ul class="live-list">
+                    <?php foreach ($services as $service): ?>
+                        <li>
+                            <div>
+                                <p class="live-name"><?= htmlspecialchars($service['name'], ENT_QUOTES, 'UTF-8') ?></p>
+                                <p class="live-meta"><?= htmlspecialchars($service['category'], ENT_QUOTES, 'UTF-8') ?></p>
+                            </div>
+                            <div class="live-side">
+                                <span class="live-code"><?= htmlspecialchars($service['mark'], ENT_QUOTES, 'UTF-8') ?></span>
+                                <span>Service</span>
+                            </div>
+                        </li>
+                    <?php endforeach; ?>
+                </ul>
+
+                <p class="live-foot">Pick a service to get started.</p>
+            </aside>
+        </section>
+
+        <section class="block" id="services">
+            <div class="block-head">
+                <h2>All services</h2>
+                <p>Choose a service below and open it.</p>
+            </div>
+
+            <div class="service-list">
+                <?php foreach ($services as $service): ?>
+                    <article class="service-row">
+                        <span class="service-prefix"><?= htmlspecialchars($service['mark'], ENT_QUOTES, 'UTF-8') ?></span>
+
+                        <div class="service-main">
+                            <h3><?= htmlspecialchars($service['name'], ENT_QUOTES, 'UTF-8') ?></h3>
+                            <p><?= htmlspecialchars($service['description'], ENT_QUOTES, 'UTF-8') ?></p>
+                            <span class="service-category-tag"><?= htmlspecialchars($service['category'], ENT_QUOTES, 'UTF-8') ?></span>
+                        </div>
+
+                        <a class="btn btn-outline btn-sm" href="<?= htmlspecialchars($service['url'], ENT_QUOTES, 'UTF-8') ?>">Open service</a>
+                    </article>
+                <?php endforeach; ?>
+            </div>
+        </section>
+
+        <?php if ($role === 'admin'): ?>
+            <section class="block admin-block" id="admin">
+                <div class="block-head">
+                    <h2>Administration</h2>
+                    <p>Management workspaces for administrators.</p>
+                </div>
+                <div class="portal-admin-links">
+                    <a href="backoffice/transport.php">Transport administration <span>Manage vehicles and rentals</span></a>
+                    <a href="FixMyCity/index.php?action=admin_reports">FixMyCity administration <span>Review community reports</span></a>
+                    <a href="smart-vet/backoffice/dashboard.php">Smart Vet administration <span>Manage pets, vets, appointments and messages</span></a>
+                </div>
+            </section>
+        <?php endif; ?>
+    </main>
+
+    <footer class="site-footer">
+        <div class="container footer-inner">
+            <a class="brand brand-small" href="services.php">
+                <img class="brand-logo" src="assets/img/mybledi.png" alt="MyBledi" style="width:28px;height:28px">
+                MyBledi
+            </a>
+            <p><?= date('Y') ?></p>
+        </div>
+    </footer>
 </body>
 </html>

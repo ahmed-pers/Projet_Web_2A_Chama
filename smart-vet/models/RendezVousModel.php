@@ -65,18 +65,17 @@ class RendezVousModel
     public function create(array $d): int
     {
         $sql = 'INSERT INTO rendez_vous (date_rdv, heure, motif, statut, id_animal, id_veterinaire)
-                VALUES (:date_rdv, :heure, :motif, :statut, :id_animal, :id_veterinaire)
-                RETURNING id_rdv INTO :new_id';
+                VALUES (:date_rdv, :heure, :motif, :statut, :id_animal, :id_veterinaire)';
         $stmt = $this->pdo->prepare($sql);
-        $stmt->bindValue('date_rdv', $d['date_rdv']);
-        $stmt->bindValue('heure', $d['heure']);
-        $stmt->bindValue('motif', $d['motif']);
-        $stmt->bindValue('statut', $d['statut'] ?? 'pending');
-        $stmt->bindValue('id_animal', $d['id_animal']);
-        $stmt->bindValue('id_veterinaire', $d['id_veterinaire']);
-        $stmt->bindParam('new_id', $newId, PDO::PARAM_INT, 10);
-        $stmt->execute();
-        return (int) $newId;
+        $stmt->execute([
+            'date_rdv' => $d['date_rdv'],
+            'heure' => $d['heure'],
+            'motif' => $d['motif'],
+            'statut' => $d['statut'] ?? 'pending',
+            'id_animal' => $d['id_animal'],
+            'id_veterinaire' => $d['id_veterinaire'],
+        ]);
+        return (int) $this->pdo->lastInsertId();
     }
 
     public function update(int $id, array $d): void

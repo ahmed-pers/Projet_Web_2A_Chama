@@ -3,30 +3,38 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Transport Admin | City Services</title>
+  <title>Transport Admin | Chama</title>
+  <link rel="stylesheet" href="../smart-queue/assets/css/style.css?v=15">
   <link rel="stylesheet" href="../transport/assets/css/transport.css">
 </head>
 <body>
-  <div class="app-shell">
-    <aside class="sidebar">
-      <a class="brand" href="../services.php"><span class="brand-mark">&#9670;</span> City Services</a>
-      <div>
-        <div class="nav-label">Transport</div>
-        <nav class="side-nav">
-          <a href="../frontoffice/transport.php">Browse vehicles</a>
-          <a href="#active-rentals">Active rentals</a>
-          <a href="transport.php" aria-current="page">Manage vehicles</a>
-          <a href="../services.php">All services</a>
-        </nav>
-      </div>
-      <div class="sidebar-note"><strong>Fleet management</strong>Add listings, update availability, and keep rental details accurate.</div>
-    </aside>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="../services.php">
+        <img class="brand-logo" src="../assets/img/mybledi.png" alt="MyBledi" style="width:38px;height:38px;object-fit:contain;border-radius:10px">
+        MyBledi
+      </a>
+      <nav class="main-nav">
+        <a href="transport.php" aria-current="page">Manage vehicles</a>
+        <a href="#active-rentals">Active rentals</a>
+        <a href="../frontoffice/transport.php">Public catalog</a>
+        <details class="services-menu">
+          <summary>Other services</summary>
+          <div class="services-menu-list">
+            <a href="../FixMyCity/index.php?action=report_form">FixMyCity</a>
+            <a href="../lost-and-found/index.php?action=dashboard">Lost &amp; Found</a>
+            <a href="../smart-queue/index.php">Smart Queue</a>
+            <a href="../frontoffice/smart-sport.php">Smart Sport</a>
+            <a href="../smart-vet/frontoffice/smart-vet.php">Smart Vet</a>
+            <a href="../services.php">All services</a>
+          </div>
+        </details>
+      </nav>
+      <?php $toolsBase = '../'; include dirname(__DIR__, 3) . '/assets/partials/header-tools.php'; ?>
+    </div>
+  </header>
 
-    <main class="workspace">
-      <div class="topbar">
-        <span class="breadcrumb">Transport / Admin</span>
-        <a class="topbar-label" href="../frontoffice/transport.php">View public catalog &rarr;</a>
-      </div>
+  <main class="container page">
 
       <header class="page-heading">
         <span class="eyebrow">Fleet control</span>
@@ -49,12 +57,12 @@
             <tbody>
               <?php foreach ($rentals as $rental): ?>
                 <tr>
-                  <td><strong><?= VehicleController::escape($rental['name']) ?></strong><br><span class="results-count"><?= VehicleController::escape($rental['type']) ?> · <?= VehicleController::escape($rental['location']) ?></span></td>
+                  <td><strong><?= VehicleController::escape($rental['name']) ?></strong><br><span class="results-count"><?= VehicleController::escape($rental['type']) ?> Â· <?= VehicleController::escape($rental['location']) ?></span></td>
                   <td><?= VehicleController::escape($rental['username']) ?><br><span class="results-count"><?= VehicleController::escape($rental['email']) ?></span></td>
                   <td><?= VehicleController::escape(date('M j, Y g:i A', strtotime((string) $rental['rented_at']))) ?></td>
                   <td><?= VehicleController::escape(date('M j, Y g:i A', strtotime((string) $rental['due_at']))) ?></td>
                   <td><?= VehicleController::escape($rental['payment_reference']) ?><br><strong><?= VehicleController::escape(number_format((float) $rental['amount_paid'], 2)) ?> TND</strong><br><small>Demo payment</small></td>
-                  <td><span class="rental-timer" data-due="<?= (int) (strtotime((string) $rental['due_at']) * 1000) ?>">Calculating…</span></td>
+                  <td><span class="rental-timer" data-due="<?= (int) (strtotime((string) $rental['due_at']) * 1000) ?>">Calculatingâ€¦</span></td>
                   <td><div class="table-actions"><a class="button secondary" href="../frontoffice/transport.php?action=receipt&amp;rental_id=<?= (int) $rental['rental_id'] ?>">Receipt</a><form action="transport.php#active-rentals" method="post"><input type="hidden" name="csrf_token" value="<?= VehicleController::escape(VehicleController::csrfToken()) ?>"><input type="hidden" name="action" value="return_rental"><input type="hidden" name="rental_id" value="<?= (int) $rental['rental_id'] ?>"><button class="button secondary" type="submit">Mark returned</button></form></div></td>
                 </tr>
               <?php endforeach; ?>
@@ -122,11 +130,11 @@
                     <td>
                       <?php if ($vehicle['status'] === 'rented' && isset($activeRentalByVehicle[(int) $vehicle['id']])): ?>
                         <?php $vehicleRental = $activeRentalByVehicle[(int) $vehicle['id']]; ?>
-                        <span class="rental-timer" data-due="<?= (int) (strtotime((string) $vehicleRental['due_at']) * 1000) ?>">Calculating…</span>
+                        <span class="rental-timer" data-due="<?= (int) (strtotime((string) $vehicleRental['due_at']) * 1000) ?>">Calculatingâ€¦</span>
                       <?php elseif ($vehicle['status'] === 'rented'): ?>
                         <span class="results-count">No active rental deadline</span>
                       <?php else: ?>
-                        <span class="results-count">—</span>
+                        <span class="results-count">â€”</span>
                       <?php endif; ?>
                     </td>
                     <td>
@@ -210,8 +218,14 @@
           </form>
         </section>
       </div>
-    </main>
-  </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <a class="brand brand-small" href="../services.php"><img class="brand-logo" src="../assets/img/mybledi.png" alt="MyBledi" style="width:28px;height:28px">MyBledi</a>
+      <p><?= date('Y') ?></p>
+    </div>
+  </footer>
   <script>
     (() => {
       function updateTimers() {
@@ -230,3 +244,4 @@
   </script>
 </body>
 </html>
+

@@ -4,20 +4,11 @@
 $currentPage = 'report_form';
 
 ?>
-<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>CityFix – Report a problem</title>
-  <link rel="stylesheet" href="assets/css/style.css">
-</head>
-<body>
+<?php require __DIR__ . '/partials/header.php'; ?>
 
-  <?php require __DIR__ . '/partials/sidebar.php'; ?>
 
   <!-- ========== MIDDLE: MAIN (the form) ========== -->
-  <main id="content">
+  <section id="content">
     <header>
       <h1>Report a problem</h1>
       <p>Add a photo, tell us where it is, and we send it to the right department.</p>
@@ -95,9 +86,6 @@ $currentPage = 'report_form';
         <button type="reset">Clear</button>
       </div>
     </form>
-  </main>
+  </section>
 
-  <?php require __DIR__ . '/partials/right_panel.php'; ?>
-
-</body>
-</html>
+  <?php require __DIR__ . '/partials/footer.php'; ?>

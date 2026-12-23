@@ -44,7 +44,8 @@ class AuthController
         $_SESSION['user_id'] = (int) $user['id'];
         $_SESSION['username'] = $user['username'];
         $_SESSION['role'] = $user['role'];
-        header('Location: ../services.php');
+        $next = self::safeReturn((string) ($_POST['next'] ?? ''));
+        header('Location: ' . ($next !== '' ? $next : '../services.php'));
         exit;
     }
 
@@ -112,7 +113,44 @@ class AuthController
 
     public static function isAuthenticated(): bool { return !empty($_SESSION['user_id']); }
     public static function hasRole(string $role): bool { return self::isAuthenticated() && ($_SESSION['role'] ?? null) === $role; }
-    public static function requireAuth(): void { if (!self::isAuthenticated()) { header('Location: index.php?action=auth'); exit; } }
+    /** Only allow safe relative return paths (no open redirects). */
+    public static function safeReturn(string $raw): string
+    {
+        $raw = trim($raw);
+        if ($raw === '' || str_contains($raw, '://') || str_starts_with($raw, '//')
+            || str_contains($raw, '\\') || preg_match('/[\r\n]/', $raw)) {
+            return '';
+        }
+        if (str_starts_with($raw, '../') || str_starts_with($raw, 'index.php?')
+            || str_starts_with($raw, '/Projet_Web_2A_Chama/')) {
+            return $raw;
+        }
+        return '';
+    }
+
+    public static function requireAuth(): void {
+        if (!self::isAuthenticated()) {
+            $script = str_replace('\\', '/', (string) ($_SERVER['SCRIPT_NAME'] ?? ''));
+            if (strpos($script, '/FixMyCity/') !== false) {
+                $login = 'index.php?action=auth';
+            } else {
+                // From any other module, go to the shared FixMyCity auth page.
+                $login = '../FixMyCity/index.php?action=auth';
+                if (preg_match('#^(.*)/(lost-and-found|transport|smart-vet|smart-queue|mybledi|frontoffice|backoffice)(/.*)?$#', $script, $m)) {
+                    $login = $m[1] . '/FixMyCity/index.php?action=auth';
+                }
+            }
+            if (($_SERVER['REQUEST_METHOD'] ?? 'GET') === 'GET') {
+                $requestUri = (string) ($_SERVER['REQUEST_URI'] ?? '');
+                $next = self::safeReturn($requestUri);
+                if ($next !== '' && !str_contains($next, 'action=auth') && !str_contains($next, 'action=logout')) {
+                    $login .= '&next=' . rawurlencode($next);
+                }
+            }
+            header('Location: ' . $login);
+            exit;
+        }
+    }
     public static function requireRole(string $role): void { self::requireAuth(); if (($_SESSION['role'] ?? null) !== $role) { http_response_code(403); die('Access denied.'); } }
 
     public function getCsrfToken(): string
@@ -134,5 +172,9 @@ class AuthController
     }
 
     private static function requirePost(): void { if (($_SERVER['REQUEST_METHOD'] ?? 'GET') !== 'POST') { http_response_code(405); exit('Method not allowed'); } }
-    private static function redirect(string $message): void { header('Location: index.php?action=auth&message=' . urlencode($message)); exit; }
+    private static function redirect(string $message): void {
+        $next = self::safeReturn((string) ($_POST['next'] ?? $_GET['next'] ?? ''));
+        header('Location: index.php?action=auth&message=' . urlencode($message) . ($next !== '' ? '&next=' . rawurlencode($next) : ''));
+        exit;
+    }
 }

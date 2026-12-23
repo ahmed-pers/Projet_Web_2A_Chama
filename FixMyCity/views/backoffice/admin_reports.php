@@ -5,19 +5,10 @@ $statusLabels = ['pending' => 'Pending', 'in_progress' => 'In progress', 'resolv
 // next allowed step of the workflow (no going back)
 $nextStep = ['pending' => ['in_progress', 'Mark in progress'], 'in_progress' => ['resolved', 'Mark resolved']];
 ?>
-<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>CityFix – Admin reports</title>
-  <link rel="stylesheet" href="assets/css/admin.css">
-</head>
-<body>
+<?php require __DIR__ . '/partials/header.php'; ?>
 
-  <?php require __DIR__ . '/partials/admin_sidebar.php'; ?>
 
-  <main id="content">
+  <section id="content">
 
     <header id="topbar">
       <h1>Reports moderation</h1>
@@ -136,8 +127,5 @@ $nextStep = ['pending' => ['in_progress', 'Mark in progress'], 'in_progress' => 
       </div>
 
     </section>
-
-  </main>
-
-</body>
-</html>
+  </section>
+<?php require __DIR__ . '/partials/footer.php'; ?>

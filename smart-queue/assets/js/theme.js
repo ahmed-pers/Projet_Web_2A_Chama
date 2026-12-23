@@ -7,7 +7,7 @@
 (function () {
     'use strict';
 
-    var STORAGE_KEY = 'sq-theme';
+    var STORAGE_KEY = 'mb-theme';
 
     function getStoredTheme() {
         try {

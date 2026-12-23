@@ -1,0 +1,65 @@
+/* FixMyCity Smart Queue-style layout overrides — warm palette + shared dark mode */
+body {
+  display: block !important;
+  height: auto !important;
+  min-height: 100vh;
+  padding: 0 !important;
+  background: var(--page-bg, #f6f2e9) !important;
+  background-attachment: fixed !important;
+  color: var(--ink-soft, #31566b);
+  font-family: 'DM Sans','Segoe UI',Arial,sans-serif;
+}
+#sidebar, #right-panel { display: none !important; }
+#content {
+  background: var(--surface, #fdfaf3);
+  border: 1px solid var(--line, #e1d9c8);
+  border-top: 3px solid var(--gold, #c4a555);
+  border-radius: 16px;
+  padding: 32px clamp(20px,4vw,40px);
+  box-shadow: var(--shadow, 0 12px 30px rgba(16,57,79,.08));
+  overflow: visible;
+  max-width: 100%;
+}
+#content > header { margin-bottom: 24px; }
+#content h1, #content h2, #content h3 { color: var(--ink, #10394f); font-weight: 800; letter-spacing: -.03em; }
+#content > header p, label { color: var(--ink-soft, #31566b); font-weight: 600; }
+input[type="text"], input[type="number"], input[type="email"], input[type="password"], input[type="search"], select, textarea {
+  background: var(--subtle, #f9f5ec);
+  border: 1px solid var(--line-strong, #c9bda4);
+  color: var(--ink, #10394f);
+}
+button, input[type="submit"], .cta {
+  background: var(--deep, #10394f);
+  color: #fff;
+  border: 1px solid var(--deep, #10394f);
+  border-radius: 10px;
+}
+button:hover, input[type="submit"]:hover, .cta:hover { background: var(--accent, #1c7eb5); border-color: var(--accent, #1c7eb5); color: #fff; }
+#report-form .actions button[type="submit"] { background: var(--gold, #c4a555); color: #10394f; border-color: var(--gold-dark, #ab8c3f); font-weight: 700; }
+#report-form .actions button[type="submit"]:hover { background: var(--gold-bright, #dcc27c); border-color: var(--gold-strong, #8a6d31); color: #10394f; }
+#report-form .actions button[type="reset"] { background: transparent; color: var(--muted, #4f6876); border-color: var(--line-strong, #c9bda4); }
+input[type="file"] { background: var(--subtle, #f9f5ec); border: 2px dashed var(--line-strong, #c9bda4); color: var(--ink-soft, #31566b); }
+input[type="file"]::file-selector-button { background: var(--gold, #c4a555); color: #10394f; border-radius: 10px; }
+.badge-pending { background: var(--gold-soft, #f7f0df); color: var(--gold-ink, #7d6428); }
+.badge-in_progress { background: var(--blue-soft, #e8f2f7); color: var(--accent-dark, #15628d); }
+.badge-resolved { background: var(--green-soft, #e7f5ec); color: var(--green, #15803d); }
+.notice-success { background: var(--green-soft, #e7f5ec); color: var(--green, #15803d); }
+.notice-error { background: var(--red-soft, #fdebeb); color: var(--red, #b42318); }
+.report-item { border-top: 1px solid var(--line, #e1d9c8); }
+.btn-link { color: var(--accent-dark, #15628d); }
+.brand-logo { width: 38px; height: 38px; object-fit: contain; border-radius: 10px; flex: 0 0 auto; }
+.services-menu { position: relative; }
+.services-menu > summary { list-style: none; cursor: pointer; padding: 8px 14px; border: 1px solid var(--line-strong, #c9bda4); border-radius: 8px; background: var(--surface, #fdfaf3); color: var(--ink, #10394f); font-size: .86rem; font-weight: 700; }
+.services-menu > summary::-webkit-details-marker { display: none; }
+.services-menu[open] > summary { background: var(--accent-soft, #e8f2f7); border-color: var(--accent, #1c7eb5); color: var(--ink, #10394f); }
+.services-menu-list { position: absolute; top: calc(100% + 8px); right: 0; min-width: 220px; padding: 8px; border: 1px solid var(--line, #e1d9c8); border-radius: 12px; background: var(--surface, #fdfaf3); box-shadow: var(--shadow, 0 12px 30px rgba(16,57,79,.08)); display: grid; gap: 2px; z-index: 30; }
+.services-menu-list a { padding: 9px 10px; border-radius: 8px; color: var(--ink-soft, #31566b); font-size: .86rem; font-weight: 600; text-decoration: none; }
+.services-menu-list a:hover { background: var(--accent-soft, #e8f2f7); color: var(--ink, #10394f); }
+@media(max-width:700px){ .services-menu-list { right:auto; left:0; } }
+
+html[data-theme="dark"] button,
+html[data-theme="dark"] input[type="submit"],
+html[data-theme="dark"] .cta { background: var(--accent-dark); border-color: var(--accent); color: #fff; }
+html[data-theme="dark"] #report-form .actions button[type="submit"],
+html[data-theme="dark"] input[type="file"]::file-selector-button { background: var(--gold); border-color: var(--gold-dark); color: #10394f; }
+html[data-theme="dark"] #report-form .actions button[type="submit"]:hover { background: var(--gold-bright); color: #10394f; }

@@ -5,19 +5,10 @@ $currentPage = 'mine';
 $selectedCat = (string) ($old['category_id'] ?? $report->getCategoryId());
 $descValue   = $old['description'] ?? ($report->getDescription() ?? '');
 ?>
-<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>CityFix – Edit my report</title>
-  <link rel="stylesheet" href="assets/css/style.css">
-</head>
-<body>
+<?php require __DIR__ . '/partials/header.php'; ?>
 
-  <?php require __DIR__ . '/partials/sidebar.php'; ?>
 
-  <main id="content">
+  <section id="content">
     <header>
       <h1>Edit my report</h1>
       <p>You can change the category and the description while the report is pending.</p>
@@ -50,9 +41,6 @@ $descValue   = $old['description'] ?? ($report->getDescription() ?? '');
         <a class="btn-link" href="index.php?action=reports&amp;mine=1">Cancel</a>
       </div>
     </form>
-  </main>
+  </section>
 
-  <?php require __DIR__ . '/partials/right_panel.php'; ?>
-
-</body>
-</html>
+  <?php require __DIR__ . '/partials/footer.php'; ?>
