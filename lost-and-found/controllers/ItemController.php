@@ -5,7 +5,7 @@ require_once __DIR__ . '/../config/database.php';
 require_once __DIR__ . '/../models/ItemModel.php';
 require_once __DIR__ . '/../models/CategoryModel.php';
 require_once __DIR__ . '/../models/MessageModel.php';
-require_once __DIR__ . '/../../fixmycity/controllers/AuthController.php';
+require_once __DIR__ . '/../../FixMyCity/user/AuthController.php';
 
 if (!function_exists('e')) {
     function e($value): string

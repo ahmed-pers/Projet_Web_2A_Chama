@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="fr" dir="ltr" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Aperçu - Lost & Found (mybledi)</title>
+  <link rel="icon" type="image/png" href="assets/mybledi.png">
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<header class="site-header">
+  <div class="topbar">
+    <a class="brand" href="#">
+      <img class="brand-logo" src="assets/mybledi.png" alt="mybledi logo">
+      <span class="brand-text">
+        <strong>mybledi</strong>
+        <small>MAKE MY COUNTRY SMART</small>
+      </span>
+    </a>
+    <button class="menu-toggle" id="menuToggle" aria-label="Menu">&#9776;</button>
+    <div class="nav-wrap" id="navWrap">
+      <nav class="main-nav" aria-label="Main navigation">
+        <a href="#" class="active">Accueil</a>
+        <a href="#">Voir les objets</a>
+        <a href="#">Signaler un objet perdu</a>
+        <a href="#">Signaler un objet trouvé</a>
+      </nav>
+      <div class="controls">
+        <div class="lang-switch" aria-label="Langue">
+          <a href="#">EN</a>
+          <a class="active" href="#">FR</a>
+          <a href="#">عربي</a>
+        </div>
+        <button type="button" class="theme-toggle" id="themeToggle" data-dark="Mode sombre" data-light="Mode clair">Mode sombre</button>
+        <a class="link-muted" href="#">Connexion</a>
+        <a class="btn-small" href="#">Créer un compte</a>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main class="page-main">
+  <section class="hero">
+    <div class="hero-inner">
+      <div class="hero-copy">
+        <p class="eyebrow">mybledi • MAKE MY COUNTRY SMART</p>
+        <h1>Retrouvez ce que vous avez perdu. Aidez les autres à retrouver le leur.</h1>
+        <p class="hero-text">Signalez un objet perdu ou trouvé en quelques secondes, consultez les annonces et contactez les personnes par message.</p>
+        <div class="hero-actions">
+          <a class="btn" href="#">Signaler un objet perdu</a>
+          <a class="btn-secondary" href="#">Signaler un objet trouvé</a>
+        </div>
+      </div>
+      <div class="hero-panel">
+        <div class="hero-panel-card">
+          <p class="panel-label">Actions rapides</p>
+          <a class="panel-link" href="#"><span>🔎</span> Voir les objets</a>
+          <a class="panel-link" href="#"><span>📣</span> Signaler un objet perdu</a>
+          <a class="panel-link" href="#"><span>🤝</span> Signaler un objet trouvé</a>
+          <a class="panel-link" href="#"><span>👤</span> Créer un compte</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="stats-grid">
+      <div class="stat-card"><span class="stat-icon">📋</span><div><strong>3</strong><p>Total signalements</p></div></div>
+      <div class="stat-card"><span class="stat-icon lost">!</span><div><strong>2</strong><p>Objets perdus</p></div></div>
+      <div class="stat-card"><span class="stat-icon found">✓</span><div><strong>1</strong><p>Objets trouvés</p></div></div>
+      <div class="stat-card"><span class="stat-icon returned">↺</span><div><strong>1</strong><p>Objets rendus</p></div></div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="section-head row-between">
+      <div>
+        <p class="eyebrow">Voir les objets</p>
+        <h2>Derniers objets signalés</h2>
+        <p class="muted">Les signalements récents de la communauté.</p>
+      </div>
+      <a class="btn-secondary" href="#">Voir les objets</a>
+    </div>
+
+    <form class="search-bar" onsubmit="return false;">
+      <input type="text" placeholder="Rechercher par titre, lieu, catégorie...">
+      <select><option>Toutes les catégories</option><option>Electronics</option><option>Documents</option><option>Bags</option></select>
+      <select><option>Tous</option><option>Perdu</option><option>Trouvé</option></select>
+      <button class="btn" type="button">Rechercher</button>
+    </form>
+
+    <div class="cards-grid">
+      <article class="item-card">
+        <div class="card-top">
+          <span class="badge found">Trouvé</span>
+          <span class="status active">Actif</span>
+        </div>
+        <p class="category-label">Electronics</p>
+        <h3><a href="#">Black phone</a></h3>
+        <p class="meta"><span>📍 Main hall</span> <span>📅 2026-12-06</span></p>
+        <p class="desc">Black smartphone found near the entrance.</p>
+        <div class="card-bottom"><span class="contact-mini">Signalé par: Sara Trabelsi</span></div>
+        <div class="actions"><a class="btn-small" href="#">Voir détails</a></div>
+      </article>
+
+      <article class="item-card">
+        <div class="card-top">
+          <span class="badge lost">Perdu</span>
+          <span class="status active">Actif</span>
+        </div>
+        <p class="category-label">Bags</p>
+        <h3><a href="#">Blue backpack</a></h3>
+        <p class="meta"><span>📍 Library</span> <span>📅 2026-12-05</span></p>
+        <p class="desc">Blue backpack with notebooks inside.</p>
+        <div class="card-bottom"><span class="contact-mini">Signalé par: Ahmed Ben Ali</span></div>
+        <div class="actions"><a class="btn-small" href="#">Voir détails</a></div>
+      </article>
+
+      <article class="item-card">
+        <div class="card-top">
+          <span class="badge lost">Perdu</span>
+          <span class="status returned">Rendu</span>
+        </div>
+        <p class="category-label">Documents</p>
+        <h3><a href="#">Student card</a></h3>
+        <p class="meta"><span>📍 Cafeteria</span> <span>📅 2026-12-04</span></p>
+        <p class="desc">Student card with name on it.</p>
+        <div class="card-bottom"><span class="contact-mini">Signalé par: Ahmed Ben Ali</span></div>
+        <div class="actions"><a class="btn-small" href="#">Voir détails</a></div>
+      </article>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="section-head">
+      <p class="eyebrow">Objets Perdus & Trouvés</p>
+      <h2>Comment ça marche ?</h2>
+    </div>
+    <div class="steps-grid">
+      <div class="step-card"><div class="step-num">1</div><h3>Signalez un objet</h3><p>Ajoutez les détails, le lieu et votre contact.</p></div>
+      <div class="step-card"><div class="step-num">2</div><h3>Consultez les annonces</h3><p>Recherchez les objets perdus et trouvés publiés.</p></div>
+      <div class="step-card"><div class="step-num">3</div><h3>Contactez et rendez</h3><p>Envoyez un message et aidez à rendre l'objet.</p></div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="footer-inner">
+    <div>
+      <div class="footer-brand">mybledi</div>
+      <p>MAKE MY COUNTRY SMART</p>
+    </div>
+    <div>
+      <p>Plateforme Smart Lost & Found.</p>
+      <p class="muted">© 2026 Objets Perdus & Trouvés</p>
+    </div>
+  </div>
+</footer>
+<script src="assets/app.js"></script>
+</body>
+</html>

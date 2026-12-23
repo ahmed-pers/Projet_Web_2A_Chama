@@ -12,7 +12,7 @@
       <li><a href="../backoffice/lost-and-found.php" aria-current="page">Lost and Found</a></li>
       <li><a href="../backoffice/smart-queue.html">Smart Queue</a></li>
       <li><a href="../backoffice/smart-sport.html">Smart Sport</a></li>
-      <li><a href="../backoffice/Smart_Vet.html">Smart Vet</a></li>
+      <li><a href="../smart-vet/backoffice/Smart_Vet.html">Smart Vet</a></li>
       <li><a href="../backoffice/transport.php">Transport</a></li>
     </ul>
   </nav>
