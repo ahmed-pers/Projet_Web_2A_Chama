@@ -36,6 +36,10 @@ $action = $_GET['action'] ?? 'auth';
 
 switch ($action) {
     case 'auth':
+        if (AuthController::isAuthenticated() && (($_GET['mode'] ?? 'login') === 'login')) {
+            header('Location: ../services.php');
+            exit;
+        }
         $mode = (string) ($_GET['mode'] ?? 'login');
         if (!in_array($mode, ['login', 'register', 'forgot', 'reset'], true)) $mode = 'login';
         $message = (string) ($_GET['message'] ?? '');
