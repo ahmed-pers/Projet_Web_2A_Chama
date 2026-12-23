@@ -83,6 +83,9 @@ switch ($action) {
     case 'report_delete':          // POST
         $reportController->deleteReport();
         break;
+    case 'location_picker':
+        require __DIR__ . '/views/frontoffice/location_picker.php';
+        break;
     case 'info':
         $reportController->showInfo();
         break;

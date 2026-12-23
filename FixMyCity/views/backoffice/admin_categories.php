@@ -2,10 +2,20 @@
 // View: display only. Escape every value with htmlspecialchars().
 // Expects: $categories (CategoryModel[]), $departments (array of id/name/contact_email), $pendingCount, $notice, $adminPage, $csrfToken
 ?>
-<?php require __DIR__ . '/partials/header.php'; ?>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CityFix – Admin categories</title>
+  <link rel="stylesheet" href="assets/css/admin.css">
+  <script src="assets/js/script.js" defer></script>
+</head>
+<body>
 
+  <?php require __DIR__ . '/partials/admin_sidebar.php'; ?>
 
-  <section id="content">
+  <main id="content">
 
     <header id="topbar">
       <h1>Categories</h1>
@@ -84,5 +94,8 @@
         </table>
       <?php endif; ?>
     </section>
-  </section>
-<?php require __DIR__ . '/partials/footer.php'; ?>
+
+  </main>
+
+</body>
+</html>

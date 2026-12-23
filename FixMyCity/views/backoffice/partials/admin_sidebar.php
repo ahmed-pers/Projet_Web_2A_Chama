@@ -7,8 +7,8 @@ $onReports = $adminPage === 'reports';
 
     <header>
       <a href="index.php?action=admin_reports">
-        <img src="assets/imgs/logo.png" alt="CityFix logo" width="32" height="32">
-        <span>CityFix admin</span>
+        <img src="assets/imgs/logo.png" alt="" width="36" height="36">
+        <span><span class="brand-b">Fix</span><span class="brand-l">MyCity</span> <small>Admin</small></span>
       </a>
     </header>
 
@@ -27,11 +27,13 @@ $onReports = $adminPage === 'reports';
     </nav>
 
     <footer id="admin-profile">
-      <img id="admin-photo" src="assets/imgs/avatar.png" alt="Admin picture" width="40" height="40">
       <p>
-        <strong id="admin-name"><?= e($_SESSION['username'] ?? '') ?></strong><br>
-        <a href="index.php?action=logout"><small>Log out</small></a>
+        <strong id="admin-name"><?= e($_SESSION['username'] ?? '') ?></strong>
       </p>
+      <form action="index.php?action=admin_logout" method="post">
+        <input type="hidden" name="csrf_token" value="<?= e($csrfToken ?? '') ?>">
+        <button type="submit" class="logout">Log out</button>
+      </form>
     </footer>
 
   </aside>
