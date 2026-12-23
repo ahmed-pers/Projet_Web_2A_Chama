@@ -4,12 +4,26 @@
 $currentPage = $mine ? 'mine' : 'reports';
 $statusLabels = ['pending' => 'Pending', 'in_progress' => 'In progress', 'resolved' => 'Resolved'];
 ?>
-<?php require __DIR__ . '/partials/header.php'; ?>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CityFix – <?= $mine ? 'My reports' : 'All reports' ?></title>
+  <link rel="stylesheet" href="assets/css/style.css">
+  <script src="assets/js/theme.js"></script>
+  <script src="assets/js/script.js" defer></script>
+</head>
+<body>
 
+  <?php require __DIR__ . '/partials/navbar.php'; ?>
 
-  <section id="content">
-    <header>
-      <h1><?= $mine ? 'My reports' : 'All reports' ?></h1>
+  <div class="page">
+
+  <main id="content">
+    <header class="page-head">
+      <p class="eyebrow"><?= $mine ? 'Your space' : 'Community' ?></p>
+      <h1><?= $mine ? 'My' : 'All' ?> <span class="accent">reports</span></h1>
       <p><?= $mine ? 'Follow what happened to the problems you reported.' : 'Problems reported by all citizens.' ?></p>
     </header>
 
@@ -50,6 +64,10 @@ $statusLabels = ['pending' => 'Pending', 'in_progress' => 'In progress', 'resolv
         <?php endforeach; ?>
       </ul>
     <?php endif; ?>
-  </section>
+  </main>
 
-  <?php require __DIR__ . '/partials/footer.php'; ?>
+  <?php require __DIR__ . '/partials/right_panel.php'; ?>
+
+  </div>
+</body>
+</html>

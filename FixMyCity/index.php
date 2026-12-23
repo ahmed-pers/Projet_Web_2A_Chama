@@ -18,11 +18,13 @@ if (isset($_SESSION['last_activity']) && (time() - $_SESSION['last_activity'] > 
 $_SESSION['last_activity'] = time();
 
 // 3. HTTP security headers
-header('X-Frame-Options: DENY');
+$isMapPage = ($_GET['action'] ?? '') === 'location_picker';
+header($isMapPage ? 'X-Frame-Options: SAMEORIGIN' : 'X-Frame-Options: DENY');
 header('X-Content-Type-Options: nosniff');
 header('Referrer-Policy: strict-origin-when-cross-origin');
 // Keep page resources local and block embedding; this app uses server-rendered forms.
-header("Content-Security-Policy: default-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:");
+header("Content-Security-Policy: default-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:"
+    . ($isMapPage ? " https://tile.openstreetmap.org; connect-src 'self' https://nominatim.openstreetmap.org" : ''));
 
 // 4. Controllers
 require_once __DIR__ . '/user/AuthController.php';
@@ -82,6 +84,9 @@ switch ($action) {
         break;
     case 'report_delete':          // POST
         $reportController->deleteReport();
+        break;
+    case 'location_picker':
+        require __DIR__ . '/views/frontoffice/location_picker.php';
         break;
     case 'info':
         $reportController->showInfo();
