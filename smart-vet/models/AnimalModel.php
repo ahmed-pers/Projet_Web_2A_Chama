@@ -32,21 +32,20 @@ class AnimalModel
         $sql = 'INSERT INTO animal
                     (nom, type, race, age, notes, photo, nom_proprietaire, email_proprietaire, telephone_proprietaire)
                 VALUES
-                    (:nom, :type, :race, :age, :notes, :photo, :nom_proprietaire, :email_proprietaire, :telephone_proprietaire)
-                RETURNING id_animal INTO :new_id';
+                    (:nom, :type, :race, :age, :notes, :photo, :nom_proprietaire, :email_proprietaire, :telephone_proprietaire)';
         $stmt = $this->pdo->prepare($sql);
-        $stmt->bindValue('nom', $d['nom']);
-        $stmt->bindValue('type', $d['type']);
-        $stmt->bindValue('race', $d['race']);
-        $stmt->bindValue('age', $d['age']);
-        $stmt->bindValue('notes', $d['notes']);
-        $stmt->bindValue('photo', $d['photo']);
-        $stmt->bindValue('nom_proprietaire', $d['nom_proprietaire']);
-        $stmt->bindValue('email_proprietaire', $d['email_proprietaire']);
-        $stmt->bindValue('telephone_proprietaire', $d['telephone_proprietaire']);
-        $stmt->bindParam('new_id', $newId, PDO::PARAM_INT, 10);
-        $stmt->execute();
-        return (int) $newId;
+        $stmt->execute([
+            'nom' => $d['nom'],
+            'type' => $d['type'],
+            'race' => $d['race'],
+            'age' => $d['age'],
+            'notes' => $d['notes'],
+            'photo' => $d['photo'] ?? null,
+            'nom_proprietaire' => $d['nom_proprietaire'],
+            'email_proprietaire' => $d['email_proprietaire'],
+            'telephone_proprietaire' => $d['telephone_proprietaire'],
+        ]);
+        return (int) $this->pdo->lastInsertId();
     }
 
     public function update(int $id, array $d): void
@@ -64,7 +63,7 @@ class AnimalModel
             'race' => $d['race'],
             'age' => $d['age'],
             'notes' => $d['notes'],
-            'photo' => $d['photo'],
+            'photo' => $d['photo'] ?? null,
             'nom_proprietaire' => $d['nom_proprietaire'],
             'email_proprietaire' => $d['email_proprietaire'],
             'telephone_proprietaire' => $d['telephone_proprietaire'],

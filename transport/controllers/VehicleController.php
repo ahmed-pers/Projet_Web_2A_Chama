@@ -42,13 +42,28 @@ class VehicleController
             }
             if ($action === 'pay_demo') {
                 $name = trim((string) ($_POST['payer_name'] ?? ''));
-                $phone = trim((string) ($_POST['payer_phone'] ?? ''));
+                $phoneRaw = trim((string) ($_POST['payer_phone'] ?? ''));
                 $rentalId = filter_input(INPUT_POST, 'rental_id', FILTER_VALIDATE_INT) ?: 0;
-                if ($rentalId < 1 || $name === '' || mb_strlen($name) > 100 || !preg_match('/^\+?[0-9 ]{8,16}$/', $phone)) {
-                    header('Location: transport.php?action=payment&rental_id=' . $rentalId . '&notice=payment_invalid');
-                    exit;
+                $paymentRental = $rentalId > 0 ? $this->vehicles->pendingRental($rentalId, $userId) : null;
+                if (!$paymentRental) {
+                    $this->redirectFront('payment_missing');
                 }
-                $reference = $this->vehicles->completeDemoPayment($rentalId, $userId, $name, preg_replace('/\s+/', '', $phone));
+                $paymentAmount = (float) $paymentRental['price_per_day'] * (int) $paymentRental['rental_days'];
+                $phone = self::normalizeD17Phone($phoneRaw);
+                $paymentError = '';
+                if ($name === '' || mb_strlen($name) > 100) {
+                    $paymentError = 'Enter the payer name (100 characters maximum).';
+                } elseif ($phone === null) {
+                    $paymentError = 'Enter a valid D17 wallet number: 8 Tunisian mobile digits starting with 2 (optionally with +216), e.g. 20 000 000.';
+                }
+                if ($paymentError !== '') {
+                    http_response_code(422);
+                    $payerName = $name;
+                    $payerPhone = $phoneRaw;
+                    require __DIR__ . '/../views/frontoffice/payment.php';
+                    return;
+                }
+                $reference = $this->vehicles->completeDemoPayment($rentalId, $userId, $name, $phone);
                 if ($reference === null) {
                     $this->redirectFront('payment_missing');
                 }
@@ -72,7 +87,9 @@ class VehicleController
             $paymentRental = $rentalId > 0 ? $this->vehicles->pendingRental($rentalId, $userId) : null;
             if (!$paymentRental) { $this->redirectFront('payment_missing'); }
             $paymentAmount = (float) $paymentRental['price_per_day'] * (int) $paymentRental['rental_days'];
-            $paymentError = (($_GET['notice'] ?? '') === 'payment_invalid') ? 'Enter a name and a valid demo D17 wallet phone number.' : '';
+            $paymentError = (($_GET['notice'] ?? '') === 'payment_invalid') ? 'Enter a name and a valid D17 wallet number (8 Tunisian mobile digits starting with 2).' : '';
+            $payerName = (string) $paymentRental['username'];
+            $payerPhone = '';
             require __DIR__ . '/../views/frontoffice/payment.php';
             return;
         }
@@ -84,7 +101,8 @@ class VehicleController
             return;
         }
         $vehicles = $this->vehicles->all(true);
-        $mapStores = $this->mapStores($vehicles);
+        $shops = $this->vehicles->shops();
+        $mapStores = $this->mapStores($vehicles, $shops);
         $rentals = $userId > 0 ? $this->vehicles->activeRentals($userId) : [];
         $notices = [
             'returned' => ['success', 'Vehicle marked as returned.'],
@@ -171,6 +189,19 @@ class VehicleController
         return htmlspecialchars((string) $value, ENT_QUOTES, 'UTF-8');
     }
 
+    /** Validates a Tunisian D17 wallet number server-side and returns its 8-digit local form. */
+    private static function normalizeD17Phone(string $raw): ?string
+    {
+        $clean = preg_replace('/[\s.\-]/', '', trim($raw)) ?? '';
+        if (!preg_match('/^\+?[0-9]+$/', $clean)) {
+            return null;
+        }
+        if (preg_match('/^(?:\+?216|00216)?(2[0-9]{7})$/', $clean, $matches)) {
+            return $matches[1];
+        }
+        return null;
+    }
+
     public static function csrfToken(): string
     {
         if (empty($_SESSION['transport_csrf'])) $_SESSION['transport_csrf'] = bin2hex(random_bytes(32));
@@ -217,7 +248,7 @@ class VehicleController
         return [$vehicle, $errors];
     }
 
-    private function mapStores(array $vehicles): array
+    private function mapStores(array $vehicles, array $shops = []): array
     {
         $cities = [
             'tunis centre' => [36.8008, 10.1800], 'tunis' => [36.8065, 10.1815],
@@ -229,6 +260,21 @@ class VehicleController
             'ariana' => [36.8625, 10.1956], 'ben arous' => [36.7531, 10.2189],
         ];
         $stores = [];
+        foreach ($shops as $shop) {
+            $name = trim((string) $shop['name']);
+            $key = mb_strtolower($name);
+            $stores[$key] = [
+                'name' => $name,
+                'city' => (string) ($shop['city'] ?? ''),
+                'address' => (string) ($shop['address'] ?? ''),
+                'phone' => (string) ($shop['phone'] ?? ''),
+                'hours' => (string) ($shop['hours'] ?? ''),
+                'available' => 0,
+                'lat' => is_numeric($shop['latitude'] ?? null) ? (float) $shop['latitude'] : null,
+                'lng' => is_numeric($shop['longitude'] ?? null) ? (float) $shop['longitude'] : null,
+                'precision' => 'Exact store coordinates',
+            ];
+        }
         foreach ($vehicles as $vehicle) {
             $storeName = trim((string) $vehicle['location']);
             $key = mb_strtolower($storeName);
@@ -239,8 +285,11 @@ class VehicleController
                     if ($key === $city || str_contains($key, $city)) { $coords = $cityCoords; break; }
                 }
             }
-            if (!isset($stores[$key])) $stores[$key] = ['name' => $storeName, 'available' => 0, 'lat' => $coords[0] ?? null, 'lng' => $coords[1] ?? null, 'precision' => $exact ? 'Exact store coordinates' : 'Approximate city-center location'];
-            elseif ($exact && $stores[$key]['precision'] !== 'Exact store coordinates') { $stores[$key]['lat'] = $coords[0]; $stores[$key]['lng'] = $coords[1]; $stores[$key]['precision'] = 'Exact store coordinates'; }
+            if (!isset($stores[$key])) {
+                $stores[$key] = ['name' => $storeName, 'city' => '', 'address' => '', 'phone' => '', 'hours' => '', 'available' => 0, 'lat' => $coords[0] ?? null, 'lng' => $coords[1] ?? null, 'precision' => $exact ? 'Exact store coordinates' : 'Approximate city-center location'];
+            } elseif ($exact && $stores[$key]['precision'] !== 'Exact store coordinates') {
+                $stores[$key]['lat'] = $coords[0]; $stores[$key]['lng'] = $coords[1]; $stores[$key]['precision'] = 'Exact store coordinates';
+            }
             $stores[$key]['available']++;
         }
         return array_values($stores);

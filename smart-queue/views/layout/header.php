@@ -41,7 +41,7 @@ $themeToggle = function () {
         // Applique le thème enregistré avant le premier affichage (pas de flash).
         (function () {
             try {
-                if (localStorage.getItem('sq-theme') === 'dark') {
+                if (localStorage.getItem('mb-theme') === 'dark') {
                     document.documentElement.setAttribute('data-theme', 'dark');
                 }
             } catch (error) {
@@ -56,9 +56,9 @@ $themeToggle = function () {
 <?php if ($showAdminShell): ?>
     <div class="admin-shell">
         <aside class="sidebar">
-            <a class="brand" href="<?= BASE_URL ?>/index.php">
-                <img class="brand-logo" src="<?= BASE_URL ?>/assets/img/logo.png" alt="">
-                Smart<span>Queue</span>
+            <a class="brand" href="../services.php">
+                <img class="brand-logo" src="../assets/img/mybledi.png" alt="MyBledi">
+                MyBledi
             </a>
             <p class="sidebar-caption"><?= e(t('adminnav.caption')) ?></p>
 
@@ -106,35 +106,41 @@ $themeToggle = function () {
 <?php else: ?>
     <header class="site-header">
         <div class="container header-inner">
-            <a class="brand" href="<?= BASE_URL ?>/index.php">
-                <img class="brand-logo" src="<?= BASE_URL ?>/assets/img/logo.png" alt="">
-                Smart<span>Queue</span>
+            <a class="brand" href="../services.php">
+                <img class="brand-logo" src="../assets/img/mybledi.png" alt="MyBledi">
+                MyBledi
             </a>
 
             <nav class="main-nav">
                 <?php if ($isAdminArea): ?>
+                    <a href="<?= BASE_URL ?>/index.php?url=admin/dashboard"><?= e(t('adminnav.dashboard')) ?></a>
+                    <a href="<?= BASE_URL ?>/index.php?url=admin/services"><?= e(t('adminnav.services')) ?></a>
+                    <a href="<?= BASE_URL ?>/index.php?url=admin/tickets"><?= e(t('adminnav.tickets')) ?></a>
+                    <a href="<?= BASE_URL ?>/index.php?url=admin/users"><?= e(t('adminnav.users')) ?></a>
                     <a href="<?= BASE_URL ?>/index.php"><?= e(t('nav.backToSite')) ?></a>
                 <?php else: ?>
                     <a href="<?= BASE_URL ?>/index.php"><?= e(t('nav.home')) ?></a>
                     <a href="<?= BASE_URL ?>/index.php?url=queue/status"><?= e(t('nav.track')) ?></a>
-
+                    <a href="<?= BASE_URL ?>/index.php?url=queue/take"><?= e(t('nav.take')) ?></a>
                     <?php if ($isUserLogged): ?>
                         <a class="nav-user" href="<?= BASE_URL ?>/index.php?url=user/profile"><?= e(t('nav.myTickets')) ?></a>
-                        <span class="nav-user-name"><?= e(t('nav.hello', ['name' => $firstName])) ?></span>
                         <a class="nav-logout" href="<?= BASE_URL ?>/index.php?url=user/logout"><?= e(t('nav.logout')) ?></a>
-                    <?php else: ?>
-                        <a class="nav-user" href="<?= BASE_URL ?>/index.php?url=user/login"><?= e(t('nav.login')) ?></a>
-                        <a class="nav-signup" href="<?= BASE_URL ?>/index.php?url=user/register"><?= e(t('nav.register')) ?></a>
                     <?php endif; ?>
-
-                    <a class="nav-cta" href="<?= BASE_URL ?>/index.php?url=queue/take"><?= e(t('nav.take')) ?></a>
-
                     <?php if ($isAdminLogged): ?>
                         <a class="nav-admin" href="<?= BASE_URL ?>/index.php?url=admin/dashboard"><?= e(t('nav.backOffice')) ?></a>
-                    <?php elseif (!$isUserLogged): ?>
-                        <a class="nav-admin" href="<?= BASE_URL ?>/index.php?url=admin/login"><?= e(t('nav.admin')) ?></a>
                     <?php endif; ?>
                 <?php endif; ?>
+                <details class="services-menu">
+                    <summary>Other services</summary>
+                    <div class="services-menu-list">
+                        <a href="../FixMyCity/index.php?action=report_form">FixMyCity</a>
+                        <a href="../lost-and-found/index.php?action=dashboard">Lost &amp; Found</a>
+                        <a href="../frontoffice/smart-sport.php">Smart Sport</a>
+                        <a href="../smart-vet/frontoffice/smart-vet.php">Smart Vet</a>
+                        <a href="../frontoffice/transport.php">Transport</a>
+                        <a href="../services.php">All services</a>
+                    </div>
+                </details>
             </nav>
 
             <div class="header-tools">

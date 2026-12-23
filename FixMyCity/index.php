@@ -37,7 +37,8 @@ $action = $_GET['action'] ?? 'auth';
 switch ($action) {
     case 'auth':
         if (AuthController::isAuthenticated() && (($_GET['mode'] ?? 'login') === 'login')) {
-            header('Location: ../services.php');
+            $return = AuthController::safeReturn((string) ($_GET['next'] ?? ''));
+            header('Location: ' . ($return !== '' ? $return : '../services.php'));
             exit;
         }
         $mode = (string) ($_GET['mode'] ?? 'login');

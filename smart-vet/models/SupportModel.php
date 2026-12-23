@@ -25,26 +25,25 @@ class SupportModel
 
     public function create(array $d): int
     {
-        $sql = 'INSERT INTO ticket_support (nom, contact_method, email, telephone, sujet, message)
-                VALUES (:nom, :contact_method, :email, :telephone, :sujet, :message)
-                RETURNING id_ticket INTO :new_id';
+        $sql = 'INSERT INTO ticket_support (nom, contact_method, email, telephone, sujet, message, statut, date_ticket)
+                VALUES (:nom, :contact_method, :email, :telephone, :sujet, :message, \'open\', CURDATE())';
         $stmt = $this->pdo->prepare($sql);
-        $stmt->bindValue('nom', $d['nom']);
-        $stmt->bindValue('contact_method', $d['contact_method']);
-        $stmt->bindValue('email', $d['email']);
-        $stmt->bindValue('telephone', $d['telephone']);
-        $stmt->bindValue('sujet', $d['sujet']);
-        $stmt->bindValue('message', $d['message']);
-        $stmt->bindParam('new_id', $newId, PDO::PARAM_INT, 10);
-        $stmt->execute();
-        return (int) $newId;
+        $stmt->execute([
+            'nom' => $d['nom'],
+            'contact_method' => $d['contact_method'],
+            'email' => $d['email'],
+            'telephone' => $d['telephone'],
+            'sujet' => $d['sujet'],
+            'message' => $d['message'],
+        ]);
+        return (int) $this->pdo->lastInsertId();
     }
 
     public function reply(int $id, string $reponse): void
     {
         $stmt = $this->pdo->prepare(
             "UPDATE ticket_support
-             SET reponse = :reponse, date_reponse = SYSDATE, statut = 'closed'
+             SET reponse = :reponse, date_reponse = NOW(), statut = 'closed'
              WHERE id_ticket = :id"
         );
         $stmt->execute(['reponse' => $reponse, 'id' => $id]);

@@ -34,8 +34,8 @@
             <input type="hidden" name="csrf_token" value="<?= VehicleController::escape(VehicleController::csrfToken()) ?>">
             <input type="hidden" name="action" value="pay_demo">
             <input type="hidden" name="rental_id" value="<?= (int) $paymentRental['id'] ?>">
-            <div class="field"><label for="payer-name">Payer name</label><input id="payer-name" name="payer_name" maxlength="100" required value="<?= VehicleController::escape($paymentRental['username']) ?>"></div>
-            <div class="field"><label for="payer-phone">D17 wallet phone number (sample)</label><input id="payer-phone" name="payer_phone" type="tel" inputmode="tel" pattern="\+?[0-9 ]{8,16}" placeholder="e.g. 20 000 000" required></div>
+            <div class="field"><label for="payer-name">Payer name</label><input id="payer-name" name="payer_name" maxlength="100" required value="<?= VehicleController::escape($payerName) ?>"></div>
+            <div class="field"><label for="payer-phone">D17 wallet phone number (sample)</label><input id="payer-phone" name="payer_phone" type="tel" inputmode="tel" pattern="(?:(?:\+216|216|00216)[ .\-]?)?2(?:[ .\-]?[0-9]){7}" title="8 Tunisian mobile digits starting with 2, optionally prefixed with +216, e.g. 20 000 000" placeholder="e.g. 20 000 000" value="<?= VehicleController::escape($payerPhone) ?>" required></div>
             <p class="results-count">Use fictional sample details. No wallet password, PIN, or OTP is requested.</p>
             <button class="button" type="submit">Simulate D17 payment · <?= VehicleController::escape(number_format($paymentAmount, 2)) ?> TND</button>
           </form>

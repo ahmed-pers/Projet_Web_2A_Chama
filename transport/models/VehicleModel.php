@@ -13,6 +13,11 @@ class VehicleModel
         return $this->db->query($sql)->fetchAll();
     }
 
+    public function shops(): array
+    {
+        return $this->db->query('SELECT * FROM transport_shop ORDER BY id ASC')->fetchAll();
+    }
+
     public function find(int $id): ?array
     {
         $stmt = $this->db->prepare('SELECT * FROM rental_vehicle WHERE id = :id');

@@ -1,124 +1,20 @@
-﻿<!doctype html>
+﻿<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Transport Admin | City Services</title>
-  <link rel="stylesheet" href="../transport/assets/css/transport.css">
+  <meta http-equiv="refresh" content="0; url=transport.php">
+  <title>Transport Administration | Chama</title>
+  <style>body{margin:0;min-height:100vh;display:grid;place-items:center;font-family:"DM Sans","Segoe UI",Arial,sans-serif;background:#f7f8fc;color:#17243b}.card{text-align:center;padding:32px;background:#fff;border:1px solid #e6eaf2;border-radius:18px;box-shadow:0 12px 30px rgba(15,23,42,.07);max-width:420px}h1{margin:0 0 8px;font-size:24px}p{margin:0 0 18px;color:#66758b}a{display:inline-block;padding:12px 20px;border-radius:10px;background:#4f5fe0;color:#fff;text-decoration:none;font-weight:700}</style>
 </head>
 <body>
-  <div class="app-shell">
-    <aside class="sidebar">
-      <a class="brand" href="../services.php"><span class="brand-mark">&#9670;</span> City Services</a>
-      <div>
-        <div class="nav-label">Transport</div>
-        <nav class="side-nav">
-          <a href="../frontoffice/transport.html">Browse vehicles</a>
-          <a href="transport.html" aria-current="page">Manage vehicles</a>
-          <a href="../services.php">All services</a>
-        </nav>
-      </div>
-      <div class="sidebar-note"><strong>Fleet management</strong>Add listings, update availability, and keep rental details accurate.</div>
-    </aside>
-
-    <main class="workspace">
-      <div class="topbar">
-        <span class="breadcrumb">Transport / Admin</span>
-        <a class="topbar-label" href="../frontoffice/transport.html">View public catalog &rarr;</a>
-      </div>
-
-      <header class="page-heading">
-        <span class="eyebrow">Fleet control</span>
-        <h1>Manage vehicles</h1>
-        <p>Add listings, edit details, change availability, or remove vehicles.</p>
-      </header>
-
-      <div id="notice" aria-live="polite"></div>
-
-      <div class="admin-layout">
-        <section class="section panel" style="padding:20px">
-          <div class="section-heading">
-            <h2>Vehicle listings</h2>
-            <span class="results-count" id="count"></span>
-          </div>
-          <div class="table-wrap">
-            <table class="data-table">
-              <thead><tr><th>Vehicle</th><th>Type / location</th><th>Price / day</th><th>Status</th><th>Actions</th></tr></thead>
-              <tbody id="rows"></tbody>
-            </table>
-          </div>
-        </section>
-
-        <section class="panel form-panel" id="vehicle-form">
-          <div class="section-heading">
-            <h2 id="title">Add a vehicle</h2>
-            <button id="cancel" class="button secondary" type="button" hidden>Cancel</button>
-          </div>
-          <form id="form">
-            <input id="id" type="hidden">
-            <div class="form-grid">
-              <div class="field wide"><label for="name">Make and model</label><input id="name" maxlength="100" required placeholder="e.g. Toyota Corolla"></div>
-              <div class="field"><label for="type">Vehicle type</label><select id="type" required><option value="">Choose type</option><option>Car</option><option>SUV</option><option>Van</option><option>Motorcycle</option><option>Scooter</option><option>Bicycle</option></select></div>
-              <div class="field"><label for="location">Pickup location</label><input id="location" maxlength="100" required placeholder="e.g. Tunis Centre"></div>
-              <div class="field"><label for="price">Price per day (TND)</label><input id="price" type="number" min="1" step="0.01" required></div>
-              <div class="field"><label for="status">Availability</label><select id="status"><option value="available">Available</option><option value="rented">Rented</option><option value="maintenance">Maintenance</option></select></div>
-              <div class="field wide"><label for="details">Details</label><textarea id="details" maxlength="255" rows="3" placeholder="A short description for renters"></textarea></div>
-            </div>
-            <div class="form-actions"><button class="button" type="submit" id="save">Add vehicle</button></div>
-          </form>
-        </section>
-      </div>
-    </main>
+  <div class="card">
+    <p><strong>Chama</strong> · Transport</p>
+    <h1>Opening Transport Administration</h1>
+    <p>You are being redirected to the transport administration page.</p>
+    <a href="transport.php">Open administration</a>
   </div>
-
-  <script>
-    (() => {
-      const KEY = 'city-transport-vehicles-v1';
-      const seed = [
-        { id: 3, name: 'Peugeot 3008', type: 'SUV', location: 'Sousse', details: 'Spacious family SUV with air conditioning.', price: 135, status: 'available' },
-        { id: 2, name: 'Yamaha NMAX', type: 'Scooter', location: 'La Marsa', details: 'Fuel-efficient scooter, helmet included.', price: 45, status: 'available' },
-        { id: 1, name: 'Toyota Corolla', type: 'Car', location: 'Tunis Centre', details: 'Comfortable air-conditioned sedan for city trips.', price: 95, status: 'available' }
-      ];
-      const $ = id => document.getElementById(id);
-      const form = $('form');
-      const read = () => { try { return JSON.parse(localStorage.getItem(KEY)) || seed; } catch { return seed; } };
-      const write = data => { localStorage.setItem(KEY, JSON.stringify(data)); render(); };
-      const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-      const notify = msg => { $('notice').innerHTML = `<p class="alert">${msg}</p>`; setTimeout(() => $('notice').replaceChildren(), 2500); };
-      function render() {
-        const data = read();
-        $('count').textContent = `${data.length} total`;
-        $('rows').innerHTML = data.sort((a, b) => b.id - a.id).map(v => `
-          <tr>
-            <td><strong>${esc(v.name)}</strong><br><span class="results-count">#${v.id}</span></td>
-            <td>${esc(v.type)}<br><span class="results-count">${esc(v.location)}</span></td>
-            <td>${Number(v.price).toFixed(2)} TND</td>
-            <td><select class="status-select ${esc(v.status)}" data-status="${v.id}" aria-label="Availability">${['available','rented','maintenance'].map(s => `<option value="${s}" ${s===v.status?'selected':''}>${s[0].toUpperCase()+s.slice(1)}</option>`).join('')}</select></td>
-            <td><div class="table-actions"><button class="button secondary" data-edit="${v.id}">Edit</button><button class="button danger" data-delete="${v.id}">Delete</button></div></td>
-          </tr>`).join('') || '<tr><td colspan="5">No vehicles added yet.</td></tr>';
-        $('rows').querySelectorAll('[data-edit]').forEach(btn => btn.onclick = () => edit(Number(btn.dataset.edit)));
-        $('rows').querySelectorAll('[data-delete]').forEach(btn => btn.onclick = () => del(Number(btn.dataset.delete)));
-        $('rows').querySelectorAll('[data-status]').forEach(sel => sel.onchange = () => { const d = read(); const v = d.find(x => x.id === Number(sel.dataset.status)); v.status = sel.value; write(d); notify('Availability updated.'); });
-      }
-      function edit(id) {
-        const v = read().find(x => x.id === id); if (!v) return;
-        $('id').value = v.id; $('name').value = v.name; $('type').value = v.type; $('location').value = v.location;
-        $('price').value = v.price; $('status').value = v.status; $('details').value = v.details || '';
-        $('title').textContent = 'Edit vehicle'; $('save').textContent = 'Save changes'; $('cancel').hidden = false;
-        $('vehicle-form').scrollIntoView({ behavior: 'smooth' });
-      }
-      function reset() { form.reset(); $('id').value = ''; $('title').textContent = 'Add a vehicle'; $('save').textContent = 'Add vehicle'; $('cancel').hidden = true; }
-      function del(id) { const v = read().find(x => x.id === id); if (v && confirm(`Delete ${v.name}?`)) { write(read().filter(x => x.id !== id)); notify('Vehicle deleted.'); } }
-      form.onsubmit = e => {
-        e.preventDefault(); const d = read(); const id = Number($('id').value);
-        const v = { id: id || Date.now(), name: $('name').value.trim(), type: $('type').value, location: $('location').value.trim(), price: Number($('price').value), status: $('status').value, details: $('details').value.trim() };
-        if (id) { const i = d.findIndex(x => x.id === id); if (i >= 0) d[i] = v; } else d.push(v);
-        write(d); reset(); notify(id ? 'Vehicle updated.' : 'Vehicle added.');
-      };
-      $('cancel').onclick = reset;
-      window.addEventListener('storage', render);
-      render();
-    })();
-  </script>
+  <script>window.location.replace('transport.php');</script>
 </body>
 </html>
+

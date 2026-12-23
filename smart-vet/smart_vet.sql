@@ -1,4 +1,4 @@
-CREATE DATABASE IF NOT EXISTS smart_vet
+﻿CREATE DATABASE IF NOT EXISTS smart_vet
   CHARACTER SET utf8mb4
   COLLATE utf8mb4_general_ci;
 
@@ -27,6 +27,7 @@ CREATE TABLE veterinaire (
   specialite     VARCHAR(50),
   telephone      VARCHAR(20),
   email          VARCHAR(100),
+  photo          VARCHAR(255) NULL,
   id_ville       INT NOT NULL,
 
   CONSTRAINT fk_veterinaire_ville
@@ -41,6 +42,7 @@ CREATE TABLE animal (
   race                   VARCHAR(100),
   age                    INT,
   notes                  TEXT,
+  photo                  VARCHAR(255) NULL,
   nom_proprietaire       VARCHAR(100) NOT NULL,
   email_proprietaire     VARCHAR(100),
   telephone_proprietaire VARCHAR(20)
@@ -97,15 +99,21 @@ CREATE TABLE magasin (
 );
 
 CREATE TABLE ticket_support (
-  id_ticket   INT AUTO_INCREMENT PRIMARY KEY,
-  nom         VARCHAR(100),
-  email       VARCHAR(100),
-  message     TEXT NOT NULL,
-  statut      ENUM('open','closed') NOT NULL DEFAULT 'open',
-  date_ticket DATE,
-  id_rdv      INT NULL,
+  id_ticket      INT AUTO_INCREMENT PRIMARY KEY,
+  nom            VARCHAR(100),
+  contact_method VARCHAR(10) NOT NULL DEFAULT 'email',
+  email          VARCHAR(100),
+  telephone      VARCHAR(30),
+  sujet          VARCHAR(150),
+  message        TEXT NOT NULL,
+  reponse        TEXT,
+  statut         ENUM('open','closed') NOT NULL DEFAULT 'open',
+  date_ticket    DATE,
+  date_reponse   DATETIME NULL,
+  id_rdv         INT NULL,
 
   CONSTRAINT fk_ticket_rdv
     FOREIGN KEY (id_rdv) REFERENCES rendez_vous (id_rdv)
     ON DELETE SET NULL ON UPDATE CASCADE
 );
+

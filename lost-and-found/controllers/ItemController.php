@@ -65,7 +65,7 @@ class ItemController
 
     public function dashboard(): void
     {
-        AuthController::requireAuth();
+        // Public page: login required only for actions that need an account.
 
         $this->render('frontoffice/dashboard', [
             'currentPage' => 'dashboard',
@@ -78,7 +78,7 @@ class ItemController
 
     public function showReportForm(array $errors = [], array $old = []): void
     {
-        AuthController::requireAuth();
+        // Public page; submit requires login.
 
         $this->render('frontoffice/item_form', [
             'currentPage' => 'report_form',
@@ -140,7 +140,7 @@ class ItemController
 
     public function showItems(): void
     {
-        AuthController::requireAuth();
+        // Public page.
 
         $filters = [
             'q'      => trim((string) ($_GET['q'] ?? '')),
@@ -177,7 +177,7 @@ class ItemController
 
     public function showItemDetails(): void
     {
-        AuthController::requireAuth();
+        // Public page.
 
         $item = $this->findItem((int) ($_GET['id'] ?? 0));
         if ($item === null) {
@@ -842,3 +842,4 @@ class ItemController
         require __DIR__ . '/../views/' . $view . '.php';
     }
 }
+
