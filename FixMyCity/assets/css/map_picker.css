@@ -1,6 +1,6 @@
 /* Styles of the map shown inside the iframe (views/frontoffice/location_picker.php) */
-:root { color-scheme: light; --hint-bg: #ffffff; --hint-text: #10394f; --hint-line: #e1e8ed; }
-:root[data-theme="dark"] { color-scheme: dark; --hint-bg: #12303f; --hint-text: #e8f1f6; --hint-line: #24475b; }
+:root { color-scheme: light; --hint-bg: var(--surface, #fdfaf3); --hint-text: var(--ink, #10394f); --hint-line: var(--line-strong, #c9bda4); }
+:root[data-theme="dark"] { color-scheme: dark; --hint-bg: #1c242a; --hint-text: #eef2f4; --hint-line: #455862; }
 
 html, body { height: 100%; margin: 0; }
 body { position: relative; font-family: "Inter", "Segoe UI", system-ui, -apple-system, Roboto, Arial, sans-serif; }

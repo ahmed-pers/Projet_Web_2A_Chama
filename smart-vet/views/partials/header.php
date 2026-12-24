@@ -71,7 +71,6 @@ function langLink(string $code): string
           <a href="../../services.php">All services</a>
         </div>
       </details>
-      <a href="../backoffice/dashboard.php" class="nav-admin"><?= t('nav_admin') ?></a>
       <span class="lang-switch" aria-label="<?= t('language_label') ?>">
         <a class="lang-link <?= Translator::lang() === 'en' ? 'active' : '' ?>" href="<?= langLink('en') ?>">EN</a>
         <a class="lang-link <?= Translator::lang() === 'fr' ? 'active' : '' ?>" href="<?= langLink('fr') ?>">FR</a>

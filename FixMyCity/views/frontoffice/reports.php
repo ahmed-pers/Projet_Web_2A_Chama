@@ -4,23 +4,9 @@
 $currentPage = $mine ? 'mine' : 'reports';
 $statusLabels = ['pending' => 'Pending', 'in_progress' => 'In progress', 'resolved' => 'Resolved'];
 ?>
-<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>CityFix – <?= $mine ? 'My reports' : 'All reports' ?></title>
-  <link rel="stylesheet" href="assets/css/style.css">
-  <script src="assets/js/theme.js"></script>
-  <script src="assets/js/script.js" defer></script>
-</head>
-<body>
+<?php require __DIR__ . '/partials/header.php'; ?>
 
-  <?php require __DIR__ . '/partials/navbar.php'; ?>
-
-  <div class="page">
-
-  <main id="content">
+  <section id="content">
     <header class="page-head">
       <p class="eyebrow"><?= $mine ? 'Your space' : 'Community' ?></p>
       <h1><?= $mine ? 'My' : 'All' ?> <span class="accent">reports</span></h1>
@@ -64,10 +50,7 @@ $statusLabels = ['pending' => 'Pending', 'in_progress' => 'In progress', 'resolv
         <?php endforeach; ?>
       </ul>
     <?php endif; ?>
-  </main>
+  </section>
 
-  <?php require __DIR__ . '/partials/right_panel.php'; ?>
-
-  </div>
-</body>
-</html>
+  <script src="assets/js/script.js" defer></script>
+  <?php require __DIR__ . '/partials/footer.php'; ?>

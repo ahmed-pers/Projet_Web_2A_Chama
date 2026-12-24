@@ -47,7 +47,6 @@ $unread = $unread ?? 0;
             <a href="../services.php">All services</a>
           </div>
         </details>
-        <a class="nav-admin" href="index.php?action=admin_items">Back office</a>
         <?php if (!empty($_SESSION['user_id'])): ?>
           <a class="nav-user" href="index.php?action=logout">Log out</a>
         <?php else: ?>

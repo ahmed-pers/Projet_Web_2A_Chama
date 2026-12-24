@@ -6,24 +6,9 @@ $currentPage = 'report_form';
 $coordsMode = (($old['latitude'] ?? '') !== '' || ($old['longitude'] ?? '') !== '');
 $wantsDesc  = !empty($old['add_description']);
 ?>
-<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>CityFix – Report a problem</title>
-  <link rel="stylesheet" href="assets/css/style.css">
-  <script src="assets/js/theme.js"></script>
-  <script src="assets/js/script.js" defer></script>
-</head>
-<body>
+<?php require __DIR__ . '/partials/header.php'; ?>
 
-  <?php require __DIR__ . '/partials/navbar.php'; ?>
-
-  <div class="page">
-
-  <!-- ========== MIDDLE: MAIN (the form) ========== -->
-  <main id="content">
+  <section id="content">
     <header class="page-head">
       <p class="eyebrow">Citizen report</p>
       <h1>Report a <span class="accent">problem</span></h1>
@@ -125,10 +110,7 @@ $wantsDesc  = !empty($old['add_description']);
         <button type="reset">Clear</button>
       </div>
     </form>
-  </main>
+  </section>
 
-  <?php require __DIR__ . '/partials/right_panel.php'; ?>
-
-  </div>
-</body>
-</html>
+  <script src="assets/js/script.js" defer></script>
+  <?php require __DIR__ . '/partials/footer.php'; ?>

@@ -11,7 +11,7 @@
   <title>Choose a location</title>
   <link rel="stylesheet" href="assets/vendor/leaflet/leaflet.css">
   <link rel="stylesheet" href="assets/css/map_picker.css">
-  <script src="assets/js/theme.js"></script>
+  <script src="../assets/js/mb-tools.js"></script>
   <script src="assets/vendor/leaflet/leaflet.js" defer></script>
   <script src="assets/js/map_picker.js" defer></script>
 </head>

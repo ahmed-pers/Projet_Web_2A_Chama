@@ -35,9 +35,6 @@ $loggedIn = !empty($_SESSION['user_id']);
             <a href="../services.php">All services</a>
           </div>
         </details>
-        <?php if (!empty($_SESSION['role']) && $_SESSION['role'] === 'admin'): ?>
-          <a class="nav-admin" href="index.php?action=admin_reports">Back office</a>
-        <?php endif; ?>
         <?php if ($loggedIn): ?>
           <a class="nav-user" href="index.php?action=logout">Log out</a>
         <?php else: ?>
