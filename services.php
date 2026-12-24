@@ -138,7 +138,7 @@ $role = (string) ($_SESSION['role'] ?? '');
                     <a href="FixMyCity/index.php?action=admin_reports">FixMyCity administration <span>Review community reports and categories</span></a>
                     <a href="lost-and-found/index.php?action=admin_items">Lost &amp; Found administration <span>Manage items, categories and messages</span></a>
                     <a href="smart-queue/index.php?url=admin/dashboard">Smart Queue administration <span>Manage services, tickets and users</span></a>
-                    <a href="backoffice/smart-sport.html">Smart Sport administration <span>Manage users, players, stadiums and matches</span></a>
+                    <a href="backoffice/smart-sport.php">Smart Sport administration <span>Manage users, players, stadiums and matches</span></a>
                     <a href="smart-vet/backoffice/dashboard.php">Smart Vet administration <span>Manage pets, vets, appointments and messages</span></a>
                     <a href="backoffice/transport.php">Transport administration <span>Manage vehicles and rentals</span></a>
                 </div>
