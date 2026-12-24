@@ -50,8 +50,11 @@ $themeToggle = function () {
         })();
     </script>
     <link rel="stylesheet" href="<?= BASE_URL ?>/assets/css/style.css?v=15">
+    <?php if ($showAdminShell): ?>
+        <link rel="stylesheet" href="../assets/css/backoffice.css">
+    <?php endif; ?>
 </head>
-<body class="<?= $showAdminShell ? 'admin-body' : '' ?>">
+<body class="<?= $showAdminShell ? 'admin-body mb-backoffice' : '' ?>">
 
 <?php if ($showAdminShell): ?>
     <div class="admin-shell">
@@ -125,9 +128,6 @@ $themeToggle = function () {
                     <?php if ($isUserLogged): ?>
                         <a class="nav-user" href="<?= BASE_URL ?>/index.php?url=user/profile"><?= e(t('nav.myTickets')) ?></a>
                         <a class="nav-logout" href="<?= BASE_URL ?>/index.php?url=user/logout"><?= e(t('nav.logout')) ?></a>
-                    <?php endif; ?>
-                    <?php if ($isAdminLogged): ?>
-                        <a class="nav-admin" href="<?= BASE_URL ?>/index.php?url=admin/dashboard"><?= e(t('nav.backOffice')) ?></a>
                     <?php endif; ?>
                 <?php endif; ?>
                 <details class="services-menu">

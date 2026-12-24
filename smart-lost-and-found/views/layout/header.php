@@ -40,9 +40,6 @@ function page_start(string $title): void
         <a href="<?= h(item_url('create', 0, ['type' => 'found'])) ?>"<?= ($action === 'create' && (($_GET['type'] ?? '') === 'found')) ? ' class="active"' : '' ?>><?= h(t('report_found')) ?></a>
         <?php if ($u): ?>
           <a href="<?= h(item_url('my_items')) ?>"<?= $action === 'my_items' ? ' class="active"' : '' ?>><?= h(t('my_items')) ?></a>
-          <?php if (($u['role'] ?? '') === 'admin'): ?>
-            <a href="<?= h(item_url('admin')) ?>"<?= $action === 'admin' ? ' class="active"' : '' ?>><?= h(t('backoffice')) ?></a>
-          <?php endif; ?>
         <?php endif; ?>
       </nav>
 

@@ -36,7 +36,6 @@
             <a href="../services.php">All services</a>
           </div>
         </details>
-        <a class="nav-admin" href="../backoffice/transport.php">Manage vehicles</a>
       </nav>
       <?php $toolsBase = '../'; include dirname(__DIR__, 3) . '/assets/partials/header-tools.php'; ?>
     </div>

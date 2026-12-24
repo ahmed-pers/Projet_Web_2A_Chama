@@ -1,0 +1,431 @@
+/* ============================================================
+   MyBledi — shared back-office shell
+   Left sidebar + slightly darker warm palette (same layout family
+   as Smart Queue, a few shades deeper than the front office).
+   ============================================================ */
+
+body.mb-backoffice {
+  /* Sidebar / navigation */
+  --bo-deep: #0d3144;
+  --bo-deep-2: #0a2636;
+  --bo-nav-hover: #143f55;
+  --bo-nav-active: #1a4c64;
+  --bo-nav-text: #a9c4d4;
+
+  /* Warm surfaces — one notch darker than the front office */
+  --bo-paper: #eee8da;
+  --bo-surface: #f5f0e4;
+  --bo-subtle: #ede6d6;
+  --bo-line: #d4cab4;
+  --bo-line-strong: #bdb097;
+  --bo-ink: #0d3144;
+  --bo-ink-soft: #2c5065;
+  --bo-muted: #48606e;
+  --bo-gold: #b99646;
+  --bo-gold-bright: #dcc27c;
+  --bo-gold-strong: #8a6d31;
+  --bo-gold-ink: #705823;
+  --bo-gold-soft: #f1e7cf;
+  --bo-gold-line: #dbc9a0;
+
+  /* Map shared variables onto the slightly darker set */
+  --paper: var(--bo-paper);
+  --page-bg: var(--bo-paper);
+  --bg: var(--bo-paper);
+  --surface: var(--bo-surface);
+  --subtle: var(--bo-subtle);
+  --card: var(--bo-surface);
+  --panel: var(--bo-surface);
+  --panel-strong: var(--bo-subtle);
+  --surface-2: var(--bo-subtle);
+  --line: var(--bo-line);
+  --line-strong: var(--bo-line-strong);
+  --ink: var(--bo-ink);
+  --text: var(--bo-ink);
+  --ink-soft: var(--bo-ink-soft);
+  --muted: var(--bo-muted);
+  --deep: var(--bo-deep);
+  --primary: var(--bo-deep);
+  --blue: #14597f;
+  --blue-dark: #0f4766;
+  --accent: #1a709f;
+  --accent-dark: #14597f;
+  --accent-soft: #e2edf3;
+  --gold: var(--bo-gold);
+  --gold-dark: #9c7d36;
+  --gold-strong: var(--bo-gold-strong);
+  --gold-bright: var(--bo-gold-bright);
+  --gold-ink: var(--bo-gold-ink);
+  --gold-soft: var(--bo-gold-soft);
+  --gold-line: var(--bo-gold-line);
+  --on-gold: #0d3144;
+
+  margin: 0;
+  background: var(--bo-paper) !important;
+  background-attachment: fixed !important;
+  color: var(--bo-ink-soft);
+  font-family: 'DM Sans', 'Segoe UI', system-ui, -apple-system, Arial, sans-serif;
+}
+
+html[data-theme="dark"] body.mb-backoffice {
+  --bo-deep: #0a2432;
+  --bo-deep-2: #071b26;
+  --bo-nav-hover: #123548;
+  --bo-nav-active: #194359;
+  --bo-nav-text: #a9c4d4;
+  --bo-paper: #171d1f;
+  --bo-surface: #1f272a;
+  --bo-subtle: #252f33;
+  --bo-line: #334047;
+  --bo-line-strong: #44555e;
+  --bo-ink: #eef3f5;
+  --bo-ink-soft: #d2dde3;
+  --bo-muted: #a7b8c3;
+  --bo-gold-soft: #2c2618;
+  --bo-gold-ink: #e2c98c;
+  --bo-gold-line: #4b3f22;
+  --primary: #3a9ccc;
+  --blue: #2f85b2;
+  --accent: #3a9ccc;
+  --accent-dark: #2f85b2;
+  --accent-soft: #193440;
+}
+
+html:not([data-theme="dark"]) body.mb-backoffice .tag,
+html:not([data-theme="dark"]) body.mb-backoffice .badge {
+  background: var(--bo-gold-soft);
+  color: var(--bo-gold-ink);
+}
+
+html:not([data-theme="dark"]) body.mb-backoffice .tag.found {
+  background: var(--green-soft, #e7f5ec);
+  color: var(--green, #15803d);
+}
+
+/* ---------- Left sidebar shell ---------- */
+
+.admin-body.mb-backoffice {
+  background: var(--bo-paper) !important;
+}
+
+.admin-shell {
+  display: grid;
+  grid-template-columns: 250px minmax(0, 1fr);
+  min-height: 100vh;
+}
+
+.sidebar {
+  position: sticky;
+  top: 0;
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  padding: 26px 18px;
+  background: linear-gradient(180deg, var(--bo-deep), var(--bo-deep-2));
+  color: var(--bo-nav-text);
+  border-right: 1px solid rgba(255, 255, 255, 0.06);
+  overflow-y: auto;
+}
+
+.sidebar .brand {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  margin-bottom: 22px;
+  color: #fff;
+  font-size: 1.18rem;
+  font-weight: 800;
+}
+
+.sidebar .brand-logo {
+  width: 46px;
+  height: 46px;
+  object-fit: contain;
+  border-radius: 10px;
+  background: #fff;
+  padding: 3px;
+  flex: 0 0 auto;
+}
+
+.sidebar .brand span { color: var(--bo-gold-bright); }
+
+.sidebar-caption,
+.side-label {
+  margin: 0 0 10px 12px;
+  color: #8fb0c2;
+  font-size: 0.64rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.side-nav {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.side-nav a,
+.side-nav > ul a {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 10px 12px;
+  border-radius: 9px;
+  color: var(--bo-nav-text);
+  font-size: 0.89rem;
+  font-weight: 600;
+  text-decoration: none;
+  transition: background 0.15s ease, color 0.15s ease;
+}
+
+.side-nav ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.side-nav a:hover,
+.side-nav > ul a:hover {
+  background: var(--bo-nav-hover);
+  color: #fff;
+  text-decoration: none;
+}
+
+.side-nav a.active,
+.side-nav a[aria-current="page"],
+.side-nav a[aria-current="true"] {
+  background: var(--bo-nav-active);
+  box-shadow: inset 3px 0 0 var(--bo-gold-bright);
+  color: #fff;
+}
+
+.side-nav .side-sep {
+  height: 1px;
+  margin: 12px 10px;
+  background: rgba(255, 255, 255, 0.12);
+}
+
+.side-nav .side-link {
+  color: #9db6c6;
+  font-size: 0.82rem;
+}
+
+.sidebar-tools {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  align-self: flex-start;
+  margin: 18px 0 16px;
+}
+
+.sidebar-tools .header-tools { margin-left: 0; }
+
+.sidebar .theme-toggle,
+.sidebar .lang-switch {
+  background: var(--bo-nav-hover);
+  border-color: rgba(255, 255, 255, 0.14);
+  color: #e8f0f5;
+}
+
+.sidebar .theme-toggle {
+  width: 34px;
+  height: 34px;
+  border-radius: 999px;
+  cursor: pointer;
+}
+
+.sidebar .theme-toggle:hover { background: var(--bo-nav-active); }
+
+.sidebar .lang-switch {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  padding: 3px;
+  border-radius: 999px;
+}
+
+.sidebar .lang-link {
+  padding: 4px 9px;
+  border-radius: 999px;
+  color: #a9c4d4;
+  font-size: 0.7rem;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.sidebar .lang-link:hover { background: var(--bo-nav-active); color: #fff; }
+.sidebar .lang-link.active { background: var(--bo-gold-bright); color: #0d3144; }
+
+.sidebar-foot {
+  margin-top: auto;
+  padding-top: 16px;
+  border-top: 1px solid rgba(255, 255, 255, 0.14);
+  color: #9db6c6;
+  font-size: 0.76rem;
+}
+
+.sidebar-foot p { margin: 0 0 4px; }
+
+.sidebar-foot strong,
+.sidebar-foot #admin-name {
+  display: block;
+  margin-bottom: 10px;
+  color: #e8f0f5;
+  font-size: 0.79rem;
+  font-weight: 700;
+  word-break: break-word;
+}
+
+.sidebar-foot .side-logout,
+.sidebar-foot .logout {
+  display: inline-block;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--bo-gold-bright);
+  font: inherit;
+  font-size: 0.78rem;
+  font-weight: 700;
+  cursor: pointer;
+  text-decoration: none;
+}
+
+.sidebar-foot .side-logout:hover,
+.sidebar-foot .logout:hover { color: #fff; }
+
+.admin-content { min-width: 0; }
+
+.admin-main {
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 32px clamp(20px, 3vw, 40px) 56px;
+}
+
+.admin-main > .container,
+.admin-main.page {
+  max-width: none;
+  margin: 0;
+  padding: 0;
+}
+
+/* ---------- Content surfaces ---------- */
+
+body.mb-backoffice #content,
+body.mb-backoffice .admin-main .panel,
+body.mb-backoffice .admin-main .card,
+body.mb-backoffice .admin-main .item-card,
+body.mb-backoffice .admin-main .detail-card,
+body.mb-backoffice .admin-main .summary-grid article,
+body.mb-backoffice .admin-main .stat-card,
+body.mb-backoffice .admin-main .quick-card {
+  background: var(--bo-surface);
+  border-color: var(--bo-line);
+}
+
+body.mb-backoffice #content {
+  padding: 24px clamp(18px, 2.5vw, 28px);
+  border-top: 3px solid var(--bo-gold);
+  border-radius: 16px;
+  box-shadow: 0 12px 30px rgba(10, 38, 54, 0.08);
+}
+
+.admin-main h1,
+.admin-main h2,
+.admin-main h3,
+#content h1,
+#content h2,
+#content h3 {
+  color: var(--bo-ink);
+}
+
+.admin-main .page-head,
+.admin-main .page-heading,
+.admin-main .page-header {
+  margin: 0 0 22px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid var(--bo-line);
+}
+
+.admin-main .eyebrow {
+  color: var(--bo-gold-strong);
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.admin-main section { margin-bottom: 26px; }
+
+.admin-main table,
+#content table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.88rem;
+}
+
+.admin-main table th,
+.admin-main table td,
+#content th,
+#content td {
+  padding: 10px 12px;
+  border-bottom: 1px solid var(--bo-line);
+  text-align: left;
+  vertical-align: middle;
+}
+
+.admin-main table th,
+#content th {
+  color: var(--bo-muted);
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+}
+
+.admin-main button,
+.admin-main .button,
+.admin-main .btn,
+#content button {
+  border-radius: 9px;
+  font-weight: 700;
+}
+
+/* Local back-office chrome is intentionally not shown on admin pages */
+body.mb-backoffice .site-header,
+body.mb-backoffice .site-footer,
+body.mb-backoffice #sidebar,
+body.mb-backoffice #right-panel,
+body.mb-backoffice .admin-sidebar {
+  display: none !important;
+}
+
+/* ---------- Responsive ---------- */
+
+@media (max-width: 860px) {
+  .admin-shell { grid-template-columns: 1fr; }
+  .sidebar {
+    position: relative;
+    height: auto;
+    padding: 18px;
+  }
+  .sidebar-tools { margin: 12px 0; }
+  .sidebar-foot { margin-top: 12px; }
+  .admin-main { padding: 24px 18px 48px; }
+}
+
+html[dir="rtl"] .admin-shell { grid-template-columns: minmax(0, 1fr) 250px; }
+html[dir="rtl"] .sidebar {
+  border-right: 0;
+  border-left: 1px solid rgba(255, 255, 255, 0.06);
+}
+html[dir="rtl"] .side-nav a.active,
+html[dir="rtl"] .side-nav a[aria-current="page"] {
+  box-shadow: inset -3px 0 0 var(--bo-gold-bright);
+}
+html[dir="rtl"] .sidebar-caption,
+html[dir="rtl"] .side-label { margin: 0 12px 10px 0; }

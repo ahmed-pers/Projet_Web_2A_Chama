@@ -16,7 +16,7 @@ $activePage = $activePage ?? '';
 
 function navBack(string $name, string $activePage): string
 {
-    return $name === $activePage ? ' aria-current="page"' : '';
+    return $name === $activePage ? ' class="active" aria-current="page"' : '';
 }
 
 function langLinkBack(string $code): string
@@ -48,39 +48,49 @@ function langLinkBack(string $code): string
 <script>
 (function(){try{if(localStorage.getItem('mb-theme')==='dark'){document.documentElement.setAttribute('data-theme','dark');}}catch(e){}})();
 </script>
+<link rel="stylesheet" href="../../assets/css/backoffice.css">
 </head>
-<body class="office-back">
+<body class="office-back mb-backoffice admin-body">
 
-<header class="site-header">
-  <div class="container header-inner">
+<div class="admin-shell">
+  <aside class="sidebar">
     <a class="brand" href="../../services.php">
-      <img class="brand-logo" src="../../assets/img/mybledi.png" alt="MyBledi" style="width:38px;height:38px;object-fit:contain;border-radius:10px;">
+      <img class="brand-logo" src="../../assets/img/mybledi.png" alt="MyBledi">
       MyBledi
     </a>
+    <p class="sidebar-caption">Smart Vet · <?= t('nav_dashboard') ?></p>
 
-    <nav class="main-nav">
+    <nav class="side-nav" aria-label="Smart Vet administration">
       <a href="dashboard.php"<?= navBack('dashboard', $activePage) ?>><?= t('nav_dashboard') ?></a>
       <a href="pets.php"<?= navBack('pets', $activePage) ?>><?= t('nav_pets') ?></a>
       <a href="appointments.php"<?= navBack('appointments', $activePage) ?>><?= t('nav_appointments') ?></a>
       <a href="vets.php"<?= navBack('vets', $activePage) ?>><?= t('vets_title') ?></a>
-      <a href="messages.php"<?= navBack('messages', $activePage) ?>><?= t('nav_messages') ?><?= $openMessages > 0 ? ' (' . (int)$openMessages . ')' : '' ?></a>
+      <a href="messages.php"<?= navBack('messages', $activePage) ?>><?= t('nav_messages') ?><?= $openMessages > 0 ? ' (' . (int) $openMessages . ')' : '' ?></a>
       <a href="settings.php"<?= navBack('settings', $activePage) ?>><?= t('nav_settings') ?></a>
-      <details class="services-menu">
-        <summary><?= t('other_services') ?></summary>
-        <div class="services-menu-list">
-          <a href="../../FixMyCity/index.php?action=report_form"><?= t('svc_fixmycity') ?></a>
-          <a href="../../lost-and-found/index.php?action=dashboard"><?= t('svc_lostfound') ?></a>
-          <a href="../../smart-queue/index.php"><?= t('svc_queue') ?></a>
-          <a href="../../frontoffice/smart-sport.php"><?= t('svc_sport') ?></a>
-          <a href="../../frontoffice/transport.php"><?= t('svc_transport') ?></a>
-          <a href="../../services.php">All services</a>
-        </div>
-      </details>
-      <a class="nav-admin" href="../frontoffice/smart-vet.php"><?= t('open_front_office') ?></a>
-      <a class="nav-user" href="logout.php"><?= t('log_out') ?></a>
+      <span class="side-sep"></span>
+      <a class="side-link" href="../frontoffice/smart-vet.php"><?= t('open_front_office') ?></a>
+      <a class="side-link" href="../../services.php">All services</a>
     </nav>
-  </div>
-</header>
 
-<main class="container page">
-  <div class="page-head"><h1><?= htmlspecialchars($pageTitle) ?></h1></div>
+    <div class="sidebar-tools">
+      <span class="lang-switch" aria-label="<?= t('language_label') ?>">
+        <a class="lang-link <?= Translator::lang() === 'en' ? 'active' : '' ?>" href="<?= langLinkBack('en') ?>">EN</a>
+        <a class="lang-link <?= Translator::lang() === 'fr' ? 'active' : '' ?>" href="<?= langLinkBack('fr') ?>">FR</a>
+        <a class="lang-link <?= Translator::lang() === 'ar' ? 'active' : '' ?>" href="<?= langLinkBack('ar') ?>">AR</a>
+      </span>
+      <button type="button" class="theme-toggle" onclick="mbToggleTheme()" aria-label="<?= t('toggle_theme') ?>" title="<?= t('toggle_theme') ?>">
+        <span class="theme-icon-moon" aria-hidden="true">☾</span>
+        <span class="theme-icon-sun" aria-hidden="true">☀</span>
+      </button>
+    </div>
+
+    <div class="sidebar-foot">
+      <p><?= t('nav_dashboard') ?></p>
+      <strong>Smart Vet</strong>
+      <a class="side-logout" href="logout.php"><?= t('log_out') ?></a>
+    </div>
+  </aside>
+
+  <div class="admin-content">
+    <main class="admin-main">
+      <div class="page-head"><h1><?= htmlspecialchars($pageTitle) ?></h1></div>

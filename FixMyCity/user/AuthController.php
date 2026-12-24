@@ -45,7 +45,8 @@ class AuthController
         $_SESSION['username'] = $user['username'];
         $_SESSION['role'] = $user['role'];
         $next = self::safeReturn((string) ($_POST['next'] ?? ''));
-        header('Location: ' . ($next !== '' ? $next : '../services.php'));
+        $default = $user['role'] === 'admin' ? '../services.php#admin' : '../services.php';
+        header('Location: ' . ($next !== '' ? $next : $default));
         exit;
     }
 

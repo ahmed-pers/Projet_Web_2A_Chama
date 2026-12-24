@@ -3,38 +3,41 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Transport Admin | Chama</title>
+  <title>Transport Admin - MyBledi</title>
   <link rel="stylesheet" href="../smart-queue/assets/css/style.css?v=15">
   <link rel="stylesheet" href="../transport/assets/css/transport.css">
+  <link rel="stylesheet" href="../assets/css/backoffice.css">
 </head>
-<body>
-  <header class="site-header">
-    <div class="container header-inner">
+<body class="mb-backoffice admin-body">
+  <div class="admin-shell">
+    <aside class="sidebar">
       <a class="brand" href="../services.php">
-        <img class="brand-logo" src="../assets/img/mybledi.png" alt="MyBledi" style="width:38px;height:38px;object-fit:contain;border-radius:10px">
+        <img class="brand-logo" src="../assets/img/mybledi.png" alt="MyBledi">
         MyBledi
       </a>
-      <nav class="main-nav">
-        <a href="transport.php" aria-current="page">Manage vehicles</a>
-        <a href="#active-rentals">Active rentals</a>
-        <a href="../frontoffice/transport.php">Public catalog</a>
-        <details class="services-menu">
-          <summary>Other services</summary>
-          <div class="services-menu-list">
-            <a href="../FixMyCity/index.php?action=report_form">FixMyCity</a>
-            <a href="../lost-and-found/index.php?action=dashboard">Lost &amp; Found</a>
-            <a href="../smart-queue/index.php">Smart Queue</a>
-            <a href="../frontoffice/smart-sport.php">Smart Sport</a>
-            <a href="../smart-vet/frontoffice/smart-vet.php">Smart Vet</a>
-            <a href="../services.php">All services</a>
-          </div>
-        </details>
-      </nav>
-      <?php $toolsBase = '../'; include dirname(__DIR__, 3) . '/assets/partials/header-tools.php'; ?>
-    </div>
-  </header>
+      <p class="sidebar-caption">Transport · Back office</p>
 
-  <main class="container page">
+      <nav class="side-nav" aria-label="Transport administration">
+        <a href="transport.php" class="active" aria-current="page">Manage vehicles</a>
+        <a class="side-link" href="#active-rentals">Active rentals</a>
+        <span class="side-sep"></span>
+        <a class="side-link" href="../frontoffice/transport.php">Public catalog</a>
+        <a class="side-link" href="../services.php">All services</a>
+      </nav>
+
+      <div class="sidebar-tools">
+        <?php $toolsBase = '../'; include dirname(__DIR__, 3) . '/assets/partials/header-tools.php'; ?>
+      </div>
+
+      <div class="sidebar-foot">
+        <p>Transport administration</p>
+        <strong>MyBledi</strong>
+        <a class="side-logout" href="../services.php">All services</a>
+      </div>
+    </aside>
+
+    <div class="admin-content">
+      <main class="admin-main page">
 
       <header class="page-heading">
         <span class="eyebrow">Fleet control</span>
@@ -218,14 +221,10 @@
           </form>
         </section>
       </div>
-  </main>
-
-  <footer class="site-footer">
-    <div class="container footer-inner">
-      <a class="brand brand-small" href="../services.php"><img class="brand-logo" src="../assets/img/mybledi.png" alt="MyBledi" style="width:28px;height:28px">MyBledi</a>
-      <p><?= date('Y') ?></p>
+      </main>
     </div>
-  </footer>
+  </div>
+
   <script>
     (() => {
       function updateTimers() {

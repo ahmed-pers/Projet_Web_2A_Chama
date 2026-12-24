@@ -5,23 +5,9 @@ $currentPage = 'mine';
 $selectedCat = (string) ($old['category_id'] ?? $report->getCategoryId());
 $descValue   = $old['description'] ?? ($report->getDescription() ?? '');
 ?>
-<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>CityFix – Edit my report</title>
-  <link rel="stylesheet" href="assets/css/style.css">
-  <script src="assets/js/theme.js"></script>
-  <script src="assets/js/script.js" defer></script>
-</head>
-<body>
+<?php require __DIR__ . '/partials/header.php'; ?>
 
-  <?php require __DIR__ . '/partials/navbar.php'; ?>
-
-  <div class="page">
-
-  <main id="content">
+  <section id="content">
     <header class="page-head">
       <p class="eyebrow">Your space</p>
       <h1>Edit my <span class="accent">report</span></h1>
@@ -55,10 +41,7 @@ $descValue   = $old['description'] ?? ($report->getDescription() ?? '');
         <a class="btn-link" href="index.php?action=reports&amp;mine=1">Cancel</a>
       </div>
     </form>
-  </main>
+  </section>
 
-  <?php require __DIR__ . '/partials/right_panel.php'; ?>
-
-  </div>
-</body>
-</html>
+  <script src="assets/js/script.js" defer></script>
+  <?php require __DIR__ . '/partials/footer.php'; ?>

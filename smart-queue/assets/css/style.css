@@ -235,17 +235,17 @@ code {
 .main-nav .nav-cta {
     margin-left: 4px;
     padding: 9px 16px;
-    border: 1px solid var(--gold-dark);
-    background: var(--gold);
-    color: #10394f;
+    border: 1px solid var(--deep);
+    background: var(--deep);
+    color: #fff;
     font-weight: 800;
 }
 
 .main-nav .nav-cta:hover,
 .main-nav .nav-cta:focus-visible {
-    background: var(--gold-bright);
-    border-color: var(--gold-strong);
-    color: #10394f;
+    background: var(--accent-dark);
+    border-color: var(--accent-dark);
+    color: #fff;
 }
 
 .main-nav .nav-admin {
@@ -334,15 +334,15 @@ code {
 }
 
 .btn-primary {
-    background: var(--gold);
-    border-color: var(--gold-dark);
-    color: #10394f;
+    background: var(--deep);
+    border-color: var(--deep);
+    color: #fff;
 }
 
 .btn-primary:hover {
-    background: var(--gold-bright);
-    border-color: var(--gold-strong);
-    color: #10394f;
+    background: var(--accent-dark);
+    border-color: var(--accent-dark);
+    color: #fff;
     transform: translateY(-1px);
 }
 
@@ -1692,19 +1692,20 @@ html[data-theme="dark"] .services-menu-list a:hover {
 
 html[data-theme="dark"] .main-nav .nav-cta,
 html[data-theme="dark"] .btn-primary {
-    background: var(--gold);
-    border-color: var(--gold-dark);
-    color: #10394f;
+    background: var(--deep);
+    border-color: var(--accent-dark);
+    color: #fff;
 }
 
 html[data-theme="dark"] .main-nav .nav-cta:hover,
 html[data-theme="dark"] .btn-primary:hover {
-    background: var(--gold-bright);
-    color: #10394f;
+    background: #15628d;
+    border-color: #15628d;
+    color: #fff;
 }
 
 /* Shared topbar additions */
-.brand-logo{width:38px;height:38px;object-fit:contain;border-radius:10px;flex:0 0 auto}
+.brand-logo{width:38px;height:38px;object-fit:contain;border-radius:10px;flex:0 0 auto;background:#fff;padding:3px;box-shadow:0 1px 4px rgba(16,57,79,.14)}
 .services-menu{position:relative}
 .services-menu > summary{list-style:none;cursor:pointer;padding:8px 14px;border:1px solid var(--line-strong);border-radius:8px;background:var(--surface);color:var(--ink);font-size:.86rem;font-weight:700}
 .services-menu > summary::-webkit-details-marker{display:none}

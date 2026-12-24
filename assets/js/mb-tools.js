@@ -27,8 +27,7 @@
       'nav.shops': 'Shops',
       'nav.vehicles': 'Vehicles',
       'nav.book': 'Book a slot',
-      'nav.participations': 'My participations',
-      'nav.admin': 'Back office'
+      'nav.participations': 'My participations'
     },
     fr: {
       'nav.home': 'Accueil',
@@ -48,8 +47,7 @@
       'nav.shops': 'Magasins',
       'nav.vehicles': 'Véhicules',
       'nav.book': 'Réserver un créneau',
-      'nav.participations': 'Mes participations',
-      'nav.admin': 'Administration'
+      'nav.participations': 'Mes participations'
     },
     ar: {
       'nav.home': 'الرئيسية',
@@ -69,8 +67,7 @@
       'nav.shops': 'المتاجر',
       'nav.vehicles': 'المركبات',
       'nav.book': 'حجز موعد',
-      'nav.participations': 'مشاركاتي',
-      'nav.admin': 'الإدارة'
+      'nav.participations': 'مشاركاتي'
     }
   };
 
@@ -112,6 +109,7 @@
   function applyLang(lang) {
     if (!DICT[lang]) lang = 'en';
     document.documentElement.setAttribute('lang', lang);
+    document.documentElement.setAttribute('dir', lang === 'ar' ? 'rtl' : 'ltr');
     Array.prototype.forEach.call(document.querySelectorAll('[data-lang-link]'), function (link) {
       link.classList.toggle('active', link.getAttribute('data-lang-link') === lang);
     });
@@ -119,6 +117,7 @@
       var key = el.getAttribute('data-i18n');
       if (DICT[lang][key]) el.textContent = DICT[lang][key];
     });
+    document.dispatchEvent(new CustomEvent('mb:langchange', { detail: { lang: lang } }));
   }
 
   // Apply the stored theme as early as possible to avoid a bright flash.
@@ -142,6 +141,15 @@
         setStorage(LANG_KEY, lang);
         applyLang(lang);
       });
+    });
+
+    // Keep sibling tabs and the map iframe in sync with the shared controls.
+    window.addEventListener('storage', function (event) {
+      if (event.key === THEME_KEY && (event.newValue === 'dark' || event.newValue === 'light')) {
+        applyTheme(event.newValue);
+      } else if (event.key === LANG_KEY && event.newValue) {
+        applyLang(event.newValue);
+      }
     });
   }
 
