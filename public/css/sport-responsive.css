@@ -1,0 +1,133 @@
+/* ============================================================================
+   Smart Sport — Responsive Design (Desktop, Tablette & Mobile)
+   ============================================================================ */
+
+@media (max-width: 1080px) {
+    .sc-topbar-nav {
+        display: none;
+    }
+
+    .sc-burger {
+        display: inline-flex;
+        flex-direction: column;
+        justify-content: center;
+    }
+
+    .sc-sidebar {
+        position: fixed;
+        top: 70px;
+        left: -285px;
+        bottom: 0;
+        height: calc(100vh - 70px);
+        z-index: 50;
+        transition: left 0.25s ease;
+        box-shadow: 8px 0 24px rgba(18, 49, 91, 0.22);
+    }
+
+    .sc-sidebar.open {
+        left: 0;
+    }
+}
+
+@media (max-width: 960px) {
+    .sc-two-col,
+    .sc-form-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .sc-hero {
+        flex-direction: column;
+        align-items: flex-start;
+        padding: 24px;
+    }
+
+    .sc-hero h1 {
+        font-size: 1.65rem;
+    }
+}
+
+@media (max-width: 640px) {
+    .sc-topbar {
+        padding: 0 14px;
+    }
+
+    .sc-main {
+        padding: 16px;
+    }
+
+    .sc-card {
+        padding: 16px;
+    }
+
+    .sc-dl {
+        grid-template-columns: 1fr;
+    }
+
+    .sc-table th,
+    .sc-table td {
+        padding: 11px 10px;
+    }
+
+    .sc-footer {
+        padding: 14px 16px;
+    }
+}
+
+/* Responsive Front Office horizontal */
+@media (max-width: 980px) {
+    .fo-burger {
+        display: inline-flex;
+        flex-direction: column;
+        justify-content: center;
+    }
+
+    .fo-nav {
+        display: none;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        right: 0;
+        background: var(--sc-white);
+        border-bottom: 2px solid var(--sc-primary);
+        padding: 12px 20px;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 6px;
+        box-shadow: 0 12px 24px rgba(18, 49, 91, 0.12);
+    }
+
+    .fo-nav.open {
+        display: flex;
+    }
+
+    .fo-hero-grid,
+    .fo-stats-strip,
+    .fo-steps-banner,
+    .fo-hero-highlights {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 640px) {
+    .fo-header-inner {
+        padding: 0 14px;
+        gap: 10px;
+    }
+
+    .fo-brand-copy small {
+        display: none;
+    }
+
+    .fo-hero {
+        padding: 24px 20px;
+        border-radius: 14px;
+    }
+
+    .fo-hero h1 {
+        font-size: 1.65rem;
+    }
+
+    .sc-front-main {
+        padding: 18px 14px 28px;
+    }
+}
