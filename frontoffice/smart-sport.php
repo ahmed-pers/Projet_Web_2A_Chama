@@ -205,7 +205,7 @@ $descriptions = [
           <summary>Other services</summary>
           <div class="services-menu-list">
             <a href="../FixMyCity/index.php?action=report_form">FixMyCity</a>
-            <a href="../lost-and-found/index.php?action=dashboard">Lost &amp; Found</a>
+            <a href="../smart%20lost%20and%20found%20final%20touch/index.php?action=dashboard">Lost &amp; Found</a>
             <a href="../smart-queue/index.php">Smart Queue</a>
             <a href="../smart-vet/frontoffice/smart-vet.php">Smart Vet</a>
             <a href="transport.php">Transport</a>

@@ -7,7 +7,7 @@ if (session_status() !== PHP_SESSION_ACTIVE) {
 
 $services = [
     ['name' => 'FixMyCity', 'description' => 'Report local problems and follow their progress.', 'category' => 'Community', 'url' => 'FixMyCity/index.php?action=report_form', 'mark' => 'FC'],
-    ['name' => 'Lost & Found', 'description' => 'Share lost or found items and contact their owners.', 'category' => 'Community', 'url' => 'lost-and-found/index.php?action=dashboard', 'mark' => 'LF'],
+    ['name' => 'Lost & Found', 'description' => 'Share lost or found items and contact their owners.', 'category' => 'Community', 'url' => 'smart%20lost%20and%20found%20final%20touch/index.php?action=dashboard', 'mark' => 'LF'],
     ['name' => 'Smart Queue', 'description' => 'Browse public services and reserve a queue ticket.', 'category' => 'City services', 'url' => 'smart-queue/index.php', 'mark' => 'SQ'],
     ['name' => 'Smart Sport', 'description' => 'Explore the Smart Sport service module.', 'category' => 'Lifestyle', 'url' => 'frontoffice/smart-sport.php', 'mark' => 'SS'],
     ['name' => 'Smart Vet', 'description' => 'Explore the Smart Vet service module.', 'category' => 'Lifestyle', 'url' => 'smart-vet/frontoffice/smart-vet.php', 'mark' => 'SV'],
@@ -136,7 +136,7 @@ $role = (string) ($_SESSION['role'] ?? '');
                 </div>
                 <div class="portal-admin-links">
                     <a href="FixMyCity/index.php?action=admin_reports">FixMyCity administration <span>Review community reports and categories</span></a>
-                    <a href="lost-and-found/index.php?action=admin_items">Lost &amp; Found administration <span>Manage items, categories and messages</span></a>
+                    <a href="smart%20lost%20and%20found%20final%20touch/index.php?action=admin">Lost &amp; Found administration <span>Manage items, categories and messages</span></a>
                     <a href="smart-queue/index.php?url=admin/dashboard">Smart Queue administration <span>Manage services, tickets and users</span></a>
                     <a href="backoffice/smart-sport.php">Smart Sport administration <span>Manage users, players, stadiums and matches</span></a>
                     <a href="smart-vet/backoffice/dashboard.php">Smart Vet administration <span>Manage pets, vets, appointments and messages</span></a>
