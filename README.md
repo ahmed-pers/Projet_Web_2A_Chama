@@ -8,7 +8,7 @@ Group project: a portal of city services. `index.php` opens the FixMyCity sign-i
 | Module | Folder | Entry point |
 | --- | --- | --- |
 | FixMyCity (problem reporting) | `FixMyCity/` | `FixMyCity/index.php` |
-| Lost & Found | `lost-and-found/`, `smart-lost-and-found/` | `lost-and-found/index.php` |
+| Smart Lost & Found | `smart lost and found/` (served through `lost-and-found/index.php`) | `lost-and-found/index.php` |
 | Smart Queue | `smart-queue/` | `smart-queue/index.php` |
 | Transport | `transport/` | `frontoffice/transport.php` |
 | Smart Vet | `smart-vet/` | `smart-vet/frontoffice/smart-vet.php` |

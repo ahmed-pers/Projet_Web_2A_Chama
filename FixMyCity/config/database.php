@@ -58,7 +58,6 @@ class Database
         if (!$hasUsers) {
             $schemaFiles = [
                 __DIR__ . '/fixmycity.sql',
-                __DIR__ . '/../../lost-and-found/config/lost_and_found.sql',
                 __DIR__ . '/../../transport/config/schema.sql',
                 __DIR__ . '/../../transport/config/transport-seed.sql',
                 __DIR__ . '/../../transport/config/rental-migration.sql',
